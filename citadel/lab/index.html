@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lab — Interactive Containment & Engineering | Dr. Deepanjan Saha</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+.grid{position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:60px 60px;z-index:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,9,15,.7);border-bottom:1px solid rgba(148,163,184,.14)}
+nav .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;flex-wrap:wrap;gap:10px}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff;letter-spacing:.02em}
+.brand small{display:block;font-family:monospace;font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:400}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.links a{color:var(--muted);text-decoration:none}
+.links a:hover{color:#fff}
+.hero{padding:120px 0 80px;min-height:90vh;display:flex;align-items:center}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,5vw,60px);line-height:1.1;margin:14px 0 12px;color:#fff}
+.hero p{font-size:17px;color:var(--muted);max-width:620px;line-height:1.7;margin-bottom:24px}
+.btn{display:inline-block;font-family:monospace;font-size:12px;letter-spacing:.06em;padding:11px 18px;border-radius:8px;border:1px solid rgba(148,163,184,.25);color:var(--ink);text-decoration:none;margin-right:10px;margin-bottom:10px;transition:all .2s}
+.btn:hover{border-color:var(--ice);color:var(--ice)}
+.btn.primary{background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(16,185,129,.15));border-color:rgba(56,189,248,.4);color:#fff}
+.card{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:22px}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:16px;color:#fff;margin-bottom:8px}
+.card p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+section{padding:50px 0}
+.kicker{font-family:monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--muted);font-size:12px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ice)}
+@media(max-width:900px){.hero{padding:80px 0 50px;min-height:auto}}
+</style>
+</head>
+<body>
+<div class="grid" aria-hidden="true"></div>
+<nav>
+  <div class="bar">
+    <a href="/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
+    <div class="links">
+      <a href="/">Primary</a>
+      <a href="/advisory/">Advisory</a>
+      <a href="/tools/">Tools</a>
+      <a href="/credentials/">Credentials</a>
+    </div>
+  </div>
+</nav>
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">THE LAB // INTERACTIVE ENGINEERING COMPANION</div>
+    <h1>Containment over <span style="color:var(--emerald)">prevention</span>.</h1>
+    <p>A real-time topology of an autonomous-AI containment boundary: untrusted perimeter, deterministic policy gate, and armored TEE core — plus the live tools that prove it.</p>
+    <div>
+      <a href="/" class="btn">← Return to the citadel</a>
+      <a href="/tools/" class="btn primary">Open the tools</a>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">ENGINEERING LAB</div>
+    <div class="grid2">
+      <div class="card">
+        <h3>DAG Risk Simulator</h3>
+        <p>Conditional attack-path DAG with correlation coefficients and Wilson 95% confidence intervals. Residual risk as a measurement with a trend line.</p>
+        <a href="/tools/" class="btn primary">Launch simulator</a>
+      </div>
+      <div class="card">
+        <h3>MCP Policy Sandbox</h3>
+        <p>Deterministic policy gate for MCP tool descriptions. Client-side enforcement — no server, no login, no email gate.</p>
+        <a href="/tools/" class="btn primary">Open sandbox</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">THE APEX 100 LIBRARIES</div>
+    <div class="grid2">
+      <div class="card">
+        <h3>AI Red-Teaming 100</h3>
+        <p>One hundred highest-leverage AI security problem statements with control architectures and measured defenses.</p>
+        <a href="/apex/" class="btn">Browse library</a>
+      </div>
+      <div class="card">
+        <h3>AI-Driven Cybersecurity 100</h3>
+        <p>One hundred AI-driven cybersecurity problem statements with detection strategies and containment controls.</p>
+        <a href="/apex-cyber/" class="btn">Browse library</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="border-top:1px solid rgba(148,163,184,.14)">
+  <div class="wrap">
+    <div class="kicker">STANDARD & RESEARCH</div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Versioned Specification</h3>
+        <p>The release standard: conditional attack-path DAG, correlation coefficients, Wilson 95% CIs. CC BY-SA 4.0.</p>
+        <a href="/standard/" class="btn">Read specification</a>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--gold)">Research</h3>
+        <p>Disclosure record, citation registry, and verified claims. Every claim resolves to a primary source.</p>
+        <a href="/research/" class="btn">View research</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap foot">
+    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect. Entity: cybersecurity/AI-security executive (Mizuho Global Services).</div>
+    <div><a href="/">Primary</a> · <a href="/lab/">Lab</a> · <a href="/credentials/">Credentials</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

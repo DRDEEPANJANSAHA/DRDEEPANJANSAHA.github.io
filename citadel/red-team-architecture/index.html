@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Team Architecture | Dr. Deepanjan Saha</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+.grid{position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:60px 60px;z-index:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,9,15,.7);border-bottom:1px solid rgba(148,163,184,.14)}
+nav .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;flex-wrap:wrap;gap:10px}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff;letter-spacing:.02em}
+.brand small{display:block;font-family:monospace;font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:400}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.links a{color:var(--muted);text-decoration:none}
+.links a:hover{color:#fff}
+section{padding:50px 0}
+.kicker{font-family:monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px}
+h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:30px 0 12px}
+p{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:16px;max-width:760px}
+.card{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:24px;margin-bottom:16px}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin-bottom:10px}
+footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--muted);font-size:12px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ice)}
+@media(max-width:900px){nav .bar{padding:14px 20px}.wrap{padding:0 20px}}
+</style>
+</head>
+<body>
+<div class="grid" aria-hidden="true"></div>
+<nav>
+  <div class="bar">
+    <a href="/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
+    <div class="links">
+      <a href="/">Primary</a>
+      <a href="/lab/">Lab</a>
+      <a href="/advisory/">Advisory</a>
+      <a href="/credentials/">Credentials</a>
+    </div>
+  </div>
+</nav>
+<section>
+  <div class="wrap">
+    <div class="kicker">RED TEAM ARCHITECTURE</div>
+    <h1>Offensive harness design</h1>
+    <p>Continuous CI/CD offensive harnesses, hybrid ATT&CK + ATLAS attack-path modeling, findings encoded as automated OPA/IaC regression gates.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">CAPABILITIES</div>
+    <div class="card">
+      <h3>Continuous CI/CD Offensive Harnesses</h3>
+      <p>Red-team campaigns integrated into CI/CD pipelines. Every build scanned for regressions against prior attack paths. Findings auto-encoded as OPA policies that fail the build on reintroduction.</p>
+    </div>
+    <div class="card">
+      <h3>Hybrid ATT&CK + ATLAS Attack-Path Modeling</h3>
+      <p>Enterprise ATT&CK for traditional attack surfaces. MITRE ATLAS for AI/ML attack surfaces. Combined into a unified attack-path graph used by the conditional DAG release gate.</p>
+    </div>
+    <div class="card">
+      <h3>OPA/IaC Regression Gates</h3>
+      <p>Every finding becomes an Open Policy Agent policy in infrastructure-as-code. Build fails if any OPA gate triggers. Findings don't just get reported — they become non-regressional.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">ENGAGEMENT MODEL</div>
+    <div class="card">
+      <h3>Red-Team Program Design</h3>
+      <p>Full red-team program: rules of engagement, ATT&CK/ATLAS coverage matrix, automated pipeline integration, and executive reporting cadence. Available as Option B in the advisory engagement tiers.</p>
+      <a href="/advisory/" class="btn primary">View advisory structure</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap foot">
+    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect.</div>
+    <div><a href="/">Primary</a> · <a href="/lab/">Lab</a> · <a href="/advisory/">Advisory</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

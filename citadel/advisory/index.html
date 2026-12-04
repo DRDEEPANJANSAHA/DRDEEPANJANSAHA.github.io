@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advisory — Engagement Structure | Dr. Deepanjan Saha</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+.grid{position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:60px 60px;z-index:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,9,15,.7);border-bottom:1px solid rgba(148,163,184,.14)}
+nav .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;flex-wrap:wrap;gap:10px}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff;letter-spacing:.02em}
+.brand small{display:block;font-family:monospace;font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:400}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.links a{color:var(--muted);text-decoration:none}
+.links a:hover{color:#fff}
+section{padding:50px 0}
+.kicker{font-family:monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px}
+h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:30px 0 12px}
+p{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:16px;max-width:760px}
+.card{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:24px;margin-bottom:16px}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin-bottom:10px}
+.btn{display:inline-block;font-family:monospace;font-size:12px;letter-spacing:.06em;padding:11px 18px;border-radius:8px;border:1px solid rgba(148,163,184,.25);color:var(--ink);text-decoration:none;margin-right:10px;margin-bottom:10px}
+.btn.primary{background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(16,185,129,.15));border-color:rgba(56,189,248,.4);color:#fff}
+footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--muted);font-size:12px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ice)}
+@media(max-width:900px){nav .bar{padding:14px 20px}.wrap{padding:0 20px}}
+</style>
+</head>
+<body>
+<div class="grid" aria-hidden="true"></div>
+<nav>
+  <div class="bar">
+    <a href="/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
+    <div class="links">
+      <a href="/">Primary</a>
+      <a href="/lab/">Lab</a>
+      <a href="/tools/">Tools</a>
+      <a href="/credentials/">Credentials</a>
+    </div>
+  </div>
+</nav>
+<section>
+  <div class="wrap">
+    <div class="kicker">ADVISORY</div>
+    <h1>Engagement structure</h1>
+    <p>Two-speed advisory practice: fast due-diligence sprints for PE/VC, and structured enterprise engagements. No hourly billing. Non-binding scope.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">SPEED 1 — DUE DILIGENCE</div>
+    <div class="card">
+      <h3>14–30 Day PE/VC Sprint</h3>
+      <p>Targeted technical diligence for security claims in AI infrastructure, agentic systems, and zero-trust architecture. Deliverable: a board-ready containment risk memo with citation-backed findings.</p>
+      <p><strong style="color:var(--ink)">Scope:</strong> Architecture review, threat-model delta, citation verification, residual-risk estimate.</p>
+      <p><strong style="color:var(--ink)">Deliverable:</strong> 12–18 page memorandum. Non-binding.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">SPEED 2 — ENTERPRISE</div>
+    <div class="card">
+      <h3>Three-Option Engagement Tiers</h3>
+      <p>Structured advisory for enterprise security leadership: architecture review, red-team program design, or continuous containment governance.</p>
+      <p><strong style="color:var(--ink)">Option A:</strong> Architecture audit — 4–6 week engagement, full-stack containment review with OPA/IaC regression gates.</p>
+      <p><strong style="color:var(--ink)">Option B:</strong> Red-team program — offensive harness design, ATT&CK/ATLAS coverage mapping, automated finding pipeline.</p>
+      <p><strong style="color:var(--ink)">Option C:</strong> Continuous governance — quarterly release-gate review, DAG residual-risk tracking, citation-registry maintenance.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">CONTACT</div>
+    <p>All inquiries: <a href="mailto:advisory@deepanjansaha.com" style="color:var(--ice)">advisory@deepanjansaha.com</a></p>
+    <p>No LinkedIn DM. No WhatsApp. Email only — the same channel the engagement scope arrives on.</p>
+    <a href="mailto:advisory@deepanjansaha.com" class="btn primary">advisory@deepanjansaha.com</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap foot">
+    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect.</div>
+    <div><a href="/">Primary</a> · <a href="/lab/">Lab</a> · <a href="/credentials/">Credentials</a></div>
+  </div>
+</footer>
+</body>
+</html>

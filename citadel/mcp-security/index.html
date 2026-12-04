@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Security — Deterministic Policy Gates | Dr. Deepanjan Saha</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+.grid{position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:60px 60px;z-index:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,9,15,.7);border-bottom:1px solid rgba(148,163,184,.14)}
+nav .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;flex-wrap:wrap;gap:10px}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff;letter-spacing:.02em}
+.brand small{display:block;font-family:monospace;font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:400}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.links a{color:var(--muted);text-decoration:none}
+.links a:hover{color:#fff}
+section{padding:50px 0}
+.kicker{font-family:monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px}
+h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:30px 0 12px}
+p{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:16px;max-width:760px}
+.card{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:24px;margin-bottom:16px}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin-bottom:10px}
+footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--muted);font-size:12px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ice)}
+@media(max-width:900px){nav .bar{padding:14px 20px}.wrap{padding:0 20px}}
+</style>
+</head>
+<body>
+<div class="grid" aria-hidden="true"></div>
+<nav>
+  <div class="bar">
+    <a href="/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
+    <div class="links">
+      <a href="/">Primary</a>
+      <a href="/lab/">Lab</a>
+      </div>
+  </div>
+</nav>
+<section>
+  <div class="wrap">
+    <div class="kicker">MCP SECURITY</div>
+    <h1>Deterministic policy gates for agentic tool calls</h1>
+    <p>Model Context Protocol (MCP) tool description security: deterministic evaluation of tool permissions, parameter constraints, and side-effect boundaries before any agentic invocation.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">APPROACH</div>
+    <div class="card">
+      <h3>Tool Description Analysis</h3>
+      <p>Every MCP tool description is parsed and evaluated against a deterministic policy. Permissions, parameter schemas, and side-effect declarations are checked before the tool is exposed to any agent.</p>
+    </div>
+    <div class="card">
+      <h3>Containment, Not Prevention</h3>
+      <p>The policy gate doesn't prevent agents from calling tools — it evaluates the call against the conditional DAG and either passes it through with attestation or returns a containment violation with the attack-path trace.</p>
+    </div>
+    <div class="card">
+      <h3>Client-Side Enforcement</h3>
+      <p>Policy evaluation runs in the client. No server round-trip for gate decisions. No telemetry leakage. The sandbox proves the policy without exposing it to network-level exfiltration.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">FRAMEWORKS</div>
+    <div class="card">
+      <h3>Model Context Protocol (MCP)</h3>
+      <p>Anthropic MCP specification. Tool description schema, permission model, and side-effect declaration format evaluated by the policy gate.</p>
+    </div>
+    <div class="card">
+      <h3>Agent-to-Agent (A2A) Protocol</h3>
+      <p>Google A2A protocol. Inter-agent communication evaluated against the same conditional DAG. Agent identity verified via SPIFFE SVID.</p>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap foot">
+    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect.</div>
+    <div><a href="/">Primary</a> · <a href="/lab/">Lab</a> · <a href="/advisory/">Advisory</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

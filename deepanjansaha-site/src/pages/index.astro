@@ -1,20 +1,11 @@
 ---
-// / — PRIMARY FACE: restrained executive citadel.
-// No 3D, no scrollytelling, no counter-matrix here — that lives at /lab/.
-// The primary is the credibility surface: name, titles, verified proof,
-// flagship hubs, advisory. Fast, quiet, Palantir-grade restraint.
+// / — PRIMARY FACE: restrained, no 3D, no motion. Fast and quiet.
 import Citadel from '../layouts/Citadel.astro';
-import { getCitation } from '../data/verifiedCitations';
-const c = (id: string) => {
-  const x = getCitation(id);
-  return x ? `<a class="cite" href="${x.url}" rel="noopener" target="_blank" title="${x.publisher}: ${x.title}">[${id}]</a>` : '';
-};
 ---
 <Citadel
   title="Dr. Deepanjan Saha — Chief Cybersecurity Architect & AI Security Principal"
   description="Chief cybersecurity architect and AI security red team principal. Cybersecurity architecture, AI security architecture, and red team architecture — deterministic containment for autonomous AI systems."
 >
-  <!-- Hero: typographic, no 3D, no motion -->
   <section style="padding: 110px 0 70px;">
     <div class="wrap">
       <div class="kicker">CHIEF CYBERSECURITY ARCHITECT // CHIEF AI SECURITY RED TEAM PRINCIPAL</div>
@@ -31,7 +22,6 @@ const c = (id: string) => {
     </div>
   </section>
 
-  <!-- Verified credibility — aggregate-verified only, zero fake logos -->
   <section class="wrap" style="padding: 20px 28px 50px;">
     <div class="kicker" style="margin-bottom: 16px;">VERIFIED TRACK RECORD</div>
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px;">
@@ -49,12 +39,11 @@ const c = (id: string) => {
       </div>
       <div class="glass" style="padding: 18px; text-align:center;">
         <div style="font-family:'Space Grotesk'; font-size:30px; color:var(--gold);">Mizuho</div>
-        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Chief Cybersecurity Architect, global financial platform</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Chief Cybersecurity Architect</div>
       </div>
     </div>
   </section>
 
-  <!-- The three disciplines -->
   <section class="wrap" style="padding: 30px 28px 60px;">
     <div class="kicker" style="margin-bottom: 16px;">DISCIPLINES</div>
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px;">
@@ -63,7 +52,6 @@ const c = (id: string) => {
         <p style="color:var(--muted); font-size:13.5px; margin:10px 0 0;">
           Agentic containment, 10,000+ server MCP/A2A governance, air-gapped BFSI RAG, TEE isolation.
           OWASP LLM 2025 + Agentic ASI01–10, MITRE ATLAS, NIST AI RMF.
-          <span set:html={c('owasp-agentic')}></span> <span set:html={c('nist-ai-rmf')}></span>
         </p>
       </a>
       <a href="/cybersecurity-architecture/" class="glass" style="padding:22px; color:inherit;">
@@ -71,7 +59,6 @@ const c = (id: string) => {
         <p style="color:var(--muted); font-size:13.5px; margin:10px 0 0;">
           Global banking-platform security, SPIFFE/SPIRE zero-trust identity, confidential computing,
           PQC readiness (FIPS 203/204/205, NIST IR 8547), EU CRA / DORA / NIS2.
-          <span set:html={c('spiffe')}></span> <span set:html={c('nist-pqc-migration')}></span>
         </p>
       </a>
       <a href="/red-team-architecture/" class="glass" style="padding:22px; color:inherit;">
@@ -79,13 +66,11 @@ const c = (id: string) => {
         <p style="color:var(--muted); font-size:13.5px; margin:10px 0 0;">
           Continuous CI/CD offensive harnesses, hybrid ATT&CK + ATLAS attack-path modeling,
           findings encoded as automated OPA/IaC regression gates.
-          <span set:html={c('mitre-attack')}></span> <span set:html={c('mitre-atlas')}></span>
         </p>
       </a>
     </div>
   </section>
 
-  <!-- The standard, briefly -->
   <section class="wrap prose" style="padding: 30px 28px 50px; max-width: 900px;">
     <div class="kicker" style="margin-bottom: 10px;">THE SPECIFICATION</div>
     <h2 style="margin-top: 0;">Containment over prevention</h2>
@@ -95,14 +80,12 @@ const c = (id: string) => {
       the product rule with a <strong>conditional attack-path DAG</strong> with correlation
       coefficients and Wilson 95 percent confidence intervals — residual risk becomes a measurement
       with a trend line, gated on every build.
-      <span set:html={c('nist-genai-profile')}></span>
     </p>
     <div style="margin: 20px 0;">
       <a class="btn" href="/standard/">Read the specification</a>
     </div>
   </section>
 
-  <!-- Advisory + research -->
   <section class="wrap" style="padding: 20px 28px 70px;">
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px;">
       <div class="glass" style="padding:22px;">
@@ -131,7 +114,6 @@ const c = (id: string) => {
     </div>
   </section>
 
-  <!-- Contact — the only public channel -->
   <section class="wrap" style="padding: 30px 28px 80px; border-top: var(--hairline);">
     <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
       <a class="btn primary" href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a>
