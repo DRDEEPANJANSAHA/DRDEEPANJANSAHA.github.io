@@ -1,0 +1,68 @@
+---
+// /trust/ — Coase Procurement & Legal Compression Kit.
+// Pre-packaged artifacts that collapse Fortune 500 legal/InfoSec review.
+import Citadel from '../../layouts/Citadel.astro';
+---
+<Citadel
+  title="Trust & Procurement Kit — Coase Compression | Dr. Deepanjan Saha"
+  description="Procurement-ready artifacts: background vs foreground IP summary, anti-glass-house engineering posture, SBOM/VEX readiness, 4-stage canary discipline, and published security posture. Zero third-party trackers."
+>
+  <section class="wrap prose" style={{ padding: '60px 28px' }}>
+    <div class="kicker" style={{ marginBottom: 8 }}>TRUST // PROCUREMENT COMPRESSION</div>
+    <h1>From Quarters to Weeks</h1>
+    <p>
+      Most enterprise deals die in procurement, not in architecture. This kit pre-packages the exact
+      artifacts your legal, InfoSec, and security-review teams ask for — so the review is a verification,
+      not an interrogation.
+    </p>
+
+    <h2>IP Structure — Background vs Foreground</h2>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: 16, margin: '18px 0' }}>
+      <div class="glass" style={{ padding: 22 }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--emerald)', letterSpacing: '0.2em' }}>BACKGROUND</div>
+        <p style={{ color: 'var(--muted)', fontSize: 13.5, margin: '10px 0' }}>
+          Core containment engines, attack harnesses, and policy-DSL tooling remain <strong style={{ color: '#fff' }}>100% owned</strong> by
+          Dr. Deepanjan Saha. Client license: perpetual internal-use rights over the delivered instances.
+          What is yours stays yours; what is mine stays mine — stated plainly, not buried in §23.4.
+        </p>
+      </div>
+      <div class="glass" style={{ padding: 22 }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--ice)', letterSpacing: '0.2em' }}>FOREGROUND</div>
+        <p style={{ color: 'var(--muted)', fontSize: 13.5, margin: '10px 0' }}>
+          Deliverables produced under the SOW — policy encodings, gate configurations, red-team reports,
+          dashboards, and integration work — are <strong style={{ color: '#fff' }}>client-owned on completion</strong> with
+          source delivered. No hostage code. No per-seat extraction after handover.
+        </p>
+      </div>
+    </div>
+
+    <h2>Anti-Glass-House Engineering Posture</h2>
+    <p>
+      The controls I deploy are the controls I live under. User-space control plane only — no brittle
+      kernel drivers, no root-only agents, no "trust me" installers.
+    </p>
+    <ul style={{ color: 'var(--muted)', fontSize: 14, lineHeight: 2, paddingLeft: 20 }}>
+      <li><strong style={{ color: '#fff' }}>4-stage canary rollout</strong> — 1% → 10% → 50% → 100% with automatic rollback thresholds on error-rate and gate-fail spikes.</li>
+      <li><strong style={{ color: '#fff' }}>SBOM + VEX readiness</strong> — automated CycloneDX/SPDX bills of materials with vulnerability exception tracking, maintained per release.</li>
+      <li><strong style={{ color: '#fff' }}>12-hour critical triage SLA</strong> — ahead of the EU CRA 24-hour vulnerability-reporting obligation for products in scope.</li>
+      <li><strong style={{ color: '#fff' }}>Tamper-evident audit trail</strong> — every gate decision SHA-256 chained; audit integrity is itself a monitored control.</li>
+    </ul>
+
+    <h2>Published Security Posture of This Site</h2>
+    <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 12.5, color: 'var(--muted)', lineHeight: 2, background: 'rgba(148,163,184,.06)', border: '1px solid rgba(148,163,184,.14)', borderRadius: 10, padding: '16px 18px', whiteSpace: 'pre-wrap' }}>
+      Content-Security-Policy   default-src 'self' — zero third-party hosts
+      Strict-Transport-Security  max-age=63072000; includeSubDomains; preload
+      X-Content-Type-Options    nosniff
+      Referrer-Policy           strict-origin-when-cross-origin
+      Trackers                  none — no pixels, no beacons, no external JS
+      security.txt              /.well-known/security.txt (RFC 9116)
+      DNS                       SPF/DKIM/DMARC p=reject · MTA-STS · CAA · DNSSEC
+    </div>
+
+    <div style={{ display: 'flex', gap: 12, margin: '28px 0', flexWrap: 'wrap' }}>
+      <a class="btn" href="/.well-known/security.txt">security.txt</a>
+      <a class="btn" href="/advisory/">Advisory structure</a>
+      <a class="btn" href="/standard/">Containment specification</a>
+    </div>
+  </section>
+</Citadel>

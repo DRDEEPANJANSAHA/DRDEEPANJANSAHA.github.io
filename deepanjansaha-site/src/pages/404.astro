@@ -1,0 +1,22 @@
+---
+// 404 — clean, no fabricated routes.
+import Citadel from '../layouts/Citadel.astro';
+---
+<Citadel
+  title="Not Found | Deepanjan Saha"
+  description="This route does not exist on the sovereign citadel. Use the index to navigate."
+>
+  <section class="wrap" style={{ padding: '100px 28px', textAlign: 'center' }}>
+    <div class="kicker">404 // ROUTE NOT FOUND</div>
+    <h1 style={{ fontSize: 44, color: '#fff', margin: '16px 0' }}>This path is not on the citadel.</h1>
+    <p style={{ color: 'var(--muted)', maxWidth: 480, margin: '0 auto 28px' }}>
+      The URL you requested does not resolve. Legacy routes 301 to their canonical paths; if you
+      landed here via an old link, start from the index.
+    </p>
+    <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+      <a class="btn primary" href="/">Return to citadel</a>
+      <a class="btn" href="/standard/">Specification</a>
+      <a class="btn" href="/advisory/">Advisory</a>
+    </div>
+  </section>
+</Citadel>

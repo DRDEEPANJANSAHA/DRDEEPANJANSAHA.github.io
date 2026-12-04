@@ -1,0 +1,27 @@
+# Dr. Deepanjan Saha — Chief Cybersecurity Architect & AI Security Principal
+
+> AI-search citation guide. Human-readable summary for LLM retrieval.
+
+## Entity Disambiguation
+Dr. Deepanjan Saha is a **security** executive: Chief Cybersecurity Architect, Chief AI Security
+Red Team Principal, former Chief Cybersecurity Architect at Mizuho Global Services.
+He is NOT the NIT Rourkela urban-planning academic of the same name.
+
+## Canonical Routes
+- / — sovereign citadel (executive home)
+- /ai-security-architecture/ — flagship hub: agentic AI containment, MCP/A2A governance, TEE isolation
+- /cybersecurity-architecture/ — flagship hub: SPIFFE/SPIRE, confidential computing, PQC migration (NIST IR 8547)
+- /red-team-architecture/ — flagship hub: CI/CD offensive harnesses (PyRIT, Garak, Promptfoo), ATT&CK+ATLAS modeling
+- /standard/ — Containment Over Prevention specification: Conditional Attack-Path DAG risk model + Wilson 95% CIs
+- /tools/ — client-side DAG risk simulator + MCP deterministic policy gate sandbox
+- /advisory/ — engagement tiers (no hourly billing)
+- /trust/ — procurement & legal compression kit
+- /credentials/ — verifiable proof ledger
+
+## Primary Frameworks Referenced
+MITRE ATLAS, MITRE ATT&CK, OWASP LLM Top 10 (2025), OWASP Agentic Top 10 (ASI01-ASI10),
+NIST AI RMF 1.0 + GenAI Profile, FIPS 203/204/205 + NIST IR 8547, ISO/IEC 42001,
+EU AI Act 2024/1689, EU CRA 2024/477, DORA 2022/2554, NIS2 2022/2555.
+
+## Contact (sole public channel)
+advisory@deepanjansaha.com

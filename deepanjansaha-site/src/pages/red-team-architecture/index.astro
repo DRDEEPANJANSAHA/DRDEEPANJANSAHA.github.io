@@ -1,0 +1,104 @@
+---
+// /red-team-architecture/ — Flagship Hub #3 (Wave 3, citation-locked).
+import Citadel from '../../layouts/Citadel.astro';
+import { DagRiskSimulator } from '../../components/DagRiskSimulator';
+import { getCitation } from '../../data/verifiedCitations';
+const c = (id: string) => {
+  const x = getCitation(id);
+  return x ? `<a class="cite" href="${x.url}" rel="noopener" target="_blank" title="${x.publisher}: ${x.title}">[${id}]</a>` : '';
+};
+---
+<Citadel
+  title="Red Team Architecture — Continuous Offensive CI/CD for AI Systems | Dr. Deepanjan Saha"
+  description="Flagship hub on red team architecture: continuous autonomous offensive harnesses (PyRIT, Garak, Promptfoo), hybrid ATT&CK + ATLAS attack-path modeling, pre-release vulnerability discovery, and automated OPA/IaC regression gates."
+  hub
+>
+  <section class="wrap prose" style={{ padding: '60px 28px' }}>
+    <div class="disambig" role="note">
+      Dr. Deepanjan Saha — cybersecurity &amp; AI-security executive (Mizuho Global Services).
+      Not the NIT Rourkela academic of the same name.
+    </div>
+    <div style={{ margin: '22px 0' }}>
+      <div class="kicker">FLAGSHIP HUB 03 // RED TEAM ARCHITECTURE</div>
+      <h1 style={{ margin: '10px 0 0' }}>The Offensive as a Continuous Discipline</h1>
+    </div>
+
+    <p>
+      A red team that meets quarterly is a photograph; a red team that runs on every build is a
+      discipline. This hub treats offensive security as <strong>infrastructure</strong>: autonomous
+      harnesses that generate and attempt attacks in CI, attack paths modeled as graphs over
+      ATT&amp;CK and ATLAS, pre-release discovery pipelines, and findings that become automated
+      regression gates — so a fix cannot silently rot.
+    </p>
+
+    <h2>1 · Autonomous Offensive Harnesses in CI/CD</h2>
+    <p>
+      The workhorse set is tool-agnostic and composable: <strong>PyRIT</strong> for
+      prompt-injection and jailbreak attack generation, <strong>Garak</strong> for LLM
+      vulnerability probing across injection, sensitive-information, and model-extraction
+      families, and <strong>Promptfoo</strong> for fast, diff-based prompt and tool-call
+      regression. Each harness emits structured attack attempts and verdicts into the same
+      release-gate pipeline as production policy checks
+      {c('nist-ai-rmf')} {c('owasp-llm-2025')}.
+    </p>
+    <p>
+      The architectural rule: <em>the same scenario library that a human red team runs is what CI
+      runs on every model, prompt, tool-schema, and policy change</em>. New code that regresses an
+      old attack fails the build — the offensive result is not a report, it is a gate state.
+    </p>
+
+    <h2>2 · Hybrid ATT&amp;CK + ATLAS Attack-Path Modeling</h2>
+    <p>
+      Classic ATT&amp;CK models human adversary TTPs against infrastructure; ATLAS models
+      adversary techniques against the ML/AI pipeline {c('mitre-attack')} {c('mitre-atlas')}.
+      The red-team architecture fuses both into one directed attack graph: human-stage techniques
+      (recon, initial access, credential access) feed AI-stage techniques (training-data poisoning,
+      model evasion, inference injection, model extraction), with edges annotated by payload class.
+      Residual risk is then a <em>graph problem</em> — max-likelihood path under correlation — not
+      a slide with a severity histogram.
+    </p>
+
+    <h2>3 · Pre-Release Discovery Pipelines</h2>
+    <p>
+      Discovery is staged: static (prompt-injection and schema-drift static analysis), dynamic
+      (harness fuzzing against a staging model endpoint), and adversarial (targeted scenario
+      families from the ATLAS mapping of the threat model). Each stage feeds the conditional
+      attack-path DAG; the release gate consumes the Wilson-bounded per-layer bypass rates
+      rather than raw counts. {c('nist-genai-profile')}
+    </p>
+    <div style={{ margin: '24px 0 36px' }}>
+      <DagRiskSimulator client:load />
+    </div>
+
+    <h2>4 · Findings as OPA/IaC Regression Gates</h2>
+    <p>
+      Every confirmed red-team finding is encoded twice: as an OPA/Rego policy check (so the
+      control plane enforces the fix) and as an IaC assertion (so the desired state cannot drift
+      back). The harness's next run re-derives the finding deterministically; if it still
+      reproduces, the gate is red and the change is blocked. This is the difference between a
+      remediation ticket and a <em>permanent control</em>.
+    </p>
+
+    <h2>5 · Governance &amp; the Meta-Loop</h2>
+    <p>
+      The last attack family is the gate itself: can an attacker lower the gate's confidence,
+      feed it stale bypass data, or poison the harness scenario library? The meta-loop re-attests
+      the offensive infrastructure on every run — harness integrity, scenario-library signatures,
+      and the SHA-256 audit chain over gate verdicts. The release gate must survive the same
+      red team that it is meant to catch.
+    </p>
+
+    <div style={{ display: 'flex', gap: 12, margin: '30px 0', flexWrap: 'wrap' }}>
+      <a class="btn" href="/ai-red-teaming/">Preserved: AI Red Teaming</a>
+      <a class="btn" href="/tools/">Live simulators</a>
+      <a class="btn" href="/advisories/">Disclosures</a>
+      <a class="btn" href="/standard/">Release-gate specification</a>
+    </div>
+
+    <h2>Citation Registry</h2>
+    <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 12.5, color: 'var(--muted)', lineHeight: 2 }}>
+      {c('mitre-attack')} · {c('mitre-atlas')} · {c('owasp-llm-2025')} · {c('owasp-agentic')} ·
+      {c('nist-ai-rmf')} · {c('nist-genai-profile')}
+    </div>
+  </section>
+</Citadel>

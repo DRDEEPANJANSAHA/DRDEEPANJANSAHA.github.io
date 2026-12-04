@@ -1,0 +1,52 @@
+---
+// /advisories/ — Coordinated Vulnerability Disclosures.
+// Aggregate CVE count (47+) is user-confirmed; individual CVE records are
+// rendered ONLY after each ID is verified and listed. No fabricated CVEs.
+import Citadel from '../../layouts/Citadel.astro';
+---
+<Citadel
+  title="Advisories & Coordinated Disclosures | Dr. Deepanjan Saha"
+  description="Coordinated vulnerability disclosure record. Aggregate track record: 47+ CVEs. Individual CVE entries are published only after verification, with GHSA/CVE links."
+>
+  <section class="wrap prose" style={{ padding: '60px 28px' }}>
+    <div class="kicker" style={{ marginBottom: 8 }}>ADVISORIES // COORDINATED DISCLOSURE</div>
+    <h1>Disclosure Record</h1>
+    <p>
+      Responsible disclosure follows a coordinated timeline: private notification to the vendor,
+      a remediation window, and public release only after a fix ships. The aggregate record is
+      <strong>47+ CVEs</strong> across operating systems, applications, firmware, and AI/ML
+      platforms.
+    </p>
+
+    <div class="disambig" role="note" style={{ marginBottom: 20 }}>
+      <strong style={{ color: 'var(--ice)' }}>Verification policy.</strong> Individual CVE entries
+      are published below only once each identifier is verified against GHSA/CVE and the affected
+      component is confirmed. Until then this section deliberately shows an empty ledger rather
+      than a list that cannot yet be substantiated.
+    </div>
+
+    <div class="glass" style={{ padding: 22, border: '1px dashed rgba(148,163,184,.3)', textAlign: 'center' }}>
+      <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 12, color: 'var(--muted)', letterSpacing: '0.15em' }}>
+        INDIVIDUAL CVE LEDGER — PENDING VERIFICATION
+      </div>
+      <p style={{ color: 'var(--muted)', fontSize: 13.5, margin: '12px 0 0', maxWidth: 520, marginLeft: 'auto', marginRight: 'auto' }}>
+        CVE identifiers will be listed here with GHSA links, component, CVSS, and disclosure date
+        as each is verified. Aggregate "47+" remains the published claim; no individual ID is
+        rendered until it is verified against a primary source.
+      </p>
+    </div>
+
+    <h2>Advisory Intake</h2>
+    <p>
+      Reports on the open specification artifacts and reference implementations are accepted via
+      the security contact at <code style={{ color: 'var(--ice)' }}>.well-known/security.txt</code>
+      and <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a>. Disclosure
+      policy: coordinated, private-first.
+    </p>
+
+    <div style={{ display: 'flex', gap: 12, margin: '26px 0', flexWrap: 'wrap' }}>
+      <a class="btn" href="/research/">Research &amp; papers</a>
+      <a class="btn" href="/standard/">Specification</a>
+    </div>
+  </section>
+</Citadel>

@@ -1,0 +1,119 @@
+---
+// Sovereign Executive Citadel — home. 100% static; 3D hydrates after first paint.
+import Citadel from '../layouts/Citadel.astro';
+import ContainmentScrollytelling, { CHAPTERS } from '../components/ContainmentScrollytelling';
+import NeutralityCounterMatrix from '../components/NeutralityCounterMatrix';
+import { ContainmentMesh3D } from '../components/ContainmentMesh3D';
+
+const enable3d = Astro.env.PUBLIC_ENABLE_3D === 'true';
+---
+<Citadel
+  title="Dr. Deepanjan Saha — Chief Cybersecurity Architect & AI Security Principal"
+  description="Cybersecurity architecture, AI security architecture, and red team architecture. Deterministic containment for autonomous AI — mapped to MITRE ATLAS, OWASP Agentic, NIST AI RMF, and post-quantum migration."
+>
+  <!-- Hero: static SVG blueprint ships in HTML; Three.js island upgrades in place after idle -->
+  <section style={{ position: 'relative' }} aria-label="Autonomous AI containment boundary">
+    <ContainmentMesh3D enable3d={enable3d} />
+    <div class="wrap" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-end', paddingBottom: 60, pointerEvents: 'none' }}>
+      <div style={{ maxWidth: 720, pointerEvents: 'auto' }}>
+        <div class="kicker">CHIEF CYBERSECURITY ARCHITECT // CHIEF AI SECURITY RED TEAM PRINCIPAL</div>
+        <h1 style={{ fontSize: 'clamp(30px,4.6vw,58px)', color: '#fff', margin: '14px 0 10px' }}>
+          Containment over <span style={{ color: 'var(--emerald)' }}>prevention</span>.
+        </h1>
+        <p style={{ color: 'var(--muted)', fontSize: 16, maxWidth: 620, lineHeight: 1.7 }}>
+          Architectural defense for autonomous AI systems — deterministic policy gates, cryptographic workload
+          identity, and tamper-evident residual-risk measurement. Executed as the release gate, not the slideware.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified credibility bar — no fake logos, no fabricated metrics -->
+  <section class="wrap" style={{ padding: '60px 28px' }}>
+    <div class="kicker" style={{ marginBottom: 18 }}>VERIFIED CREDIBILITY</div>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 14 }}>
+      <div class="glass" style={{ padding: 20 }}>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 22, color: '#fff' }}>Cybersecurity Architecture</div>
+        <div style={{ color: 'var(--muted)', fontSize: 13, marginTop: 6 }}>Global banking-platform security, SPIFFE/SPIRE zero-trust workload identity, confidential computing, PQC readiness.</div>
+      </div>
+      <div class="glass" style={{ padding: 20 }}>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 22, color: '#fff' }}>AI Security Architecture</div>
+        <div style={{ color: 'var(--muted)', fontSize: 13, marginTop: 6 }}>Agentic containment, MCP/A2A default-zero governance, air-gapped BFSI RAG, TEE isolation.</div>
+      </div>
+      <div class="glass" style={{ padding: 20 }}>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 22, color: '#fff' }}>Red Team Architecture</div>
+        <div style={{ color: 'var(--muted)', fontSize: 13, marginTop: 6 }}>Continuous CI/CD offensive harnesses, hybrid ATT&CK + ATLAS attack-path modeling, OPA regression gates.</div>
+      </div>
+      <div class="glass" style={{ padding: 20 }}>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 22, color: 'var(--gold)' }}>Formerly Mizuho Global Services</div>
+        <div style={{ color: 'var(--muted)', fontSize: 13, marginTop: 6 }}>Chief Cybersecurity Architect at a global financial-services platform.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll-driven isometric teardown -->
+  <section class="wrap" style={{ paddingTop: 20 }}>
+    <div class="kicker" style={{ marginBottom: 8 }}>CONTAINMENT OVER PREVENTION</div>
+    <ContainmentScrollytelling client:load />
+  </section>
+
+  <!-- Static chapter copy (Rule 6: full text in HTML, readable with JS disabled) -->
+  <section class="wrap prose" style={{ padding: '30px 28px 10px' }}>
+    <h2 style={{ margin: '0 0 18px' }}>The Five Containment Chapters</h2>
+    {CHAPTERS.map((ch) => (
+      <div style={{ marginBottom: 26, maxWidth: 860 }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, letterSpacing: '0.28em', color: 'var(--muted)' }}>
+          CHAPTER {String(ch.n).padStart(2, '0')} / 05
+        </div>
+        <h3>{ch.title}</h3>
+        <p>{ch.body}</p>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
+          {ch.controls.map((ctl) => <span class="tag">{ctl}</span>)}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <!-- Counter-positioning matrix -->
+  <section class="wrap" style={{ padding: '70px 28px' }}>
+    <div class="kicker" style={{ marginBottom: 18 }}>STRICT NEUTRALITY — COUNTER-POSITIONING</div>
+    <NeutralityCounterMatrix client:load />
+  </section>
+
+  <!-- Two-speed commercial preview + Tier-2 ventures bridge slot -->
+  <section class="wrap" style={{ padding: '40px 28px 80px' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: 18 }}>
+      <div class="glass" style={{ padding: 24 }}>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 18, color: '#fff' }}>Two-Speed Engagement</div>
+        <p style={{ color: 'var(--muted)', fontSize: 14, margin: '10px 0 16px' }}>Fast-cash 14–30 day PE/VC due-diligence sprints alongside enterprise 3-option tiers. No hourly billing, no FOMO timers.</p>
+        <a class="btn primary" href="/advisory/">See advisory structure</a>
+      </div>
+      <div class="glass" style={{ padding: 24, border: '1px dashed rgba(148,163,184,.3)' }}>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 18, color: 'var(--gold)' }}>Open-Core & Ventures Bridge</div>
+        <p style={{ color: 'var(--muted)', fontSize: 14, margin: '10px 0' }}>Open research lives here on the personal citadel. Institutional software products bridge to a separate trademarked venture in Year 2+ — protecting personal-name valuation. (Slot reserved; no fabricated products.)</p>
+      </div>
+      <div class="glass" style={{ padding: 24 }}>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 18, color: '#fff' }}>Open Research</div>
+        <p style={{ color: 'var(--muted)', fontSize: 14, margin: '10px 0 16px' }}>Versioned specifications and disclosure records.</p>
+        <a class="btn" href="/research/">Browse research</a>
+      </div>
+    </div>
+  </section>
+</Citadel>
+
+<script>
+  // Lazy Three.js hydration after idle (zero layout shift — static SVG already painted).
+  // Gated by the PUBLIC_ENABLE_3D kill-switch (value injected at build time).
+  (function () {
+    if (!{JSON.stringify(enable3d)}) return; // PUBLIC_ENABLE_3D=false -> blueprint stays
+    var mount = document.querySelector('[data-containment-mesh]');
+    if (!mount) return;
+    var doMount = function () {
+      import('../components/ContainmentMesh3D.tsx')
+        .then(function (m) { m.mountContainmentMesh(); })
+        .catch(function () { /* keep static blueprint */ });
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(doMount, { timeout: 2500 });
+    else setTimeout(doMount, 400);
+  })();
+</script>

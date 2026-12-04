@@ -1,0 +1,63 @@
+/* Sovereign Architectural Citadel — design tokens (Wave 1) */
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400; src: url('~@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('~@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; src: url('~@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+
+:root {
+  --void: #06090F;
+  --blueprint: #0B132B;
+  --glass: rgba(18, 25, 41, 0.72);
+  --hairline: 1px solid rgba(148, 163, 184, 0.14);
+  --emerald: #10B981;   /* containment / verified */
+  --gold: #D4AF37;      /* executive / standards */
+  --crimson: #E5484D;   /* untrusted / breach */
+  --ice: #38BDF8;       /* telemetry / proof */
+  --ink: #E2E8F0;
+  --muted: #64748B;
+  --paper: #FAF8F5;
+  --paper-ink: #141413;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-prose: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--font-prose);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+code, pre, .mono { font-family: var(--font-mono); }
+
+/* Film grain + coordinate grid (subtle, 2%) */
+.grid-overlay {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148,163,184,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.35;
+}
+.grain {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.glass-card {
+  background: var(--glass);
+  border: var(--hairline);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+}
+
+/* Editorial paper mode (long-form hubs) */
+.paper-mode { background: var(--paper); color: var(--paper-ink); }
+.paper-mode .glass-card { background: #fff; border-color: rgba(20,20,19,0.12); }
+
+/* Reduced motion: kill all decorative animation (Rule 7 degrade path) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}

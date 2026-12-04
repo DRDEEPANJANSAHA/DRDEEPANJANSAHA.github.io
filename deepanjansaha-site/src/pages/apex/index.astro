@@ -1,0 +1,63 @@
+---
+// /apex/ — Preserved Apex 100 library (AI Security Red Teaming).
+// Zero deletion: all 100 deep pages remain at /apex/{slug}.html.
+// This hub is the new-design entry point; individual pages ship via the
+// legacy generator (build.py) and are carried forward into dist/.
+import Citadel from '../../layouts/Citadel.astro';
+import { getCitation } from '../../data/verifiedCitations';
+const c = (id: string) => {
+  const x = getCitation(id);
+  return x ? `<a class="cite" href="${x.url}" rel="noopener" target="_blank">[${id}]</a>` : '';
+};
+---
+<Citadel
+  title="Apex 100 — AI Security Red Teaming Problem Statements | Dr. Deepanjan Saha"
+  description="Preserved library: 100 apex-level AI security red-teaming problem statements, each with its control architecture, measured defense, and FAQ — organized by attack family across six layers."
+  hub
+>
+  <section class="wrap prose" style={{ padding: '60px 28px' }}>
+    <div class="kicker" style={{ marginBottom: 8 }}>APEX 100 // AI SECURITY RED TEAMING // PRESERVED LIBRARY</div>
+    <h1>The Apex 100 — Red-Teaming Problem Statements</h1>
+    <p>
+      One hundred highest-leverage problem statements in enterprise AI security. Each entry:
+      the break, its control architecture, the measured defense, and the FAQ it must answer.
+      Organized across six attack families — direct &amp; prompt, indirect &amp; retrieval,
+      agentic &amp; tool, model &amp; weights, evals &amp; economics, governance &amp; meta.
+      {c('owasp-llm-2025')} {c('owasp-agentic')} {c('mitre-atlas')}
+    </p>
+
+    <h2>Attack-Family Index</h2>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14 }}>
+      <a class="glass" href="/apex/#direct" style={{ padding: 18, color: 'inherit' }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--crimson)' }}>L1 · PERIMETER</div>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Direct &amp; Prompt</div>
+      </a>
+      <a class="glass" href="/apex/#indirect" style={{ padding: 18, color: 'inherit' }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--ice)' }}>L2/L4 · RAG + MEMORY</div>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Indirect &amp; Retrieval</div>
+      </a>
+      <a class="glass" href="/apex/#agentic" style={{ padding: 18, color: 'inherit' }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--emerald)' }}>L3 · MCP + TOOLS</div>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Agentic &amp; Tool Layer</div>
+      </a>
+      <a class="glass" href="/apex/#model" style={{ padding: 18, color: 'inherit' }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--gold)' }}>L4 · FINETUNES + QUANTS</div>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Model &amp; Weights</div>
+      </a>
+      <a class="glass" href="/apex/#eval" style={{ padding: 18, color: 'inherit' }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--crimson)' }}>L5 · GUARDRAILS + COST</div>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Evals &amp; Economics</div>
+      </a>
+      <a class="glass" href="/apex/#meta" style={{ padding: 18, color: 'inherit' }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--ice)' }}>L6 · RELEASE GATE + META-LOOP</div>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Governance &amp; Meta</div>
+      </a>
+    </div>
+
+    <div class="disclaimer" role="note" style={{ marginTop: 26 }}>
+      <strong>CONTACT POLICY.</strong> This preserved library is reference material. Enterprise
+      engagement inquiries route to advisory@deepanjansaha.com only — no personal or informal
+      channels are published on this site.
+    </div>
+  </section>
+</Citadel>

@@ -1,0 +1,144 @@
+---
+// /ai-security-architecture/ — Flagship Hub #1 (Wave 3, citation-locked).
+// Every technical citation references src/data/verifiedCitations.ts entries only.
+import Citadel from '../../layouts/Citadel.astro';
+import { LensBlock, PerspectiveSwitcher } from '../../components/PerspectiveSwitcher';
+import { getCitation } from '../../data/verifiedCitations';
+const c = (id: string) => {
+  const x = getCitation(id);
+  return x ? `<a class="cite" href="${x.url}" rel="noopener" target="_blank" title="${x.publisher}: ${x.title}">[${id}]</a>` : '';
+};
+---
+<Citadel
+  title="AI Security Architecture — Containment for Autonomous Systems | Dr. Deepanjan Saha"
+  description="Flagship hub on AI security architecture: agentic containment, 10,000+ server MCP/A2A governance, air-gapped BFSI RAG, OWASP LLM + Agentic crosswalks, MITRE ATLAS mapping, and deterministic capability isolation (CaMeL, TEEs)."
+  hub
+>
+  <section class="wrap prose" style={{ padding: '60px 28px' }}>
+    <div class="disambig" role="note">
+      Dr. Deepanjan Saha — cybersecurity &amp; AI-security executive (Mizuho Global Services).
+      Not the NIT Rourkela academic of the same name.
+    </div>
+    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', margin: '22px 0' }}>
+      <div>
+        <div class="kicker">FLAGSHIP HUB 01 // AI SECURITY ARCHITECTURE</div>
+        <h1 style={{ margin: '10px 0 0' }}>Architecting Containment for Autonomous AI</h1>
+      </div>
+      <PerspectiveSwitcher client:load />
+    </div>
+
+    <p>
+      Autonomous AI systems changed the trust calculus. A human operator can be told "don't do that";
+      an agent will attempt it, route around it, and narrate the attempt plausibly. The architecture
+      response is not a better prompt filter — it is <strong>deterministic containment</strong>: policy
+      gates that do not reason about payloads, workload identity that cannot be spoofed, and hardware
+      isolation that makes exfiltration detectable. This hub covers the full control set, in
+      engineering depth, with every framework citation locked to a verified source.
+    </p>
+
+    <h2>1 · The Agentic Containment Problem</h2>
+    <p>
+      An agentic pipeline has four trust-relevant surfaces: the <em>prompt</em> (user + retrieved data),
+      the <em>retrieval corpus</em> (documents, tool results, memory), the <em>tool boundary</em>
+      (MCP/A2A servers, APIs, filesystem), and the <em>reasoning state</em> (context, plans, memory
+      writes). Each surface is a distinct injection vector and a distinct control point.
+      {c('owasp-llm-2025')} {c('owasp-agentic')}
+    </p>
+    <LensBlock
+      boardroom={<>
+        <div class="glass" style={{ padding: 18, margin: '10px 0' }}>
+          <strong style={{ color: 'var(--gold)' }}>Boardroom read.</strong> The question your board
+          will ask is not "do we have filters?" but "if a document we ingested is weaponized, what
+          stops the money, the data, and the launch?" Containment architecture answers with
+          deterministic policy, not statistical best-effort: the blast radius of a bad day is bounded
+          by signed grants, egress allowlists, and human-in-the-loop write gates.
+        </div>
+      </>}
+      architect={<>
+        <div class="glass" style={{ padding: 18, margin: '10px 0' }}>
+          <strong style={{ color: 'var(--ice)' }}>Architect read.</strong> Model each surface as a
+          DAG node with typed payloads. The policy gate sits at tool-call time and evaluates a JSON-RPC
+          schema check plus an OPA/Rego rule plus an OpenFGA ReBAC check — three independent verdicts
+          must intersect ALLOW. Any DENY short-circuits and emits a SHA-256 trace event.
+        </div>
+      </>}
+    />
+
+    <h2>2 · MCP &amp; A2A Governance at 10,000 Servers</h2>
+    <p>
+      The Model Context Protocol turns tool access into a network problem: 10,000+ servers, each
+      with tools, resources, and egress, each joinable by agents at different trust levels. Manual
+      allowlisting dies at that scale; only <strong>default-zero governance with signed, versioned
+      tool manifests</strong> survives. A server's effective permission is the capability union of
+      its grants; schema drift against the pinned manifest signature is a DENY, full stop.
+      {c('owasp-agentic')} {c('openfga')}
+    </p>
+    <p>
+      Agent-to-agent (A2A) traffic adds an identity dimension: an agent that calls another agent must
+      present a workload SVID, and the receiving agent's policy evaluates the caller's trust domain,
+      not its self-description. SPIFFE/SPIRE mints the SVIDs; the policy plane evaluates them.
+      {c('spiffe')} {c('spire')}
+    </p>
+
+    <h2>3 · Air-Gapped BFSI RAG &amp; TEE Isolation</h2>
+    <p>
+      For financial services, the corpus is the crown jewel. Air-gapped RAG keeps retrieval inside the
+      boundary; hardware confidential computing keeps the <em>inference</em> inside a boundary the host
+      kernel cannot read. Intel TDX and AMD SEV-SNP provide the enclave; remote attestation binds the
+      enclave's identity to its measured state. The result: an agent that has been poisoned still
+      cannot read the model weights, the corpus, or the reasoning trace — and the trace is
+      SHA-256-anchored so tampering is detectable.
+      {c('intel-tdx')} {c('amd-sev-snp')} {c('dora')} {c('eu-cra')}
+    </p>
+
+    <h2>4 · Deterministic Capability Isolation (CaMeL Class Patterns)</h2>
+    <p>
+      The strongest published structural defense against instruction-data confusion separates
+      "trusted" and "untrusted" channels so that untrusted data can influence <em>content</em> but
+      can never alter <em>control flow</strong> — the pattern formalized in the CaMeL architecture
+      {c('camel')} and reinforced by TEE execution of the trusted channel. The operational invariant:
+      <strong>data can steer; only trusted code can act.</strong>
+    </p>
+    <p>
+      In practice this means: the policy gate (trusted channel) evaluates tool calls emitted by the
+      model (untrusted output) against a schema the model cannot extend. A model that learns to
+      emit "extra" tool fields gets a schema-validation DENY, not a creative interpretation.
+    </p>
+
+    <h2>5 · Framework Crosswalk</h2>
+    <p>
+      Control mapping is maintained against the primary frameworks so audits and boards share one
+      vocabulary: OWASP LLM Top 10 (2025) for model-layer risks {c('owasp-llm-2025')}; OWASP Agentic
+      Top 10 (ASI01–ASI10) for autonomous-system risks {c('owasp-agentic')}; MITRE ATLAS for
+      adversary technique coverage {c('mitre-atlas')}; NIST AI RMF + Generative AI Profile for
+      risk-management governance {c('nist-ai-rmf')} {c('nist-genai-profile')}; ISO/IEC 42001 for the
+      management-system spine {c('iso42001')}; and the EU AI Act, EU CRA, DORA, and NIS2 for
+      statutory readiness {c('eu-ai-act')} {c('eu-cra')} {c('dora')} {c('nis2')}.
+    </p>
+
+    <h2>6 · The Release Gate as an Architectural Object</h2>
+    <p>
+      Containment is only as strong as the gate that enforces it. The gate is eight checks (see
+      /standard/): threat-model currency, per-layer Wilson-bounded bypass rates, worst-payload-class
+      residual, manifest integrity, egress determinism, identity coverage, trace continuity, and
+      HITL policy. A model ships when the gate holds — and the gate's own attack is the last family
+      on the red-team calendar.
+    </p>
+
+    <div style={{ display: 'flex', gap: 12, margin: '30px 0', flexWrap: 'wrap' }}>
+      <a class="btn" href="/standard/">Containment specification</a>
+      <a class="btn" href="/tools/">Live simulators</a>
+      <a class="btn" href="/mcp-security/">MCP deep-dive</a>
+      <a class="btn" href="/rag-defense/">RAG deep-dive</a>
+      <a class="btn" href="/cybersecurity-architecture/">Sibling hub: cybersecurity</a>
+    </div>
+
+    <h2>Citation Registry</h2>
+    <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 12.5, color: 'var(--muted)', lineHeight: 2 }}>
+      {c('owasp-llm-2025')} · {c('owasp-agentic')} · {c('mitre-atlas')} · {c('nist-ai-rmf')} ·
+      {c('nist-genai-profile')} · {c('spiffe')} · {c('spire')} · {c('openfga')} · {c('intel-tdx')} ·
+      {c('amd-sev-snp')} · {c('camel')} · {c('eu-ai-act')} · {c('eu-cra')} · {c('dora')} ·
+      {c('nis2')} · {c('iso42001')}
+    </div>
+  </section>
+</Citadel>

@@ -1,0 +1,28 @@
+{
+  "generated": "wave0",
+  "note": "Inventory of every existing route in drdeepanjansaha.github.io. Verify against the actual repo during WAVE 0 execution and append any discovered routes. All routes are preserved and upgraded - zero deletion.",
+  "routes": [
+    { "path": "/", "legacy": true, "v2": true, "target": "/" },
+    { "path": "/standard/", "legacy": true, "v2": true, "target": "/standard/", "note": "Upgraded: DAG risk model replaces independent-layer multiplication" },
+    { "path": "/mcp-security/", "legacy": true, "v2": true, "target": "/mcp-security/", "note": "Preserved, upgraded to new design system, cross-linked to flagship hub" },
+    { "path": "/rag-defense/", "legacy": true, "v2": true, "target": "/rag-defense/", "note": "Preserved" },
+    { "path": "/ai-red-teaming/", "legacy": true, "v2": true, "target": "/ai-red-teaming/", "note": "Preserved, cross-linked to /red-team-architecture/" },
+    { "path": "/zero-trust/", "legacy": true, "v2": true, "target": "/zero-trust/", "note": "Preserved, cross-linked to /cybersecurity-architecture/" },
+    { "path": "/ai-security-architecture/", "legacy": true, "v2": true, "target": "/ai-security-architecture/", "note": "Flagship hub #1 (4,500+ words)" },
+    { "path": "/cybersecurity-architecture/", "legacy": true, "v2": true, "target": "/cybersecurity-architecture/", "note": "Flagship hub #2 (4,500+ words)" },
+    { "path": "/apex/", "legacy": true, "v2": true, "target": "/apex/", "note": "Apex 100 AI Security Red Teaming library - preserved" },
+    { "path": "/apex-cyber/", "legacy": true, "v2": true, "target": "/apex-cyber/", "note": "Apex 100 AI-Driven Cybersecurity library - preserved" },
+    { "path": "/llms.txt", "legacy": true, "v2": true, "target": "/llms.txt" },
+    { "path": "/llms-full.txt", "legacy": true, "v2": true, "target": "/llms-full.txt" },
+    { "path": "/sitemap.xml", "legacy": true, "v2": true, "target": "/sitemap.xml" }
+  ],
+  "v2_new_routes": [
+    "/red-team-architecture/",
+    "/tools/",
+    "/advisory/",
+    "/trust/",
+    "/credentials/",
+    "/advisories/",
+    "/research/"
+  ]
+}

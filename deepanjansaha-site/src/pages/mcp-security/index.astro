@@ -1,0 +1,51 @@
+---
+// /mcp-security/ — preserved legacy route, upgraded to the sovereign design system.
+// Cross-linked to flagship hub. Zero deletion (Ironclad Rule 1).
+import Citadel from '../../layouts/Citadel.astro';
+import { McpPolicySandbox } from '../../components/McpPolicySandbox';
+import { getCitation } from '../../data/verifiedCitations';
+const c = (id: string) => {
+  const x = getCitation(id);
+  return x ? `<a class="cite" href="${x.url}" rel="noopener" target="_blank">[${id}]</a>` : '';
+};
+---
+<Citadel
+  title="MCP Security — Deterministic Tool Governance | Dr. Deepanjan Saha"
+  description="Model Context Protocol security: default-zero tool governance, signed tool manifests, capability-union grants, deterministic egress allowlists, and policy-gate decisions for 10,000+ server enterprise estates."
+  hub
+>
+  <section class="wrap prose" style={{ padding: '60px 28px' }}>
+    <div class="kicker" style={{ marginBottom: 8 }}>MCP SECURITY // PRESERVED ROUTE</div>
+    <h1>MCP Security: Default-Zero Tool Governance</h1>
+    <p>
+      A Model Context Protocol estate is an authorization problem wearing a tool-call costume. Every
+      server exposes tools, resources, and egress; every agent joins the trust boundary and inherits
+      the <em>union</em> of what each connected server can do. At 10,000+ servers, that union is the
+      actual attack surface — and it is finite only if governance is deterministic.
+      {c('owasp-agentic')}
+    </p>
+    <h2>The Four Invariants</h2>
+    <p>
+      <strong>Signed tool manifests</strong> — every tool schema carries a versioned signature against a
+      pinned registry; drift is detected, not trusted. <strong>Capability-union grants</strong> — an agent's
+      effective permission is the union of connected server grants, evaluated per call, never cached stale.
+      <strong>Deterministic egress allowlists</strong> — unlisted destinations fail closed.
+      <strong>Write-class HITL</strong> — destructive or exfiltrative actions route to a human decision.
+    </p>
+    <div style={{ margin: '24px 0 36px' }}>
+      <McpPolicySandbox client:load />
+    </div>
+    <h2>Crosswalk</h2>
+    <p>
+      Maps to OWASP Agentic ASI01 (identity spoofing), ASI02 (excessive agency), and ASI07 (improper
+      output handling) {c('owasp-agentic')}; tool-call chains are modeled in MITRE ATLAS under
+      inference-stage techniques {c('mitre-atlas')}; identity anchoring uses SPIFFE/SPIRE workload
+      identity {c('spiffe')}{c('spire')} and OpenFGA ReBAC evaluation {c('openfga')}.
+    </p>
+    <div style={{ display: 'flex', gap: 12, margin: '26px 0', flexWrap: 'wrap' }}>
+      <a class="btn" href="/ai-security-architecture/">Flagship: AI Security Architecture</a>
+      <a class="btn" href="/tools/">Engineering lab</a>
+      <a class="btn" href="/standard/">Containment spec</a>
+    </div>
+  </section>
+</Citadel>

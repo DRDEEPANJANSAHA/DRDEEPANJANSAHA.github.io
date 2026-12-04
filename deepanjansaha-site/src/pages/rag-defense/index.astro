@@ -1,0 +1,56 @@
+---
+// /rag-defense/ — preserved legacy route, upgraded. Cross-linked to flagship hub.
+import Citadel from '../../layouts/Citadel.astro';
+import { getCitation } from '../../data/verifiedCitations';
+const c = (id: string) => {
+  const x = getCitation(id);
+  return x ? `<a class="cite" href="${x.url}" rel="noopener" target="_blank">[${id}]</a>` : '';
+};
+---
+<Citadel
+  title="RAG Defense — Retrieval Integrity & Air-Gapped Isolation | Dr. Deepanjan Saha"
+  description="Defending RAG pipelines: document-poisoning defenses, retrieval integrity checks, source attribution, deterministic context boundaries, and air-gapped TEE isolation for bank-grade deployments."
+  hub
+>
+  <section class="wrap prose" style={{ padding: '60px 28px' }}>
+    <div class="kicker" style={{ marginBottom: 8 }}>RAG DEFENSE // PRESERVED ROUTE</div>
+    <h1>RAG Defense: Retrieval Integrity &amp; Isolation</h1>
+    <p>
+      A retrieval-augmented pipeline is a document-poisoning surface. The model only ever sees what the
+      retriever decides to hand it — so the <em>retrieval layer</em>, not the prompt layer, is where
+      most indirect injection succeeds.
+      {c('owasp-llm-2025')}
+    </p>
+    <h2>Control Architecture</h2>
+    <h3>1 · Ingestion Quarantine</h3>
+    <p>Every ingested document is scored, fingerprinted, and source-attributed <em>before</em> indexing.
+      Untrusted-origin documents land in a quarantine index that retrievers can rank but agents cannot
+      execute instructions from — the retrieved text is data, never a command channel.</p>
+    <h3>2 · Retrieval Integrity Checks</h3>
+    <p>Each retrieval batch is checked for injection markers, cross-document contradiction, and
+      provenance gaps. A batch that mixes trusted and quarantined chunks is down-weighted or rejected;
+      context-window boundaries are enforced deterministically, not by the model's sense of "enough."</p>
+    <h3>3 · Source Attribution in the Prompt Contract</h3>
+    <p>Retrieved chunks carry provenance metadata (source, hash, trust class) rendered into the model's
+      context in a fixed schema, so the model can — and the policy layer can verify that it did —
+      distinguish its own inferences from retrieved claims.</p>
+    <h2>Air-Gapped BFSI RAG &amp; TEE Isolation</h2>
+    <p>
+      In banking-grade deployments the retrieval corpus never leaves the trust boundary: indices are
+      air-gapped, inference executes inside Intel TDX {c('intel-tdx')} or AMD SEV-SNP
+      {c('amd-sev-snp')} confidential VMs, and each reasoning step emits a SHA-256-anchored trace.
+      The host kernel cannot read the model or the corpus; exfiltration attempts are detectable
+      because the audit chain is tamper-evident. This is the DORA/EU-CRA engineering posture in one
+      paragraph {c('dora')}{c('eu-cra')}.
+    </p>
+    <h2>Crosswalk</h2>
+    <p>OWASP LLM01/LLM05 (injection, sensitive disclosure) {c('owasp-llm-2025')}; ATLAS inference-stage
+      poisoning techniques {c('mitre-atlas')}; risk controls structured per NIST AI RMF
+      MEASURE/GOVERN {c('nist-ai-rmf')}.</p>
+    <div style={{ display: 'flex', gap: 12, margin: '26px 0', flexWrap: 'wrap' }}>
+      <a class="btn" href="/ai-security-architecture/">Flagship: AI Security Architecture</a>
+      <a class="btn" href="/tools/">DAG risk simulator</a>
+      <a class="btn" href="/standard/">Containment spec</a>
+    </div>
+  </section>
+</Citadel>

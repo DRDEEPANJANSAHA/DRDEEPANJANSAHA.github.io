@@ -1,0 +1,60 @@
+---
+// /apex-cyber/ — Preserved Apex 100 library (AI-Driven Cybersecurity).
+// Zero deletion: all 100 deep pages remain at /apex-cyber/{slug}.html.
+import Citadel from '../../layouts/Citadel.astro';
+import { getCitation } from '../../data/verifiedCitations';
+const c = (id: string) => {
+  const x = getCitation(id);
+  return x ? `<a class="cite" href="${x.url}" rel="noopener" target="_blank">[${id}]</a>` : '';
+};
+---
+<Citadel
+  title="Apex 100 — AI-Driven Cybersecurity Problem Statements | Dr. Deepanjan Saha"
+  description="Preserved library: 100 apex-level AI-driven cybersecurity problem statements with MITRE ATLAS mappings, impact assessments, and measured countermeasures."
+  hub
+>
+  <section class="wrap prose" style={{ padding: '60px 28px' }}>
+    <div class="kicker" style={{ marginBottom: 8 }}>APEX 100 // AI-DRIVEN CYBERSECURITY // PRESERVED LIBRARY</div>
+    <h1>The Apex 100 — Cybersecurity Problem Statements</h1>
+    <p>
+      One hundred highest-leverage problem statements where AI meets the security stack:
+      detection, response, identity, supply chain, and the adversarial use of AI against the
+      estate. Each entry documents the problem, its kill-chain progression, the MITRE ATLAS
+      technique mapping, operational impact, and the measured countermeasure.
+      {c('mitre-atlas')} {c('nist-ai-rmf')} {c('nist-genai-profile')}
+    </p>
+
+    <h2>Attack-Family Index</h2>
+    <div style={{ display: 'grid', gridTemplate-columns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14 }}>
+      <a class="glass" href="/apex-cyber/#direct" style={{ padding: 18, color: 'inherit' }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--crimson)' }}>L1 · PERIMETER</div>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Direct &amp; Prompt</div>
+      </a>
+      <a class="glass" href="/apex-cyber/#indirect" style={{ padding: 18, color: 'inherit' }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--ice)' }}>L2/L4 · RAG + MEMORY</div>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Indirect &amp; Retrieval</div>
+      </a>
+      <a class="glass" href="/apex-cyber/#agentic" style={{ padding: 18, color: 'inherit' }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--emerald)' }}>L3 · MCP + TOOLS</div>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Agentic &amp; Tool Layer</div>
+      </a>
+      <a class="glass" href="/apex-cyber/#model" style={{ padding: 18, color: 'inherit' }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--gold)' }}>L4 · FINETUNES + QUANTS</div>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Model &amp; Weights</div>
+      </a>
+      <a class="glass" href="/apex-cyber/#eval" style={{ padding: 18, color: 'inherit' }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--crimson)' }}>L5 · GUARDRAILS + COST</div>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Evals &amp; Economics</div>
+      </a>
+      <a class="glass" href="/apex-cyber/#meta" style={{ padding: 18, color: 'inherit' }}>
+        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--ice)' }}>L6 · RELEASE GATE + META-LOOP</div>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Governance &amp; Meta</div>
+      </a>
+    </div>
+
+    <div class="disclaimer" role="note" style={{ marginTop: 26 }}>
+      <strong>CONTACT POLICY.</strong> Enterprise engagement inquiries route to
+      advisory@deepanjansaha.com only — no personal or informal channels are published on this site.
+    </div>
+  </section>
+</Citadel>

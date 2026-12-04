@@ -1,0 +1,45 @@
+---
+// /tools/ — Live Browser Engineering Lab. Two 100% client-side apps,
+// zero login wall, zero email gate, each with a non-reliance disclaimer.
+import Citadel from '../../layouts/Citadel.astro';
+import { DagRiskSimulator } from '../../components/DagRiskSimulator';
+import { McpPolicySandbox } from '../../components/McpPolicySandbox';
+---
+<Citadel
+  title="Engineering Lab — Live Security Tools | Dr. Deepanjan Saha"
+  description="Two live, client-side tools: the Conditional Attack-Path DAG risk simulator (Wilson 95% CIs, ADR export) and the MCP deterministic policy gate sandbox (OPA-style ALLOW/DENY/REQUIRE_HITL with SHA-256 traces)."
+>
+  <section class="wrap prose" style={{ padding: '60px 28px' }}>
+    <div class="kicker" style={{ marginBottom: 8 }}>TOOLS // LIVE ENGINEERING LAB</div>
+    <h1>Run the Architecture in Your Browser</h1>
+    <p>
+      Both tools are 100% client-side: nothing you type leaves this page, there is no login wall and no
+      email gate. Each tool states plainly what it does <em>not</em> measure.
+    </p>
+
+    <h2>01 — Conditional Attack-Path DAG Risk Simulator</h2>
+    <p style={{ color: 'var(--muted)', fontSize: 14 }}>
+      Adjust per-layer bypass probabilities, the correlation coefficient ρ, and your red-team sample
+      (n, k). Watch the residual containment risk move against the flawed independent baseline, and
+      export a one-click Architecture Decision Record (JSON or Markdown).
+    </p>
+    <div style={{ margin: '22px 0 40px' }}>
+      <DagRiskSimulator client:load />
+    </div>
+
+    <h2>02 — MCP Deterministic Policy Gate Sandbox</h2>
+    <p style={{ color: 'var(--muted)', fontSize: 14 }}>
+      Trigger realistic adversarial agent scenarios and inspect the deterministic policy decision with a
+      live SHA-256 trace hash. Flip the policy knobs to see how default-zero governance changes outcomes.
+    </p>
+    <div style={{ margin: '22px 0 40px' }}>
+      <McpPolicySandbox client:load />
+    </div>
+
+    <div class="disclaimer" role="note">
+      <strong>NON-RELIANCE NOTICE.</strong> These tools are architectural simulations. They do not test
+      your systems, discover vulnerabilities, or measure your residual risk. Treat outputs as decision
+      aids to be validated by a scoped assessment.
+    </div>
+  </section>
+</Citadel>

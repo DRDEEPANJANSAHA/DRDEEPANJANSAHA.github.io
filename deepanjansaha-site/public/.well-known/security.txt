@@ -1,0 +1,5 @@
+# RFC 9116 security.txt
+Policy: https://deepanjansaha.com/.well-known/security-policy/
+Contact: mailto:security@deepanjansaha.com
+Preferred-Languages: en
+Expires: 2026-12-31T00:00:00Z

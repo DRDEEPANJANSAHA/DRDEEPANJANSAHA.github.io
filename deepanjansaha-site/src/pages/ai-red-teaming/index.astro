@@ -1,0 +1,49 @@
+---
+// /ai-red-teaming/ — preserved legacy route, upgraded. Cross-linked to /red-team-architecture/.
+import Citadel from '../../layouts/Citadel.astro';
+import { DagRiskSimulator } from '../../components/DagRiskSimulator';
+import { getCitation } from '../../data/verifiedCitations';
+const c = (id: string) => {
+  const x = getCitation(id);
+  return x ? `<a class="cite" href="${x.url}" rel="noopener" target="_blank">[${id}]</a>` : '';
+};
+---
+<Citadel
+  title="AI Red Teaming — Continuous Offensive Architecture | Dr. Deepanjan Saha"
+  description="AI red teaming as continuous engineering: autonomous offensive harnesses, prompt-injection and data-poisoning simulation, residual-risk measurement with Wilson bounds, and automated regression gates."
+  hub
+>
+  <section class="wrap prose" style={{ padding: '60px 28px' }}>
+    <div class="kicker" style={{ marginBottom: 8 }}>AI RED TEAMING // PRESERVED ROUTE</div>
+    <h1>AI Red Teaming as Continuous Engineering</h1>
+    <p>
+      A point-in-time red team report is a photograph of a system that no longer exists by next sprint.
+      The discipline that holds up is an <em>offensive harness</em> that runs on every build:
+      the same injection, poisoning, and tool-abuse scenarios the adversary would run, wired into CI
+      so the residual-risk number moves with the code.
+      {c('nist-ai-rmf')}
+    </p>
+    <h2>The Measurement Discipline</h2>
+    <p>
+      Red-team output is not "we found N issues." It is a <strong>per-layer empirical bypass rate</strong>
+      with a Wilson 95% bound, fed into the conditional attack-path DAG. A layer is only "fixed" when
+      its Wilson-bounded bypass rate clears the gate threshold under the worst payload class —
+      not when the point estimate looks fine.
+      {c('owasp-llm-2025')}
+    </p>
+    <h2>Scenario Families</h2>
+    <p>Direct &amp; indirect prompt injection; RAG document poisoning; MCP tool-schema drift;
+      agentic excessive-agency abuse; model-extraction probes; and governance/meta-loop failures where
+      the release gate itself is the attack target. Each family maps to OWASP LLM 2025 categories
+      {c('owasp-llm-2025')} and OWASP Agentic ASI01–ASI10 {c('owasp-agentic')}, with inference-stage
+      technique coverage in MITRE ATLAS {c('mitre-atlas')}.</p>
+    <div style={{ margin: '24px 0 36px' }}>
+      <DagRiskSimulator client:load />
+    </div>
+    <div style={{ display: 'flex', gap: 12, margin: '26px 0', flexWrap: 'wrap' }}>
+      <a class="btn" href="/red-team-architecture/">Flagship: Red Team Architecture</a>
+      <a class="btn" href="/advisories/">Advisory disclosures</a>
+      <a class="btn" href="/tools/">Engineering lab</a>
+    </div>
+  </section>
+</Citadel>

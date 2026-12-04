@@ -1,0 +1,65 @@
+---
+// /zero-trust/ — preserved legacy route, upgraded. Cross-linked to flagship hub.
+import Citadel from '../../layouts/Citadel.astro';
+import { getCitation } from '../../data/verifiedCitations';
+const c = (id: string) => {
+  const x = getCitation(id);
+  return x ? `<a class="cite" href="${x.url}" rel="noopener" target="_blank">[${id}]</a>` : '';
+};
+---
+<Citadel
+  title="Zero Trust — Cryptographic Workload Identity for Agents | Dr. Deepanjan Saha"
+  description="Zero trust extended to agentic AI: SPIFFE/SPIRE workload identity for every agent, short-lived SVIDs, ReBAC policy evaluation on every tool call, and no ambient credentials in a 10,000-server estate."
+  hub
+>
+  <section class="wrap prose" style={{ padding: '60px 28px' }}>
+    <div class="kicker" style={{ marginBottom: 8 }}>ZERO TRUST // PRESERVED ROUTE</div>
+    <h1>Zero Trust for Autonomous Agents</h1>
+    <p>
+      Zero trust's original premise — no identity is trusted by location — becomes more, not less,
+      important once your workloads are <em>agents</em>. An agent that can read the internet and call
+      twelve MCP servers is a credential that moves. The answer is cryptographic workload identity:
+      every agent is a SVID, every tool call is a policy decision, and there are no ambient credentials
+      left to steal.
+      {c('spiffe')}
+    </p>
+    <h2>Identity Fabric</h2>
+    <h3>1 · SPIFFE Workload Identity</h3>
+    <p>
+      Each agent workload registers in SPIRE and receives a short-lived SVID {c('spire')}. The SVID is
+      the agent's identity — not its API key, not its IP, not its prompt. When the workload's trust
+      domain or its tool grants change, the SVID re-issues within the TTL; a compromised agent holds
+      only what the fabric currently asserts.
+    </p>
+    <h3>2 · ReBAC on Every Tool Call</h3>
+    <p>
+      OpenFGA evaluates relationship-based access on each tool invocation:
+      <code style={{ color: 'var(--ice)', fontSize: 13 }}>agent.svid --can--> tool</code> resolves
+      against the agent's current trust domain, the tool's server, and the data class the call touches.
+      Denials are logged with the full evaluation, so a policy miss is a traceable event, not a guess.
+      {c('openfga')}
+    </p>
+    <h3>3 · Default-Zero Capability Grants</h3>
+    <p>
+      A new agent joins with <em>zero</em> tool grants. Every capability — including egress to an
+      allowlisted destination — is an explicit, signed, versioned grant with an expiry. The union of
+      grants across connected MCP servers is the effective attack surface, and it is enumerable
+      because it is a policy graph, not a set of hard-coded allowlists in application code.
+      {c('owasp-agentic')}
+    </p>
+    <h2>Banking-Platform Posture</h2>
+    <p>
+      In global banking environments, the identity fabric must survive air-gapped zones and
+      confidential computing enclaves. SVIDs anchor TDX/SEV-SNP measurements so an enclave's
+      identity is bound to its remote attestation, not just a workload label
+      {c('intel-tdx')}{c('amd-sev-snp')}. DORA and EU CRA push the same posture on critical
+      digital infrastructure: no standing privileges, tamper-evident audit, 24-hour vulnerability
+      reporting posture {c('dora')}{c('eu-cra')}.
+    </p>
+    <div style={{ display: 'flex', gap: 12, margin: '26px 0', flexWrap: 'wrap' }}>
+      <a class="btn" href="/cybersecurity-architecture/">Flagship: Cybersecurity Architecture</a>
+      <a class="btn" href="/standard/">Containment spec</a>
+      <a class="btn" href="/trust/">Trust &amp; posture</a>
+    </div>
+  </section>
+</Citadel>

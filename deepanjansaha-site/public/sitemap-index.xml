@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sitemap index. Both sub-sitemaps are generated into dist by apex-gen/build.py
+     during run-wave.bat (REPO=dist/cloudflare/static). The citadel's own routes
+     are included in the combined sitemap.xml emitted by the generator; the
+     apex-sitemap.xml isolates the 200 deep pages for tooling. -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://deepanjansaha.com/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://deepanjansaha.com/apex-sitemap.xml</loc></sitemap>
+</sitemapindex>

@@ -1,0 +1,15 @@
+# Permanent 301 consolidation of all legacy origins to the sovereign root.
+# Cloudflare Pages _redirects supports one host per file, so this file maps the
+# PRIMARY legacy origin (github.io) via a Cloudflare worker/redirect route; the
+# .com/.org defensive domains map via Cloudflare DNS + page rules.
+#
+# Within-site path rewrites (zero broken links on migration):
+/standard      /standard/   301
+/mcp-security  /mcp-security/  301
+/rag-defense   /rag-defense/   301
+/ai-red-teaming /ai-red-teaming/ 301
+/zero-trust    /zero-trust/   301
+/apex          /apex/         301
+/apex-cyber     /apex-cyber/   301
+/ai-security-architecture /ai-security-architecture/ 301
+/cybersecurity-architecture /cybersecurity-architecture/ 301

@@ -1,0 +1,150 @@
+---
+// Sovereign Citadel layout. 100% static: all SEO-critical content ships in HTML.
+// Fonts: @fontsource only — zero external font hosts (Ironclad Rule 12).
+// JSON-LD: external self-origin file (CSP: script-src 'self').
+// All JS ships as hashed external chunks — zero inline script.
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  hub?: boolean; // long-form editorial: enables paper-mode toggle
+}
+const { title, description, canonical, hub = false } = Astro.props;
+const origin = Astro.env.PUBLIC_SITE_ORIGIN;
+const pageUrl = canonical ?? new URL(Astro.url.pathname, origin).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={pageUrl} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={pageUrl} />
+  <meta property="og:type" content="website" />
+  <meta name="robots" content="index,follow" />
+  <meta name="color-scheme" content="dark light" />
+  <script type="application/ld+json" src="/data/site-schema.json" />
+  <style>
+    :root { --void:#06090F; --blueprint:#0B132B; --glass:rgba(18,25,41,.72); --hairline:1px solid rgba(148,163,184,.14);
+      --emerald:#10B981; --gold:#D4AF37; --crimson:#E5484D; --ice:#38BDF8; --ink:#E2E8F0; --muted:#94A3B8;
+      --paper:#FAF8F5; --paper-ink:#141413; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; background:var(--void); color:var(--ink);
+      font-family:'Inter',system-ui,-apple-system,sans-serif; line-height:1.65; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Space Grotesk','Inter',system-ui,sans-serif; letter-spacing:-.01em; line-height:1.15; }
+    a { color:var(--ice); text-decoration:none; }
+    .wrap { max-width:1200px; margin:0 auto; padding:0 28px; position:relative; z-index:2; }
+    .grid-overlay { position:fixed; inset:0; z-index:0; pointer-events:none;
+      background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);
+      background-size:60px 60px; opacity:.5; }
+    .grain { position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.015;
+      background-image:radial-gradient(rgba(255,255,255,.5) .5px,transparent .5px); background-size:3px 3px; }
+    .accent-emerald{color:var(--emerald)} .accent-gold{color:var(--gold)} .accent-crimson{color:var(--crimson)} .accent-ice{color:var(--ice)}
+    .kicker { font-family:ui-monospace,'JetBrains Mono',monospace; font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--muted); }
+    .glass { background:var(--glass); border:var(--hairline); border-radius:14px; backdrop-filter:blur(12px); }
+    .tag { display:inline-block; font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.08em; color:var(--ice);
+      border:1px solid rgba(56,189,248,.25); padding:3px 9px; border-radius:999px; }
+    .tag.gold{color:var(--gold);border-color:rgba(212,175,55,.35)}
+    .tag.emerald{color:var(--emerald);border-color:rgba(16,185,129,.35)}
+    .tag.crimson{color:var(--crimson);border-color:rgba(229,72,77,.35)}
+    footer { position:relative; z-index:2; border-top:var(--hairline); padding:34px 0; color:var(--muted); font-size:13px; }
+    .foot-row { display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+    .foot-links { display:flex; gap:18px; flex-wrap:wrap; }
+    .foot-links a { color:var(--muted); }
+    .foot-links a:hover { color:var(--ice); }
+    .btn { display:inline-block; font-family:ui-monospace,monospace; font-size:13px; letter-spacing:.04em;
+      padding:11px 18px; border-radius:8px; border:var(--hairline); color:var(--ink); transition:all .2s; }
+    .btn:hover { border-color:var(--ice); color:var(--ice); }
+    .btn.primary { background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(16,185,129,.15)); border-color:rgba(56,189,248,.35); color:#fff; }
+    .btn.primary:hover { box-shadow:0 0 24px rgba(56,189,248,.25); }
+    .prose p { max-width:70ch; }
+    .prose p + p { margin-top:1em; }
+    .prose h2 { font-size:26px; margin:40px 0 12px; }
+    .prose h3 { font-size:19px; margin:26px 0 8px; }
+    .prose .cite { font-family:ui-monospace,monospace; font-size:11px; color:var(--muted); vertical-align:super; }
+    .disclaimer { border:var(--hairline); background:rgba(56,189,248,.05); border-radius:10px; padding:14px 16px;
+      font-size:13px; color:var(--muted); font-family:ui-monospace,monospace; }
+    .disclaimer strong { color:var(--ice); }
+    .disambig { font-family:ui-monospace,monospace; font-size:12px; color:var(--muted); border-left:2px solid var(--gold);
+      padding:8px 12px; background:rgba(212,175,55,.06); }
+    nav.global { position:sticky; top:0; z-index:50; backdrop-filter:blur(18px); background:rgba(6,9,15,.7);
+      border-bottom:var(--hairline); }
+    nav.global .bar { display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .brand { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px; letter-spacing:.02em; color:#fff; }
+    .brand small { display:block; font-family:ui-monospace,monospace; font-size:9px; letter-spacing:.22em; color:var(--muted); font-weight:400; }
+    .nav-links { display:flex; gap:22px; align-items:center; font-size:13px; }
+    .nav-links a { color:var(--muted); letter-spacing:.02em; }
+    .nav-links a:hover, .nav-links a.active { color:var(--ink); }
+    .nav-links .view-pill { border:var(--hairline); padding:5px 10px; border-radius:999px; font-family:ui-monospace,monospace; font-size:11px; color:var(--ice); }
+    .paper-toggle { font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.06em; border:var(--hairline);
+      border-radius:999px; padding:5px 11px; background:transparent; color:var(--muted); cursor:pointer; }
+    .paper-toggle:hover { color:var(--ink); border-color:var(--ice); }
+    body.paper .wrap, body.paper section, body.paper { background:var(--paper); color:var(--paper-ink); }
+    body.paper { background:var(--paper); }
+    body.paper .glass { background:#fff; border-color:rgba(20,20,19,.14); }
+    body.paper .kicker, body.paper .foot-txt { color:#6b6659; }
+    body.paper a { color:#0B5FA5; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+    @media (max-width:800px) { .nav-links { gap:14px; font-size:12px; } .nav-links .hide-sm { display:none; } }
+  </style>
+</head>
+<body>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="global" aria-label="Primary">
+    <div class="wrap bar">
+      <a class="brand" href="/">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
+      <div class="nav-links">
+        <a href="/standard/" class="hide-sm">Standard</a>
+        <a href="/advisory/" class="hide-sm">Advisory</a>
+        <a href="/tools/" class="hide-sm">Tools</a>
+        <a href="/credentials/" class="hide-sm">Credentials</a>
+        <a href="/trust/" class="hide-sm">Trust</a>
+        <a href="/advisory/" class="btn primary">Work with me</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    {hub && <div class="wrap" style="margin:18px 0 0"><button class="paper-toggle" id="paperToggle" type="button">◐ Dark Citadel / Editorial Paper</button></div>}
+    <slot />
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div class="foot-txt">© {new Date().getFullYear()} Dr. Deepanjan Saha — Chief Cybersecurity Architect. Entity: cybersecurity/AI-security executive (Mizuho Global Services), not the NIT Rourkela academic of the same name.</div>
+      <div class="foot-links">
+        <a href="/credentials/">Credentials</a>
+        <a href="/trust/">Trust</a>
+        <a href="/standard/">Standard</a>
+        <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Paper-mode toggle (persisted)
+    (function () {
+      var b = document.getElementById('paperToggle');
+      if (!b) return;
+      var saved = localStorage.getItem('ds-paper');
+      if (saved === '1') document.body.classList.add('paper');
+      b.addEventListener('click', function () {
+        var on = document.body.classList.toggle('paper');
+        localStorage.setItem('ds-paper', on ? '1' : '0');
+      });
+      // ?view=boardroom|architect
+      var q = new URLSearchParams(location.search);
+      var view = q.get('view');
+      if (view) localStorage.setItem('ds-view', view);
+      document.documentElement.dataset.view = localStorage.getItem('ds-view') || 'boardroom';
+    })();
+  </script>
+</body>
+</html>
