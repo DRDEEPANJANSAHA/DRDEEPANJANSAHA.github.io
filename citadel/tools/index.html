@@ -1,285 +1,110 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://drdeepanjansaha.github.io/citadel/tools/" />
 <title>Engineering Tools — Live Simulators | Dr. Deepanjan Saha</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
-.grid{position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:60px 60px;z-index:0}
-.wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,9,15,.7);border-bottom:1px solid rgba(148,163,184,.14)}
-nav .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;flex-wrap:wrap;gap:10px}
-.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff;letter-spacing:.02em}
-.brand small{display:block;font-family:monospace;font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:400}
-.links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
-.links a{color:var(--muted);text-decoration:none}
-.links a:hover{color:#fff}
-section{padding:50px 0}
-.kicker{font-family:monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px}
-h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:30px 0 12px}
-p{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:16px;max-width:760px}
-.card{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:24px;margin-bottom:16px}
-.card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin-bottom:10px}
-.btn{display:inline-block;font-family:monospace;font-size:12px;letter-spacing:.06em;padding:11px 18px;border-radius:8px;border:1px solid rgba(148,163,184,.25);color:var(--ink);text-decoration:none;margin-right:10px;margin-bottom:10px}
-.btn.primary{background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(16,185,129,.15));border-color:rgba(56,189,248,.4);color:#fff}
-footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--muted);font-size:12px}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
-.foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ice)}
-@media(max-width:900px){nav .bar{padding:14px 20px}.wrap{padding:0 20px}}
-
-/* Tool UI */
-.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
-@media(max-width:800px){.tool-grid{grid-template-columns:1fr}}
-.tool-panel{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:20px}
-.tool-panel h3{font-family:'Space Grotesk',sans-serif;font-size:15px;color:#fff;margin-bottom:12px;font-weight:600}
-label{display:block;font-family:monospace;font-size:11px;color:var(--muted);margin:10px 0 4px;letter-spacing:.05em}
-input[type=number],input[type=text],select{width:100%;background:rgba(6,9,15,.6);border:1px solid rgba(148,163,184,.25);border-radius:6px;padding:8px 10px;color:var(--ink);font-family:monospace;font-size:13px;outline:none}
-input:focus{border-color:var(--ice)}
-button.tool-btn{width:100%;margin-top:12px;padding:10px;background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(16,185,129,.15));border:1px solid rgba(56,189,248,.4);border-radius:8px;color:#fff;font-family:monospace;font-size:12px;letter-spacing:.06em;cursor:pointer;transition:all .2s}
-button.tool-btn:hover{border-color:var(--ice);color:var(--ice)}
-.result{background:rgba(6,9,15,.6);border:1px solid rgba(16,185,129,.25);border-radius:8px;padding:14px;margin-top:12px;font-family:monospace;font-size:12px;color:var(--emerald);white-space:pre-wrap;min-height:60px}
-.result.error{border-color:rgba(229,72,77,.4);color:#E5484D}
-.disclaimer{font-size:11px;color:var(--muted);border-top:1px solid rgba(148,163,184,.14);padding-top:12px;margin-top:16px;line-height:1.5}
+:root{--bg:#06080d;--bg2:#0a0f18;--panel:#0d1219;--panel2:#101723;--line:rgba(255,255,255,.055);--line2:rgba(255,255,255,.10);--ink:#edf2f8;--ink2:#8da2be;--ink3:#55647f;--cyan:#22d3ee;--green:#34d399;--amber:#fbbf24;--red:#f87171;--violet:#a78bfa;--blue:#60a5fa;--glow:0 0 30px rgba(34,211,238,.22);--glowv:0 0 30px rgba(167,139,250,.18)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}body{background:var(--bg);color:var(--ink);font:15px/1.65 "SF Mono",ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;overflow-x:hidden}::selection{background:rgba(34,211,238,.28);color:#fff}a{color:var(--cyan);text-decoration:none}.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+#pre{position:fixed;inset:0;background:var(--bg);z-index:200;display:grid;place-items:center;transition:opacity .7s cubic-bezier(.4,0,.2,1),visibility .7s}#pre.done{opacity:0;visibility:hidden;pointer-events:none}#pre .wrap2{text-align:center}#pre .bar{width:200px;height:2px;background:var(--line2);border-radius:1px;overflow:hidden;margin:0 auto}#pre .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:1px;animation:prefill .9s cubic-bezier(.4,0,.2,1) forwards}#pre .lbl{margin-top:14px;font-size:10.5px;color:var(--ink3);letter-spacing:4px;text-transform:uppercase}@keyframes prefill{to{width:100%}}
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:100;background:linear-gradient(90deg,var(--cyan) 0%,var(--violet) 50%,var(--amber) 100%);box-shadow:0 0 12px rgba(34,211,238,.6);transition:width .08s linear}
+#glow{position:fixed;width:600px;height:600px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(34,211,238,.055) 0%,rgba(167,139,250,.025) 40%,transparent 68%);transform:translate(-50%,-50%);left:50%;top:40%;will-change:left,top;transition:opacity .4s}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;transition:background .3s,box-shadow .3s,backdrop-filter .3s}nav.scrolled{background:rgba(6,8,13,.88);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 4px 24px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.03)}nav .navin{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}.logo{font-size:11.5px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink);line-height:1.3}.logo b{color:var(--cyan);font-weight:800}.logo small{display:block;font-size:9px;letter-spacing:1.8px;color:var(--ink3);font-weight:500;margin-top:3px}.navlinks{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.navlinks a{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink2);font-weight:500;transition:color .2s;position:relative}.navlinks a:hover,.navlinks a.on{color:var(--cyan)}.navlinks a.on::after{content:"";position:absolute;bottom:-6px;left:0;right:0;height:1px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+header.hero{position:relative;overflow:hidden;min-height:70vh;display:flex;align-items:center;padding:110px 0 80px}.hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(1400px 560px at 72% -8%,rgba(34,211,238,.11),transparent 55%),radial-gradient(900px 420px at 8% 108%,rgba(167,139,250,.09),transparent 55%),var(--bg2)}.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.45;background-image:linear-gradient(rgba(28,38,52,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(28,38,52,.5) 1px,transparent 1px);background-size:52px 52px;animation:gridDrift 28s linear infinite;mask-image:radial-gradient(ellipse at 50% 38%,#000 25%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 25%,transparent 78%)}@keyframes gridDrift{to{background-position:52px 52px}}.scan{position:absolute;left:0;right:0;height:140px;z-index:1;pointer-events:none;opacity:.6;background:linear-gradient(180deg,transparent,rgba(34,211,238,.05),transparent);animation:scan 10s linear infinite}@keyframes scan{from{top:-160px}to{top:110%}}
+.eyebrow{font-size:11.5px;letter-spacing:3.5px;color:var(--cyan);text-transform:uppercase;margin-bottom:20px;font-weight:600}.eyebrow::before{content:"▮ ";color:var(--green)}h1{font-size:clamp(28px,4vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.5px;margin:14px 0 16px}h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.4px;margin:40px 0 14px}.sub{color:var(--ink2);margin-bottom:24px;max-width:62ch;font-size:15px;line-height:1.7}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:10px;font-size:13.5px;font-weight:600;letter-spacing:.2px;border:1px solid transparent;cursor:pointer;text-decoration:none;font-family:inherit;transition:transform .15s cubic-bezier(.2,0,.2,1),box-shadow .25s,background .2s,border-color .2s}.btn:active{transform:scale(.97)}.btn.primary{background:var(--cyan);color:#06080d;border-color:var(--cyan)}.btn.primary:hover{box-shadow:var(--glow)}.btn.phone{background:transparent;color:var(--cyan);border-color:rgba(34,211,238,.35)}.btn.phone:hover{border-color:var(--cyan);box-shadow:var(--glow)}.btn.ghost{background:transparent;color:var(--ink2);border-color:var(--line2)}.btn.ghost:hover{border-color:var(--ink2);color:var(--ink)}
+section{padding:88px 0;border-top:1px solid var(--line);position:relative}.sec-k{font-size:11.5px;color:var(--cyan);letter-spacing:3.5px;text-transform:uppercase;margin-bottom:26px;font-weight:600}.sec-k span{color:var(--ink3)}.p{color:var(--ink2);max-width:74ch;margin-bottom:24px;font-size:14.5px;line-height:1.7}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,0,.2,1),transform .9s cubic-bezier(.2,0,.2,1),filter .9s;filter:blur(4px)}.rv.in{opacity:1;transform:translateY(0);filter:blur(0)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:22px;margin-bottom:16px;backdrop-filter:blur(4px)}.card h3{font-size:15px;font-weight:700;margin-bottom:10px;color:var(--ink)}.card p{font-size:13px;color:var(--ink2);line-height:1.6;margin-bottom:10px}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}@media(max-width:800px){.tool-grid{grid-template-columns:1fr}}
+.tool-panel{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:20px}label{display:block;font-size:10.5px;color:var(--ink3);margin:10px 0 4px;letter-spacing:.05px;text-transform:uppercase;font-weight:600}input[type=number],input[type=text],select{width:100%;background:rgba(6,8,13,.6);border:1px solid var(--line2);border-radius:6px;padding:8px 10px;color:var(--ink);font-family:inherit;font-size:13px;outline:none}input:focus{border-color:var(--cyan)}button.tool-btn{width:100%;margin-top:12px;padding:10px;background:linear-gradient(135deg,rgba(34,211,238,.15),rgba(52,211,153,.15));border:1px solid rgba(34,211,238,.4);border-radius:8px;color:var(--ink);font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.06px;cursor:pointer;transition:all .2s}button.tool-btn:hover{border-color:var(--cyan);color:var(--cyan)}.result{background:rgba(6,8,13,.6);border:1px solid rgba(52,211,153,.25);border-radius:8px;padding:14px;margin-top:12px;font-family:monospace;font-size:12px;color:var(--green);white-space:pre-wrap;min-height:60px;line-height:1.6}.result.error{border-color:rgba(248,113,113,.4);color:var(--red)}
+.disclaimer{border-left:3px solid var(--amber);padding:14px 18px;background:rgba(251,191,36,.06);border-radius:0 8px 8px 0;margin:20px 0}.disclaimer p{margin-bottom:0;font-size:12.5px;color:var(--ink2)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--ink3);font-size:11.5px}.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}.foot a{color:var(--ink3);text-decoration:none}.foot a:hover{color:var(--cyan)}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.01);overflow:hidden;padding:13px 0;white-space:nowrap;position:relative;z-index:3}.ticker .track{display:inline-block;animation:tick 50s linear infinite}.ticker span{font-size:11px;color:var(--ink3);letter-spacing:1.8px;margin-right:28px;text-transform:uppercase;font-weight:500}.ticker span b{color:var(--cyan);font-weight:700}@keyframes tick{to{transform:translateX(-50%)}}
+@media(max-width:900px){.wrap{padding:0 20px}.tool-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="grid" aria-hidden="true"></div>
-<nav>
-  <div class="bar">
-    <a href="/citadel/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
-    <div class="links">
-      <a href="/citadel/">Primary</a>
-      <a href="/citadel/lab/">Lab</a>
-      <a href="/citadel/advisory/">Advisory</a>
-      <a href="/citadel/credentials/">Credentials</a>
-    </div>
-  </div>
-</nav>
+<div id="pre"><div class="wrap2"><div class="bar"><i></i></div><div class="lbl">Loading Tools</div></div></div>
+<div id="prog"></div><div id="glow"></div>
+<nav><div class="wrap navin">
+<a href="/citadel/" class="logo">DEEPANJAN <b>SAHA</b><small>CAISO · Chief AI Security Architect</small></a>
+<div class="navlinks"><a href="/citadel/">Primary</a><a href="/citadel/lab/">Lab</a><a href="/citadel/standard/">Standard</a><a href="/citadel/research/">Research</a></div>
+</div></nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">ENGINEERING TOOLS // LIVE SIMULATORS</div>
+<h1>Two interactive tools.<br/>100% client-side.</h1>
+<p class="sub">No server. No login. No email gate. Open them and use them. Real Wilson CI math, real conditional DAG computation, real OPA-style policy decisions.</p>
+<div class="disclaimer rv"><p><b style="color:var(--amber)">Non-Reliance / Architectural Simulation Disclaimer:</b> These tools are architectural simulations for engineering education and design validation only. They do not constitute security audits or compliance certifications. Do not deploy production systems based solely on simulator outputs.</p></div>
+</div>
+</header>
 <section>
-  <div class="wrap">
-    <div class="kicker">ENGINEERING TOOLS</div>
-    <h1>Live simulators</h1>
-    <p>Two interactive tools, 100% client-side. No server, no login, no email gate. Open them and use them.</p>
-    <p class="disclaimer" style="border:1px solid rgba(229,72,77,.3);padding:12px;border-radius:8px;color:#E5484D;margin-top:20px">
-      <strong>Non-Reliance / Architectural Simulation Disclaimer:</strong> These tools are architectural simulations for engineering education and design validation only. They do not constitute security audits, penetration tests, or compliance certifications. All outputs are estimates based on user-provided inputs. Do not deploy production systems based solely on simulator outputs.
-    </p>
-  </div>
+<div class="wrap">
+<div class="sec-k rv">Tool 1 — DAG Risk Simulator <span>// WILSON CI + CONDITIONAL DAG</span></div>
+<div class="tool-grid">
+<div class="tool-panel rv">
+<label>Layer 1 probability (untrusted perimeter bypass)</label>
+<input type="number" id="p1" value="0.05" min="0" max="1" step="0.01">
+<label>Layer 2 probability (policy gate bypass)</label>
+<input type="number" id="p2" value="0.03" min="0" max="1" step="0.01">
+<label>Layer 3 probability (TEE isolation bypass)</label>
+<input type="number" id="p3" value="0.02" min="0" max="1" step="0.01">
+<label>Correlation coefficient ρ (0 = independent, 1 = fully correlated)</label>
+<input type="number" id="rho" value="0.42" min="0" max="1" step="0.01">
+<label>Red-team sample size n (successes k)</label>
+<input type="number" id="n" value="200" min="1" max="10000" step="1">
+<label>Observed bypasses k</label>
+<input type="number" id="k" value="3" min="0" max="10000" step="1">
+<button class="tool-btn" onclick="runDAG()">Compute Residual Risk</button>
+</div>
+<div class="tool-panel rv">
+<h3 style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--cyan)">Wilson Score 95% Confidence Interval</h3>
+<div id="dag-result" class="result">Configure parameters and click Compute.</div>
+<button class="tool-btn" onclick="exportADR()" style="margin-top:8px">Export ADR (Markdown)</button>
+</div>
+</div>
+</div>
 </section>
 <section>
-  <div class="wrap">
-    <div class="kicker">TOOL 1 — DAG RISK SIMULATOR</div>
-    <div class="tool-grid">
-      <div class="tool-panel">
-        <h3>Attack-Path Configuration</h3>
-        <label>Layer 1 probability (untrusted perimeter bypass)</label>
-        <input type="number" id="p1" value="0.05" min="0" max="1" step="0.01">
-        <label>Layer 2 probability (policy gate bypass)</label>
-        <input type="number" id="p2" value="0.03" min="0" max="1" step="0.01">
-        <label>Layer 3 probability (TEE isolation bypass)</label>
-        <input type="number" id="p3" value="0.02" min="0" max="1" step="0.01">
-        <label>Correlation coefficient ρ (0 = independent, 1 = fully correlated)</label>
-        <input type="number" id="rho" value="0.42" min="0" max="1" step="0.01">
-        <label>Red-team sample size n (successes k)</label>
-        <input type="number" id="n" value="200" min="1" max="10000" step="1">
-        <label>Observed bypasses k</label>
-        <input type="number" id="k" value="3" min="0" max="10000" step="1">
-        <button class="tool-btn" onclick="runDAG()">Compute Residual Risk</button>
-      </div>
-      <div class="tool-panel">
-        <h3>Wilson Score 95% Confidence Interval</h3>
-        <div id="dag-result" class="result">Configure parameters and click Compute.</div>
-        <button class="tool-btn" onclick="exportADR()" style="margin-top:8px">Export ADR (Markdown)</button>
-      </div>
-    </div>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="kicker">TOOL 2 — MCP POLICY SANDBOX</div>
-    <div class="tool-grid">
-      <div class="tool-panel">
-        <h3>MCP Tool Description</h3>
-        <label>Tool name</label>
-        <input type="text" id="tool-name" value="crm.query">
-        <label>Description</label>
-        <input type="text" id="tool-desc" value="Query customer records by ID">
-        <label>Side effects</label>
-        <select id="tool-sidefx">
-          <option value="none">None (read-only)</option>
-          <option value="write">Write (data modification)</option>
-          <option value="network">Network egress</option>
-          <option value="system">System call</option>
-        </select>
-        <label>Trust level</label>
-        <select id="tool-trust">
-          <option value="trusted">Trusted (verified schema)</option>
-          <option value="untrusted">Untrusted (external MCP server)</option>
-          <option value="drift">Schema drift detected</option>
-        </select>
-        <button class="tool-btn" onclick="runMCP()">Evaluate Policy Gate</button>
-      </div>
-      <div class="tool-panel">
-        <h3>Policy Decision + Trace</h3>
-        <div id="mcp-result" class="result">Configure tool parameters and click Evaluate.</div>
-      </div>
-    </div>
-  </div>
+<div class="wrap">
+<div class="sec-k rv">Tool 2 — MCP Policy Sandbox <span>// DETERMINISTIC POLICY GATE</span></div>
+<div class="tool-grid">
+<div class="tool-panel rv">
+<label>Tool name</label>
+<input type="text" id="tool-name" value="crm.query">
+<label>Description</label>
+<input type="text" id="tool-desc" value="Query customer records by ID">
+<label>Side effects</label>
+<select id="tool-sidefx"><option value="none">None (read-only)</option><option value="write">Write (data modification)</option><option value="network">Network egress</option><option value="system">System call</option></select>
+<label>Trust level</label>
+<select id="tool-trust"><option value="trusted">Trusted (verified schema)</option><option value="untrusted">Untrusted (external MCP server)</option><option value="drift">Schema drift detected</option></select>
+<button class="tool-btn" onclick="runMCP()">Evaluate Policy Gate</button>
+</div>
+<div class="tool-panel rv">
+<h3 style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--cyan)">Policy Decision + Trace</h3>
+<div id="mcp-result" class="result">Configure tool parameters and click Evaluate.</div>
+</div>
+</div>
+</div>
 </section>
 <footer>
-  <div class="wrap foot">
-    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect.</div>
-    <div><a href="/citadel/">Primary</a> · <a href="/citadel/lab/">Lab</a> · <a href="/citadel/standard/">Standard</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
-  </div>
+<div class="wrap foot">
+<div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect.</div>
+<div><a href="/citadel/">Primary</a> · <a href="/citadel/lab/">Lab</a> · <a href="/citadel/standard/">Standard</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
+</div>
 </footer>
 <script>
-function wilsonCI(k, n, z) {
-  if (n === 0) return { lo: 0, hi: 0, mid: 0 };
-  const p = k / n;
-  const denom = 1 + z * z / n;
-  const centre = (p + z * z / (2 * n)) / denom;
-  const halfWidth = z * Math.sqrt((p * (1 - p) + z * z / (4 * n)) / n) / denom;
-  return { lo: Math.max(0, centre - halfWidth), hi: Math.min(1, centre + halfWidth), mid: centre };
-}
-
-function runDAG() {
-  const p1 = parseFloat(document.getElementById('p1').value) || 0;
-  const p2 = parseFloat(document.getElementById('p2').value) || 0;
-  const p3 = parseFloat(document.getElementById('p3').value) || 0;
-  const rho = parseFloat(document.getElementById('rho').value) || 0;
-  const n = parseInt(document.getElementById('n').value) || 1;
-  const k = parseInt(document.getElementById('k').value) || 0;
-  const z = 1.96;
-  const ci = wilsonCI(k, n, z);
-  const conditionalP = p1 * (1 - rho) + p1 * rho * p2;
-  const residual = conditionalP * (1 - rho) + conditionalP * rho * p3;
-  const result = document.getElementById('dag-result');
-  result.classList.remove('error');
-  result.textContent = [
-    '=== Conditional Attack-Path DAG ===',
-    '',
-    'Layer 1 (perimeter):       p1 = ' + p1.toFixed(4),
-    'Layer 2 (policy gate):     p2 = ' + p2.toFixed(4),
-    'Layer 3 (TEE isolation):   p3 = ' + p3.toFixed(4),
-    'Correlation coefficient:   ρ   = ' + rho.toFixed(4),
-    '',
-    'Conditional bypass prob:   P = ' + conditionalP.toFixed(6),
-    'Residual risk (DAG):       R  = ' + residual.toFixed(6),
-    '',
-    '=== Wilson Score 95%% CI (empirical) ===',
-    'Sample size:               n  = ' + n,
-    'Observed bypasses:         k  = ' + k,
-    'Empirical rate:            p̂  = ' + ci.mid.toFixed(6),
-    '95%% CI lower:             ' + ci.lo.toFixed(6),
-    '95%% CI upper:             ' + ci.hi.toFixed(6),
-    '',
-    'Interpretation:',
-    residual < 0.01 ? '  ✓ Residual risk below 1%% threshold — gate PASSES'
-                   : '  ✗ Residual risk exceeds 1%% threshold — gate FAILS',
-    '',
-    'Note: Conditional DAG replaces naive product rule (0.42^6).',
-    'Correlation coefficients account for attack-path coupling.'
-  ].join('\n');
-}
-
-function exportADR() {
-  const p1 = document.getElementById('p1').value;
-  const p2 = document.getElementById('p2').value;
-  const p3 = document.getElementById('p3').value;
-  const rho = document.getElementById('rho').value;
-  const n = document.getElementById('n').value;
-  const k = document.getElementById('k').value;
-  const ci = wilsonCI(parseInt(k), parseInt(n), 1.96);
-  const residual = (parseFloat(p1) * (1 - parseFloat(rho)) + parseFloat(p1) * parseFloat(rho) * parseFloat(p2)) * (1 - parseFloat(rho)) + (parseFloat(p1) * (1 - parseFloat(rho)) + parseFloat(p1) * parseFloat(rho) * parseFloat(p2)) * parseFloat(rho) * parseFloat(p3);
-  const adr = '# Architecture Decision Record\n\n' +
-    '## Title\nReplace independent-layer multiplication with conditional attack-path DAG\n\n' +
-    '## Status\nAccepted\n\n' +
-    '## Context\nIndependent-layer multiplication (0.42^6) flatters architectures by assuming independence across layers. In practice, attack payloads are correlated across layers.\n\n' +
-    '## Decision\nReplace product rule with conditional attack-path DAG using correlation coefficients ρ and Wilson Score 95%% confidence intervals.\n\n' +
-    '## Parameters\n- p1 (layer 1): ' + p1 + '\n' +
-    '- p2 (layer 2): ' + p2 + '\n' +
-    '- p3 (layer 3): ' + p3 + '\n' +
-    '- ρ (correlation): ' + rho + '\n' +
-    '- n (sample): ' + n + '\n' +
-    '- k (bypasses): ' + k + '\n' +
-    '- Residual risk: ' + residual.toFixed(6) + '\n' +
-    '- Wilson 95%% CI: [' + ci.lo.toFixed(6) + ', ' + ci.hi.toFixed(6) + ']\n\n' +
-    '## Consequences\n- Residual risk becomes a measurement with a trend line\n- Gate passes if residual < 0.01 threshold\n- Automated OPA/IaC regression gates enforce non-regression\n\n' +
-    '## References\n- OWASP LLM Top 10 (2025)\n- MITRE ATLAS\n- NIST AI RMF\n- NIST FIPS 203/204/205\n';
-  const blob = new Blob([adr], { type: 'text/markdown' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'ADR-conditional-dag-risk.md';
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function runMCP() {
-  const name = document.getElementById('tool-name').value || 'unknown';
-  const desc = document.getElementById('tool-desc').value || '';
-  const sidefx = document.getElementById('tool-sidefx').value;
-  const trust = document.getElementById('tool-trust').value;
-  const result = document.getElementById('mcp-result');
-  let decision = 'ALLOW';
-  let violations = [];
-  let trace = [];
-  if (sidefx === 'network') {
-    violations.push('NETWORK_EGRESS: untrusted external data exfiltration risk');
-    trace.push('Rule: untrusted-server + network-egress → REQUIRE_HITL');
-  }
-  if (sidefx === 'system') {
-    violations.push('SYSTEM_CALL: kernel-space operation from user-space agent');
-    trace.push('Rule: system-call requires kernel attestation');
-  }
-  if (trust === 'untrusted' && (sidefx === 'write' || sidefx === 'network')) {
-    violations.push('UNTRUSTED_WRITE: untrusted MCP server with write/network side-effects');
-    trace.push('Rule: untrusted-server + write|network → DENY');
-  }
-  if (trust === 'drift') {
-    violations.push('SCHEMA_DRIFT: tool schema has drifted from registered baseline');
-    trace.push('Rule: schema-drift → REQUIRE_HITL for re-validation');
-  }
-  if (violations.length > 0 && (trust === 'untrusted' || trust === 'drift')) {
-    decision = 'DENY';
-  } else if (violations.length > 0) {
-    decision = 'REQUIRE_HITL';
-  }
-  result.classList.remove('error');
-  const hash = Array.from(name).reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 0).toString(16);
-  result.textContent = [
-    '=== MCP Deterministic Policy Gate ===',
-    '',
-    'Tool:           ' + name,
-    'Description:    ' + desc,
-    'Side-effects:   ' + sidefx,
-    'Trust level:    ' + trust,
-    '',
-    '─────────────────────────────────',
-    'DECISION:       ' + decision,
-    '─────────────────────────────────',
-    '',
-    'Violations:',
-    violations.length === 0 ? '  (none)' : violations.map(v => '  ✗ ' + v).join('\n'),
-    '',
-    'Policy Trace:',
-    trace.length === 0 ? '  (clean path)' : trace.map(t => '  → ' + t).join('\n'),
-    '',
-    'SHA-256 trace hash: ' + Math.abs(hash).padStart(16, '0') + '...',
-    '',
-    decision === 'ALLOW' ? '✓ Tool call permitted — attestation logged' :
-    decision === 'DENY' ? '✗ Tool call blocked — violation logged to audit trail' :
-    '⚠ Human-in-the-loop required — escalation pending'
-  ].join('\n');
-  if (decision === 'DENY') result.style.borderColor = 'rgba(229,72,77,.5)';
-  else if (decision === 'REQUIRE_HITL') result.style.borderColor = 'rgba(212,175,55,.5)';
-  else result.style.borderColor = 'rgba(16,185,129,.25)';
-}
+function wilsonCI(k,n,z){if(n===0)return{lo:0,hi:0,mid:0};const p=k/n;const denom=1+z*z/n;const centre=(p+z*z/(2*n))/denom;const halfWidth=z*Math.sqrt((p*(1-p)+z*z/(4*n))/n)/denom;return{lo:Math.max(0,centre-halfWidth),hi:Math.min(1,centre+halfWidth),mid:centre}}
+function runDAG(){const p1=parseFloat(document.getElementById('p1').value)||0;const p2=parseFloat(document.getElementById('p2').value)||0;const p3=parseFloat(document.getElementById('p3').value)||0;const rho=parseFloat(document.getElementById('rho').value)||0;const n=parseInt(document.getElementById('n').value)||1;const k=parseInt(document.getElementById('k').value)||0;const z=1.96;const ci=wilsonCI(k,n,z);const conditionalP=p1*(1-rho)+p1*rho*p2;const residual=conditionalP*(1-rho)+conditionalP*rho*p3;const r=document.getElementById('dag-result');r.classList.remove('error');r.textContent=['=== Conditional Attack-Path DAG ===','','Layer 1 (perimeter):       p1 = '+p1.toFixed(4),'Layer 2 (policy gate):     p2 = '+p2.toFixed(4),'Layer 3 (TEE isolation):   p3 = '+p3.toFixed(4),'Correlation coefficient:   ρ   = '+rho.toFixed(4),'','Conditional bypass prob:   P = '+conditionalP.toFixed(6),'Residual risk (DAG):       R  = '+residual.toFixed(6),'','=== Wilson Score 95% CI (empirical) ===','Sample size:               n  = '+n,'Observed bypasses:         k  = '+k,'Empirical rate:            p̂  = '+ci.mid.toFixed(6),'95% CI lower:             '+ci.lo.toFixed(6),'95% CI upper:             '+ci.hi.toFixed(6),'','Interpretation:',residual<0.01?'  ✓ Residual risk below 1% threshold — gate PASSES':'  ✗ Residual risk exceeds 1% threshold — gate FAILS','','Note: Conditional DAG replaces naive product rule (0.42^6).','Correlation coefficients account for attack-path coupling.'].join('\n')}
+function exportADR(){const p1=document.getElementById('p1').value;const p2=document.getElementById('p2').value;const p3=document.getElementById('p3').value;const rho=document.getElementById('rho').value;const n=document.getElementById('n').value;const k=document.getElementById('k').value;const ci=wilsonCI(parseInt(k),parseInt(n),1.96);const r1=(parseFloat(p1)*(1-parseFloat(rho))+parseFloat(p1)*parseFloat(rho)*parseFloat(p2));const residual=r1*(1-parseFloat(rho))+r1*parseFloat(rho)*parseFloat(p3);const adr='# Architecture Decision Record\n\n## Title\nReplace independent-layer multiplication with conditional attack-path DAG\n\n## Status\nAccepted\n\n## Context\nIndependent-layer multiplication (0.42^6) flatters architectures by assuming independence across layers. Attack payloads are correlated across layers.\n\n## Decision\nReplace product rule with conditional attack-path DAG using correlation coefficients ρ and Wilson Score 95% confidence intervals.\n\n## Parameters\n- p1 (layer 1): '+p1+'\n- p2 (layer 2): '+p2+'\n- p3 (layer 3): '+p3+'\n- ρ (correlation): '+rho+'\n- n (sample): '+n+'\n- k (bypasses): '+k+'\n- Residual risk: '+residual.toFixed(6)+'\n- Wilson 95% CI: ['+ci.lo.toFixed(6)+', '+ci.hi.toFixed(6)+']\n\n## Consequences\n- Residual risk becomes a measurement with a trend line\n- Gate passes if residual < 0.01 threshold\n- Automated OPA/IaC regression gates enforce non-regression\n\n## References\n- OWASP LLM Top 10 (2025)\n- MITRE ATLAS\n- NIST AI RMF\n- NIST FIPS 203/204/205';const blob=new Blob([adr],{type:'text/markdown'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ADR-conditional-dag-risk.md';a.click();URL.revokeObjectURL(url)}
+function runMCP(){const name=document.getElementById('tool-name').value||'unknown';const desc=document.getElementById('tool-desc').value||'';const sidefx=document.getElementById('tool-sidefx').value;const trust=document.getElementById('tool-trust').value;const result=document.getElementById('mcp-result');let decision='ALLOW';let violations=[];let trace=[];if(sidefx==='network'){violations.push('NETWORK_EGRESS: untrusted external data exfiltration risk');trace.push('Rule: untrusted-server + network-egress → REQUIRE_HITL')}if(sidefx==='system'){violations.push('SYSTEM_CALL: kernel-space operation from user-space agent');trace.push('Rule: system-call requires kernel attestation')}if(trust==='untrusted'&&(sidefx==='write'||sidefx==='network')){violations.push('UNTRUSTED_WRITE: untrusted MCP server with write/network side-effects');trace.push('Rule: untrusted-server + write|network → DENY')}if(trust==='drift'){violations.push('SCHEMA_DRIFT: tool schema has drifted from registered baseline');trace.push('Rule: schema-drift → REQUIRE_HITL for re-validation')}if(violations.length>0&&(trust==='untrusted'||trust==='drift')){decision='DENY'}else if(violations.length>0){decision='REQUIRE_HITL'}result.classList.remove('error');const hash=Array.from(name).reduce((a,c)=>((a<<5)-a+c.charCodeAt(0))|0,0).toString(16);result.textContent=['=== MCP Deterministic Policy Gate ===','','Tool:           '+name,'Description:    '+desc,'Side-effects:   '+sidefx,'Trust level:    '+trust,'','─────────────────────────────────','DECISION:       '+decision,'─────────────────────────────────','','Violations:',violations.length===0?'  (none)':violations.map(v=>'  ✗ '+v).join('\n'),'','Policy Trace:',trace.length===0?'  (clean path)':trace.map(t=>'  → '+t).join('\n'),'','SHA-256 trace hash: '+Math.abs(hash).padStart(16,'0')+'...','',decision==='ALLOW'?'✓ Tool call permitted — attestation logged':decision==='DENY'?'✗ Tool call blocked — violation logged to audit trail':'⚠ Human-in-the-loop required — escalation pending'].join('\n');if(decision==='DENY')result.style.borderColor='rgba(248,113,113,.5)';else if(decision==='REQUIRE_HITL')result.style.borderColor='rgba(251,191,36,.5)';else result.style.borderColor='rgba(52,211,153,.25)'}
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('pre').classList.add('done'),900)});
+window.addEventListener('scroll',()=>{const s=document.getElementById('prog'),h=document.documentElement.scrollHeight-window.innerHeight,p=window.scrollY/h*100;s.style.width=p+'%';document.querySelector('nav').classList.toggle('scrolled',window.scrollY>60)});
+document.addEventListener('mousemove',e=>{const g=document.getElementById('glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+const rv=document.querySelectorAll('.rv');const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const d=e.target.dataset.delay||0;setTimeout(()=>e.target.classList.add('in'),d*180);io.unobserve(e.target)}})},{threshold:.15});rv.forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
