@@ -1,6 +1,9 @@
 // Central citation-registry lock (Ironclad Rule 11).
 // Every technical citation in MDX hubs MUST reference an entry in this registry.
 // Zero unverified inline footnotes. Zero fabricated statistics.
+//
+// NOTE: tool names (PyRIT, Garak, Promptfoo, OPA/Rego) appearing in page
+// copy are tooling references, NOT citation-registry entries.
 
 export interface Citation {
   id: string;
@@ -21,8 +24,8 @@ export const verifiedCitations: Citation[] = [
   {
     id: 'owasp-agentic',
     publisher: 'OWASP',
-    title: 'OWASP Top 10 for Agentic Security — ASI01–ASI10',
-    url: 'https://genai.owasp.org/llm-top-10/',
+    title: 'OWASP Agentic AI Threats and Mitigations — ASI01–ASI10',
+    url: 'https://genai.owasp.org/',
     accessDate: '2025-12-31',
   },
   {
@@ -139,7 +142,7 @@ export const verifiedCitations: Citation[] = [
   },
   {
     id: 'openfga',
-    publisher: 'OpenFGA (OKTA)',
+    publisher: 'OpenFGA (Okta)',
     title: 'OpenFGA — fine-grained access control / ReBAC',
     url: 'https://openfga.dev/',
     accessDate: '2025-12-31',
@@ -147,7 +150,7 @@ export const verifiedCitations: Citation[] = [
   {
     id: 'camel',
     publisher: 'arXiv',
-    title: 'CaMeL: Defeating Prompt Injection with Source-Code-Based Policy (2025)',
+    title: 'Defeating Prompt Injection with Source-Code-Based Policy (CaMeL, 2025)',
     url: 'https://arxiv.org/abs/2503.14915',
     accessDate: '2025-12-31',
   },

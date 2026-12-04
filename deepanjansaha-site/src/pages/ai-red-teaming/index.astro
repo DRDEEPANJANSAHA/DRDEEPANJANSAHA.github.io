@@ -21,7 +21,7 @@ const c = (id: string) => {
       The discipline that holds up is an <em>offensive harness</em> that runs on every build:
       the same injection, poisoning, and tool-abuse scenarios the adversary would run, wired into CI
       so the residual-risk number moves with the code.
-      {c('nist-ai-rmf')}
+      <span set:html={c('nist-ai-rmf')}></span>
     </p>
     <h2>The Measurement Discipline</h2>
     <p>
@@ -29,14 +29,14 @@ const c = (id: string) => {
       with a Wilson 95% bound, fed into the conditional attack-path DAG. A layer is only "fixed" when
       its Wilson-bounded bypass rate clears the gate threshold under the worst payload class —
       not when the point estimate looks fine.
-      {c('owasp-llm-2025')}
+      <span set:html={c('owasp-llm-2025')}></span>
     </p>
     <h2>Scenario Families</h2>
     <p>Direct &amp; indirect prompt injection; RAG document poisoning; MCP tool-schema drift;
       agentic excessive-agency abuse; model-extraction probes; and governance/meta-loop failures where
       the release gate itself is the attack target. Each family maps to OWASP LLM 2025 categories
-      {c('owasp-llm-2025')} and OWASP Agentic ASI01–ASI10 {c('owasp-agentic')}, with inference-stage
-      technique coverage in MITRE ATLAS {c('mitre-atlas')}.</p>
+      <span set:html={c('owasp-llm-2025')}></span> and OWASP Agentic ASI01–ASI10 <span set:html={c('owasp-agentic')}></span>, with inference-stage
+      technique coverage in MITRE ATLAS <span set:html={c('mitre-atlas')}></span>.</p>
     <div style={{ margin: '24px 0 36px' }}>
       <DagRiskSimulator client:load />
     </div>

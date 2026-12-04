@@ -21,12 +21,12 @@ const c = (id: string) => {
       twelve MCP servers is a credential that moves. The answer is cryptographic workload identity:
       every agent is a SVID, every tool call is a policy decision, and there are no ambient credentials
       left to steal.
-      {c('spiffe')}
+      <span set:html={c('spiffe')}></span>
     </p>
     <h2>Identity Fabric</h2>
     <h3>1 · SPIFFE Workload Identity</h3>
     <p>
-      Each agent workload registers in SPIRE and receives a short-lived SVID {c('spire')}. The SVID is
+      Each agent workload registers in SPIRE and receives a short-lived SVID <span set:html={c('spire')}></span>. The SVID is
       the agent's identity — not its API key, not its IP, not its prompt. When the workload's trust
       domain or its tool grants change, the SVID re-issues within the TTL; a compromised agent holds
       only what the fabric currently asserts.
@@ -37,7 +37,7 @@ const c = (id: string) => {
       <code style={{ color: 'var(--ice)', fontSize: 13 }}>agent.svid --can--> tool</code> resolves
       against the agent's current trust domain, the tool's server, and the data class the call touches.
       Denials are logged with the full evaluation, so a policy miss is a traceable event, not a guess.
-      {c('openfga')}
+      <span set:html={c('openfga')}></span>
     </p>
     <h3>3 · Default-Zero Capability Grants</h3>
     <p>
@@ -45,16 +45,16 @@ const c = (id: string) => {
       allowlisted destination — is an explicit, signed, versioned grant with an expiry. The union of
       grants across connected MCP servers is the effective attack surface, and it is enumerable
       because it is a policy graph, not a set of hard-coded allowlists in application code.
-      {c('owasp-agentic')}
+      <span set:html={c('owasp-agentic')}></span>
     </p>
     <h2>Banking-Platform Posture</h2>
     <p>
       In global banking environments, the identity fabric must survive air-gapped zones and
       confidential computing enclaves. SVIDs anchor TDX/SEV-SNP measurements so an enclave's
       identity is bound to its remote attestation, not just a workload label
-      {c('intel-tdx')}{c('amd-sev-snp')}. DORA and EU CRA push the same posture on critical
+      <span set:html={c('intel-tdx')}></span><span set:html={c('amd-sev-snp')}></span>. DORA and EU CRA push the same posture on critical
       digital infrastructure: no standing privileges, tamper-evident audit, 24-hour vulnerability
-      reporting posture {c('dora')}{c('eu-cra')}.
+      reporting posture <span set:html={c('dora')}></span><span set:html={c('eu-cra')}></span>.
     </p>
     <div style={{ display: 'flex', gap: 12, margin: '26px 0', flexWrap: 'wrap' }}>
       <a class="btn" href="/cybersecurity-architecture/">Flagship: Cybersecurity Architecture</a>

@@ -1,7 +1,7 @@
 ---
 // /cybersecurity-architecture/ — Flagship Hub #2 (Wave 3, citation-locked).
+// Parse-safe: static dual-lens panels (no JSX-in-props), citations via set:html.
 import Citadel from '../../layouts/Citadel.astro';
-import { LensBlock, PerspectiveSwitcher } from '../../components/PerspectiveSwitcher';
 import { getCitation } from '../../data/verifiedCitations';
 const c = (id: string) => {
   const x = getCitation(id);
@@ -13,17 +13,20 @@ const c = (id: string) => {
   description="Flagship hub on cybersecurity architecture: global banking-platform security, SPIFFE/SPIRE zero-trust workload identity, confidential computing (Intel TDX / AMD SEV-SNP), NIST FIPS 203/204/205 + IR 8547 PQC roadmaps, EU CRA / DORA / NIS2 engineering readiness."
   hub
 >
-  <section class="wrap prose" style={{ padding: '60px 28px' }}>
+  <section class="wrap prose" style="padding: 60px 28px;">
     <div class="disambig" role="note">
       Dr. Deepanjan Saha — cybersecurity &amp; AI-security executive (Mizuho Global Services).
       Not the NIT Rourkela academic of the same name.
     </div>
-    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', margin: '22px 0' }}>
+    <div style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin:22px 0; align-items:flex-start;">
       <div>
         <div class="kicker">FLAGSHIP HUB 02 // CYBERSECURITY ARCHITECTURE</div>
-        <h1 style={{ margin: '10px 0 0' }}>Architecting the Sovereign Platform</h1>
+        <h1 style="margin:10px 0 0;">Architecting the Sovereign Platform</h1>
       </div>
-      <PerspectiveSwitcher client:load />
+      <div class="lens-toggle" role="group" aria-label="Reading lens" style="flex-shrink:0;">
+        <button type="button" data-lens-btn="boardroom">BOARDROOM</button>
+        <button type="button" data-lens-btn="architect">PRINCIPAL ARCHITECT</button>
+      </div>
     </div>
 
     <p>
@@ -43,28 +46,23 @@ const c = (id: string) => {
       at the identity layer and regime-aware at the policy layer</strong>. Workload identity is global
       (one SPIFFE trust domain, federated SVID issuance), while policy is regional: the same SVID
       resolves against different ReBAC graphs in different jurisdictions.
-      {c('spiffe')} {c('spire')} {c('openfga')}
+      <span set:html={c('spiffe')}></span> <span set:html={c('spire')}></span> <span set:html={c('openfga')}></span>
     </p>
-    <LensBlock
-      boardroom={<>
-        <div class="glass" style={{ padding: 18, margin: '10px 0' }}>
-          <strong style={{ color: 'var(--gold)' }}>Boardroom read.</strong> Regulatory deadlines are
-          now product deadlines: DORA incident reporting, EU CRA vulnerability disclosure, NIS2
-          supply-chain obligations. The capital question is whether security spend produces an
-          auditable, machine-verifiable posture (SBOM + VEX + attested controls) that shortens
-          regulator conversations — or slideware that lengthens them.
-        </div>
-      </>}
-      architect={<>
-        <div class="glass" style={{ padding: 18, margin: '10px 0' }}>
-          <strong style={{ color: 'var(--ice)' }}>Architect read.</strong> Compliance is data
-          engineering: CycloneDX SBOM per artifact, VEX per finding, remote attestation reports as
-          evidence objects. The control plane emits signed attestations; the regulator-facing report
-          is a query over the attestation store, not a document assembled by hand.
-          {c('cyclonedx')} {c('spdx')}
-        </div>
-      </>}
-    />
+
+    <div class="lens-panel lens-panel-boardroom glass" style="padding:18px; margin:10px 0;">
+      <strong style="color:var(--gold);">Boardroom read.</strong> Regulatory deadlines are now product
+      deadlines: DORA incident reporting, EU CRA vulnerability disclosure, NIS2 supply-chain
+      obligations. The capital question is whether security spend produces an auditable,
+      machine-verifiable posture (SBOM + VEX + attested controls) that shortens regulator
+      conversations — or slideware that lengthens them.
+    </div>
+    <div class="lens-panel lens-panel-architect glass" style="padding:18px; margin:10px 0;">
+      <strong style="color:var(--ice);">Architect read.</strong> Compliance is data engineering:
+      CycloneDX SBOM per artifact, VEX per finding, remote attestation reports as evidence objects.
+      The control plane emits signed attestations; the regulator-facing report is a query over the
+      attestation store, not a document assembled by hand.
+      <span set:html={c('cyclonedx')}></span> <span set:html={c('spdx')}></span>
+    </div>
 
     <h2>2 · SPIFFE/SPIRE Zero-Trust Workload Identity</h2>
     <p>
@@ -72,7 +70,7 @@ const c = (id: string) => {
       SVIDs via SPIRE. Trust is established by federation (a root CA graph, not a flat list) and
       verified per call. No ambient credentials: the secret that moves is the SVID, and it expires
       in minutes. Zero-trust in practice is <em>identity at the speed of a tool call</em>.
-      {c('spiffe')} {c('spire')}
+      <span set:html={c('spiffe')}></span> <span set:html={c('spire')}></span>
     </p>
 
     <h2>3 · Confidential Computing as a Verification Layer</h2>
@@ -82,30 +80,31 @@ const c = (id: string) => {
       For regulated data — customer records, model weights, the RAG corpus — the property you buy is
       <strong>unreadable-by-design, not merely access-controlled</strong>. The audit chain over
       enclave operations is SHA-256 anchored, making post-hoc exfiltration attempts provable.
-      {c('intel-tdx')} {c('amd-sev-snp')}
+      <span set:html={c('intel-tdx')}></span> <span set:html={c('amd-sev-snp')}></span>
     </p>
 
     <h2>4 · Post-Quantum Migration Roadmap (NIST IR 8547)</h2>
     <p>
       PQC is a harvest-today, decrypt-tomorrow problem, not a 2040 problem. The migration follows
-      the NIST transition guidance {c('nist-pqc-migration')}: inventory the asymmetric
-      surfaces (TLS, signatures, long-lived key material), deploy hybrid schemes where
-      standardization allows, and sequence the cryptographic agility so a FIPS-validated algorithm
+      the NIST transition guidance <span set:html={c('nist-pqc-migration')}></span>: inventory the
+      asymmetric surfaces (TLS, signatures, long-lived key material), deploy hybrid schemes where
+      standardization allows, and sequence cryptographic agility so a FIPS-validated algorithm
       is a config change, not a release. The final standards are fixed:
-      <strong>FIPS 203</strong> ML-KEM for key encapsulation {c('fips203-kem')},
-      <strong>FIPS 204</strong> ML-DSA/SLH-DSA for signatures {c('fips204-signatures')},
+      <strong>FIPS 203</strong> ML-KEM for key encapsulation <span set:html={c('fips203-kem')}></span>,
+      <strong>FIPS 204</strong> ML-DSA/SLH-DSA for signatures <span set:html={c('fips204-signatures')}></span>,
       and <strong>FIPS 205</strong> SHAKE-based XOF where stream primitives are needed
-      {c('fips205-hash')}. The gate for "done" is not one cutover date but a measured
-      <em>percentage of surfaces on PQC-hybrid</em>, reviewed on the same release-gate cadence as
-      everything else on this site.
+      <span set:html={c('fips205-hash')}></span>. The gate for "done" is not one cutover date but a
+      measured <em>percentage of surfaces on PQC-hybrid</em>, reviewed on the same release-gate
+      cadence as everything else on this site.
     </p>
 
     <h2>5 · Statutory Engineering Readiness</h2>
     <p>
-      The EU AI Act {c('eu-ai-act')} classifies risk; the EU Cyber Resilience Act
-      {c('eu-cra')} makes product security a market-access requirement with SBOM and
-      24-hour vulnerability-reporting obligations; DORA {c('dora')} sets the operational-resilience
-      and third-party-risk bar for financial entities; NIS2 {c('nis2')} extends supply-chain
+      The EU AI Act <span set:html={c('eu-ai-act')}></span> classifies risk; the EU Cyber
+      Resilience Act <span set:html={c('eu-cra')}></span> makes product security a market-access
+      requirement with SBOM and 24-hour vulnerability-reporting obligations; DORA
+      <span set:html={c('dora')}></span> sets the operational-resilience and third-party-risk bar
+      for financial entities; NIS2 <span set:html={c('nis2')}></span> extends supply-chain
       reporting across essential entities. The engineering posture that satisfies all four at
       once is the one described on /trust/: automated SBOM + VEX, 12-hour internal triage SLA,
       attestation-store compliance, and no kernel-brittle, no-vendor-lock components in the
@@ -115,12 +114,13 @@ const c = (id: string) => {
     <h2>6 · One Spine, Four Fronts</h2>
     <p>
       The unifying move: identity (SPIFFE), measurement (attestation + SHA-256 trace), and policy
-      (ReBAC) are the same substrate whether the workload is a legacy service or an autonomous agent.
-      The AI estate is not a parallel architecture bolted onto the cyber estate — it is the newest
-      class of workload on the spine. That is why the two flagship hubs are siblings, not rivals.
+      (ReBAC) are the same substrate whether the workload is a legacy service or an autonomous
+      agent. The AI estate is not a parallel architecture bolted onto the cyber estate — it is the
+      newest class of workload on the spine. That is why the two flagship hubs are siblings, not
+      rivals.
     </p>
 
-    <div style={{ display: 'flex', gap: 12, margin: '30px 0', flexWrap: 'wrap' }}>
+    <div style="display:flex; gap:12px; margin:30px 0; flex-wrap:wrap;">
       <a class="btn" href="/zero-trust/">Zero trust deep-dive</a>
       <a class="btn" href="/ai-security-architecture/">Sibling hub: AI security</a>
       <a class="btn" href="/standard/">Containment specification</a>
@@ -128,10 +128,14 @@ const c = (id: string) => {
     </div>
 
     <h2>Citation Registry</h2>
-    <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 12.5, color: 'var(--muted)', lineHeight: 2 }}>
-      {c('spiffe')} · {c('spire')} · {c('openfga')} · {c('intel-tdx')} · {c('amd-sev-snp')} ·
-      {c('fips203-kem')} · {c('fips204-signatures')} · {c('fips205-hash')} · {c('nist-pqc-migration')} ·
-      {c('eu-ai-act')} · {c('eu-cra')} · {c('dora')} · {c('nis2')} · {c('cyclonedx')} · {c('spdx')}
+    <div style="font-family:ui-monospace,monospace; font-size:12.5px; color:var(--muted); line-height:2;">
+      <span set:html={c('spiffe')}></span> · <span set:html={c('spire')}></span> · <span set:html={c('openfga')}></span> ·
+      <span set:html={c('intel-tdx')}></span> · <span set:html={c('amd-sev-snp')}></span> ·
+      <span set:html={c('fips203-kem')}></span> · <span set:html={c('fips204-signatures')}></span> ·
+      <span set:html={c('fips205-hash')}></span> · <span set:html={c('nist-pqc-migration')}></span> ·
+      <span set:html={c('eu-ai-act')}></span> · <span set:html={c('eu-cra')}></span> ·
+      <span set:html={c('dora')}></span> · <span set:html={c('nis2')}></span> ·
+      <span set:html={c('cyclonedx')}></span> · <span set:html={c('spdx')}></span>
     </div>
   </section>
 </Citadel>

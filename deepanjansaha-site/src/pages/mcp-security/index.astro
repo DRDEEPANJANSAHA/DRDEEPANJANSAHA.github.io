@@ -22,7 +22,7 @@ const c = (id: string) => {
       server exposes tools, resources, and egress; every agent joins the trust boundary and inherits
       the <em>union</em> of what each connected server can do. At 10,000+ servers, that union is the
       actual attack surface — and it is finite only if governance is deterministic.
-      {c('owasp-agentic')}
+      <span set:html={c('owasp-agentic')}></span>
     </p>
     <h2>The Four Invariants</h2>
     <p>
@@ -38,9 +38,9 @@ const c = (id: string) => {
     <h2>Crosswalk</h2>
     <p>
       Maps to OWASP Agentic ASI01 (identity spoofing), ASI02 (excessive agency), and ASI07 (improper
-      output handling) {c('owasp-agentic')}; tool-call chains are modeled in MITRE ATLAS under
-      inference-stage techniques {c('mitre-atlas')}; identity anchoring uses SPIFFE/SPIRE workload
-      identity {c('spiffe')}{c('spire')} and OpenFGA ReBAC evaluation {c('openfga')}.
+      output handling) <span set:html={c('owasp-agentic')}></span>; tool-call chains are modeled in MITRE ATLAS under
+      inference-stage techniques <span set:html={c('mitre-atlas')}></span>; identity anchoring uses SPIFFE/SPIRE workload
+      identity <span set:html={c('spiffe')}></span><span set:html={c('spire')}></span> and OpenFGA ReBAC evaluation <span set:html={c('openfga')}></span>.
     </p>
     <div style={{ display: 'flex', gap: 12, margin: '26px 0', flexWrap: 'wrap' }}>
       <a class="btn" href="/ai-security-architecture/">Flagship: AI Security Architecture</a>

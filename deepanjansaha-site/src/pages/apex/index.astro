@@ -1,63 +1,70 @@
 ---
 // /apex/ — Preserved Apex 100 library (AI Security Red Teaming).
-// Zero deletion: all 100 deep pages remain at /apex/{slug}.html.
-// This hub is the new-design entry point; individual pages ship via the
-// legacy generator (build.py) and are carried forward into dist/.
+// Minimal, parse-safe: plain string styles only, no helper functions.
 import Citadel from '../../layouts/Citadel.astro';
-import { getCitation } from '../../data/verifiedCitations';
-const c = (id: string) => {
-  const x = getCitation(id);
-  return x ? `<a class="cite" href="${x.url}" rel="noopener" target="_blank">[${id}]</a>` : '';
-};
 ---
 <Citadel
   title="Apex 100 — AI Security Red Teaming Problem Statements | Dr. Deepanjan Saha"
   description="Preserved library: 100 apex-level AI security red-teaming problem statements, each with its control architecture, measured defense, and FAQ — organized by attack family across six layers."
   hub
 >
-  <section class="wrap prose" style={{ padding: '60px 28px' }}>
-    <div class="kicker" style={{ marginBottom: 8 }}>APEX 100 // AI SECURITY RED TEAMING // PRESERVED LIBRARY</div>
+  <section class="wrap prose" style="padding:60px 28px;">
+    <div class="kicker" style="margin-bottom:8px;">APEX 100 // AI SECURITY RED TEAMING // PRESERVED LIBRARY</div>
     <h1>The Apex 100 — Red-Teaming Problem Statements</h1>
     <p>
-      One hundred highest-leverage problem statements in enterprise AI security. Each entry:
-      the break, its control architecture, the measured defense, and the FAQ it must answer.
-      Organized across six attack families — direct &amp; prompt, indirect &amp; retrieval,
-      agentic &amp; tool, model &amp; weights, evals &amp; economics, governance &amp; meta.
-      {c('owasp-llm-2025')} {c('owasp-agentic')} {c('mitre-atlas')}
+      One hundred highest-leverage problem statements in enterprise AI security. Each entry documents
+      the break, its control architecture, the measured defense, and the FAQ it must answer — organized
+      across six attack families: direct and prompt, indirect and retrieval, agentic and tool, model and
+      weights, evals and economics, governance and meta. The 100 individual pages are preserved at their
+      original paths and cross-linked below.
     </p>
 
     <h2>Attack-Family Index</h2>
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14 }}>
-      <a class="glass" href="/apex/#direct" style={{ padding: 18, color: 'inherit' }}>
-        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--crimson)' }}>L1 · PERIMETER</div>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Direct &amp; Prompt</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px;">
+      <a href="/apex/#direct" style="display:block; padding:18px; border:1px solid rgba(148,163,184,.14); border-radius:10px; color:inherit;">
+        <div style="font-family:ui-monospace,monospace; font-size:11px; color:#E5484D; letter-spacing:.15em;">L1 / PERIMETER</div>
+        <div style="font-size:15px; color:#fff; margin-top:6px;">Direct &amp; Prompt</div>
       </a>
-      <a class="glass" href="/apex/#indirect" style={{ padding: 18, color: 'inherit' }}>
-        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--ice)' }}>L2/L4 · RAG + MEMORY</div>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Indirect &amp; Retrieval</div>
+      <a href="/apex/#indirect" style="display:block; padding:18px; border:1px solid rgba(148,163,184,.14); border-radius:10px; color:inherit;">
+        <div style="font-family:ui-monospace,monospace; font-size:11px; color:#38BDF8; letter-spacing:.15em;">L2 / L4 / RAG + MEMORY</div>
+        <div style="font-size:15px; color:#fff; margin-top:6px;">Indirect &amp; Retrieval</div>
       </a>
-      <a class="glass" href="/apex/#agentic" style={{ padding: 18, color: 'inherit' }}>
-        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--emerald)' }}>L3 · MCP + TOOLS</div>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Agentic &amp; Tool Layer</div>
+      <a href="/apex/#agentic" style="display:block; padding:18px; border:1px solid rgba(148,163,184,.14); border-radius:10px; color:inherit;">
+        <div style="font-family:ui-monospace,monospace; font-size:11px; color:#10B981; letter-spacing:.15em;">L3 / MCP + TOOLS</div>
+        <div style="font-size:15px; color:#fff; margin-top:6px;">Agentic &amp; Tool Layer</div>
       </a>
-      <a class="glass" href="/apex/#model" style={{ padding: 18, color: 'inherit' }}>
-        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--gold)' }}>L4 · FINETUNES + QUANTS</div>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Model &amp; Weights</div>
+      <a href="/apex/#model" style="display:block; padding:18px; border:1px solid rgba(148,163,184,.14); border-radius:10px; color:inherit;">
+        <div style="font-family:ui-monospace,monospace; font-size:11px; color:#D4AF37; letter-spacing:.15em;">L4 / FINETUNES + QUANTS</div>
+        <div style="font-size:15px; color:#fff; margin-top:6px;">Model &amp; Weights</div>
       </a>
-      <a class="glass" href="/apex/#eval" style={{ padding: 18, color: 'inherit' }}>
-        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--crimson)' }}>L5 · GUARDRAILS + COST</div>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Evals &amp; Economics</div>
+      <a href="/apex/#eval" style="display:block; padding:18px; border:1px solid rgba(148,163,184,.14); border-radius:10px; color:inherit;">
+        <div style="font-family:ui-monospace,monospace; font-size:11px; color:#E5484D; letter-spacing:.15em;">L5 / GUARDRAILS + COST</div>
+        <div style="font-size:15px; color:#fff; margin-top:6px;">Evals &amp; Economics</div>
       </a>
-      <a class="glass" href="/apex/#meta" style={{ padding: 18, color: 'inherit' }}>
-        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--ice)' }}>L6 · RELEASE GATE + META-LOOP</div>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 15, color: '#fff', margin: '6px 0' }}>Governance &amp; Meta</div>
+      <a href="/apex/#meta" style="display:block; padding:18px; border:1px solid rgba(148,163,184,.14); border-radius:10px; color:inherit;">
+        <div style="font-family:ui-monospace,monospace; font-size:11px; color:#38BDF8; letter-spacing:.15em;">L6 / RELEASE GATE + META</div>
+        <div style="font-size:15px; color:#fff; margin-top:6px;">Governance &amp; Meta</div>
       </a>
     </div>
 
-    <div class="disclaimer" role="note" style={{ marginTop: 26 }}>
-      <strong>CONTACT POLICY.</strong> This preserved library is reference material. Enterprise
+    <h2>Where the full library lives</h2>
+    <p>
+      The 100 individual problem-statement pages are preserved at their original deep paths under
+      <code style="color:#38BDF8;">/apex/</code> (this library) and are indexed in the site sitemap.
+      The hub above gives you the attack-family navigation; each linked problem page carries its control
+      architecture, the measured defense, and a FAQ.
+    </p>
+
+    <div class="disclaimer" role="note" style="margin-top:26px;">
+      <strong>Contact policy.</strong> This preserved library is reference material. Enterprise
       engagement inquiries route to advisory@deepanjansaha.com only — no personal or informal
       channels are published on this site.
+    </div>
+
+    <div style="display:flex; gap:12px; margin:26px 0; flex-wrap:wrap;">
+      <a class="btn" href="/ai-security-architecture/">Flagship: AI Security Architecture</a>
+      <a class="btn" href="/tools/">Engineering lab</a>
+      <a class="btn" href="/standard/">Containment spec</a>
     </div>
   </section>
 </Citadel>

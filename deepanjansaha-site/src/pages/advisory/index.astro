@@ -1,6 +1,6 @@
 ---
-// /advisory/ — Two-Speed Cash Engine. No hourly billing, no countdown timers,
-// no popups. Sole public channel: advisory@deepanjansaha.com.
+// /advisory/ — Two-Speed Cash Engine. No hourly billing, no countdown timers.
+// Parse-safe: plain string styles, no raw braces in prose, no JSX-in-props.
 import Citadel from '../../layouts/Citadel.astro';
 import { NeutralityCounterMatrix } from '../../components/NeutralityCounterMatrix';
 ---
@@ -8,8 +8,8 @@ import { NeutralityCounterMatrix } from '../../components/NeutralityCounterMatri
   title="Advisory Engagement — Two-Speed Structure | Dr. Deepanjan Saha"
   description="Enterprise security advisory: 14–30 day PE/VC technical & AI-security due-diligence sprints, and Raiffa 3-option enterprise tiers. No hourly billing. Non-binding scope."
 >
-  <section class="wrap prose" style={{ padding: '60px 28px' }}>
-    <div class="kicker" style={{ marginBottom: 8 }}>ADVISORY // ENGAGEMENT STRUCTURE</div>
+  <section class="wrap prose" style="padding:60px 28px;">
+    <div class="kicker" style="margin-bottom:8px;">ADVISORY // ENGAGEMENT STRUCTURE</div>
     <h1>Two-Speed Engagement</h1>
     <p>
       One architecture, two tempos. Track A closes in days for capital events that need a defensible
@@ -18,19 +18,19 @@ import { NeutralityCounterMatrix } from '../../components/NeutralityCounterMatri
     </p>
 
     <h2>Track A — Fast-Cash Velocity (14–30 days)</h2>
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: 16, margin: '18px 0' }}>
-      <div class="glass" style={{ padding: 22 }}>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 16, color: 'var(--gold)' }}>PE / VC Technical &amp; AI-Security Due Diligence Sprint</div>
-        <p style={{ color: 'var(--muted)', fontSize: 13.5, margin: '10px 0' }}>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin:18px 0;">
+      <div class="glass" style="padding:22px;">
+        <div style="font-family:'Space Grotesk'; font-size:16px; color:var(--gold);">PE / VC Technical &amp; AI-Security Due Diligence Sprint</div>
+        <p style="color:var(--muted); font-size:13.5px; margin:10px 0;">
           Fixed-scope containment review of a target AI estate: MCP/A2A governance posture, RAG pipeline
           integrity, identity coverage, prompt-injection attack-surface map, and a residual-risk verdict on
-          the target's claimed controls. Deliverable: diligence memo + conditional attack-path DAG with
+          the target's claimed controls. Deliverable: diligence memo plus conditional attack-path DAG with
           Wilson-bounded bypass rates. Fits a 14–30 day diligence window.
         </p>
       </div>
-      <div class="glass" style={{ padding: 22 }}>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 16, color: 'var(--gold)' }}>Executive Red-Team Architecture Diagnostic</div>
-        <p style={{ color: 'var(--muted)', fontSize: 13.5, margin: '10px 0' }}>
+      <div class="glass" style="padding:22px;">
+        <div style="font-family:'Space Grotesk'; font-size:16px; color:var(--gold);">Executive Red-Team Architecture Diagnostic</div>
+        <p style="color:var(--muted); font-size:13.5px; margin:10px 0;">
           A scoped, read-only offensive assessment of an agentic AI system: simulated indirect-injection,
           tool-poisoning, and egress-abuse scenarios against the target's actual policy decisions.
           Deliverable: board-ready risk blueprint with the four boardroom variables (blast radius, launch
@@ -40,35 +40,33 @@ import { NeutralityCounterMatrix } from '../../components/NeutralityCounterMatri
     </div>
 
     <h2>Track B — Enterprise Tiers (Raiffa 3-Option, zero hourly billing)</h2>
-    <p>
-      Three anchored options, each with a different scope/risk split, so the decision is a trade-off
-      conversation rather than an open-ended RFP:
-    </p>
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 16, margin: '18px 0' }}>
-      <div class="glass" style={{ padding: 22, borderTop: '3px solid var(--emerald)' }}>
-        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--emerald)', letterSpacing: '0.2em' }}>TIER 1</div>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 17, color: '#fff', margin: '8px 0' }}>Containment Architecture Diagnostic &amp; Board Risk Blueprint</div>
-        <p style={{ color: 'var(--muted)', fontSize: 13.5 }}>Architecture review, attack-path DAG, control mapping (ATLAS / OWASP Agentic / NIST AI RMF), and a board risk blueprint with fixed deliverables.</p>
+    <p>Three anchored options, each with a different scope/risk split, so the decision is a trade-off
+    conversation rather than an open-ended RFP.</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin:18px 0;">
+      <div class="glass" style="padding:22px; border-top:3px solid var(--emerald);">
+        <div style="font-family:ui-monospace,monospace; font-size:11px; color:var(--emerald); letter-spacing:.2em;">TIER 1</div>
+        <div style="font-family:'Space Grotesk'; font-size:17px; color:#fff; margin:8px 0;">Containment Architecture Diagnostic &amp; Board Risk Blueprint</div>
+        <p style="color:var(--muted); font-size:13.5px;">Architecture review, attack-path DAG, control mapping (ATLAS / OWASP Agentic / NIST AI RMF), and a board risk blueprint with fixed deliverables.</p>
       </div>
-      <div class="glass" style={{ padding: 22, borderTop: '3px solid var(--ice)' }}>
-        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--ice)', letterSpacing: '0.2em' }}>TIER 2</div>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 17, color: '#fff', margin: '8px 0' }}>Production Control-Plane &amp; CI/CD Hardening Deployment</div>
-        <p style={{ color: 'var(--muted)', fontSize: 13.5 }}>Deployment of deterministic policy gates, signed tool manifests, egress allowlists, and OPA regression gates wired into the release pipeline, with 4-stage canary discipline.</p>
+      <div class="glass" style="padding:22px; border-top:3px solid var(--ice);">
+        <div style="font-family:ui-monospace,monospace; font-size:11px; color:var(--ice); letter-spacing:.2em;">TIER 2</div>
+        <div style="font-family:'Space Grotesk'; font-size:17px; color:#fff; margin:8px 0;">Production Control-Plane &amp; CI/CD Hardening Deployment</div>
+        <p style="color:var(--muted); font-size:13.5px;">Deployment of deterministic policy gates, signed tool manifests, egress allowlists, and OPA regression gates wired into the release pipeline, with 4-stage canary discipline.</p>
       </div>
-      <div class="glass" style={{ padding: 22, borderTop: '3px solid var(--gold)' }}>
-        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--gold)', letterSpacing: '0.2em' }}>TIER 3</div>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 17, color: '#fff', margin: '8px 0' }}>Embedded Forward-Deployed Principal Architect Retainer</div>
-        <p style={{ color: 'var(--muted)', fontSize: 13.5 }}>Continuous embedded architecture: quarterly re-gating, threat-model currency, disclosure support, and executive-level reporting for a fixed retainer.</p>
+      <div class="glass" style="padding:22px; border-top:3px solid var(--gold);">
+        <div style="font-family:ui-monospace,monospace; font-size:11px; color:var(--gold); letter-spacing:.2em;">TIER 3</div>
+        <div style="font-family:'Space Grotesk'; font-size:17px; color:#fff; margin:8px 0;">Embedded Forward-Deployed Principal Architect Retainer</div>
+        <p style="color:var(--muted); font-size:13.5px;">Continuous embedded architecture: quarterly re-gating, threat-model currency, disclosure support, and executive-level reporting for a fixed retainer.</p>
       </div>
     </div>
 
-    <div class="disclaimer" role="note">
+    <div class="disclaimer" role="note" style="margin:24px 0;">
       <strong>NON-BINDING SCOPE.</strong> Tiers are illustrative anchors, not quotations. Final scope,
       exclusivity terms, and pricing are agreed in a signed statement of work. No hourly billing on any
       tier. Engagement availability and conflicts are confirmed before any work begins.
     </div>
 
-    <div style={{ display: 'flex', gap: 12, margin: '28px 0', flexWrap: 'wrap' }}>
+    <div style="display:flex; gap:12px; margin:28px 0; flex-wrap:wrap;">
       <a class="btn primary" href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a>
       <a class="btn" href="/trust/">Procurement &amp; trust kit</a>
       <a class="btn" href="/credentials/">Credentials</a>

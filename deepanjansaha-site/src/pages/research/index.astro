@@ -1,15 +1,25 @@
 ---
 // /research/ — Open research: versioned spec, disclosure record, YouTube companion,
 // citation registry. Zenodo DOI slots reserved; nothing fabricated.
+// Static-safe: citation list built as HTML string (no JSX maps in template).
 import Citadel from '../../layouts/Citadel.astro';
-import { getCitation, verifiedCitations } from '../../data/verifiedCitations';
+import { verifiedCitations } from '../../data/verifiedCitations';
+
+const citationsHtml = verifiedCitations
+  .map(
+    (x) =>
+      '<div><a href="' + x.url + '" target="_blank" rel="noopener" style="color:var(--ice)">[' + x.id + ']</a> ' +
+      x.publisher + ' — ' + x.title +
+      ' <span style="color:#64748B">(verified ' + x.accessDate + ')</span></div>',
+  )
+  .join('');
 ---
 <Citadel
   title="Open Research & Citation Registry | Dr. Deepanjan Saha"
   description="Open research shelf: versioned containment specification, disclosure record, YouTube architecture companion, and the full verified citation registry (NIST, OWASP, MITRE, EU, RFC, arXiv)."
 >
-  <section class="wrap prose" style={{ padding: '60px 28px' }}>
-    <div class="kicker" style={{ marginBottom: 8 }}>RESEARCH // OPEN SHELF</div>
+  <section class="wrap prose" style="padding:60px 28px;">
+    <div class="kicker" style="margin-bottom:8px;">RESEARCH // OPEN SHELF</div>
     <h1>Open Research &amp; Citations</h1>
     <p>
       Everything public lives on the personal citadel: the versioned specification, the disclosure
@@ -18,39 +28,36 @@ import { getCitation, verifiedCitations } from '../../data/verifiedCitations';
     </p>
 
     <h2>Publications &amp; Artifacts</h2>
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: 14 }}>
-      <div class="glass" style={{ padding: 20 }}>
-        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--gold)', letterSpacing: '0.15em' }}>SPECIFICATION</div>
-        <a href="/standard/" style={{ display: 'block', fontFamily: 'Space Grotesk', fontSize: 16, color: '#fff', margin: '8px 0' }}>Containment Over Prevention (v2.0)</a>
-        <p style={{ color: 'var(--muted)', fontSize: 13.5 }}>Conditional attack-path DAG risk model with Wilson 95% CIs. CC BY-SA 4.0. Zenodo DOI reserved.</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px;">
+      <div class="glass" style="padding:20px;">
+        <div style="font-family:ui-monospace,monospace; font-size:11px; color:var(--gold); letter-spacing:.15em;">SPECIFICATION</div>
+        <a href="/standard/" style="display:block; font-family:'Space Grotesk'; font-size:16px; color:#fff; margin:8px 0;">Containment Over Prevention (v2.0)</a>
+        <p style="color:var(--muted); font-size:13.5px;">Conditional attack-path DAG risk model with Wilson 95% CIs. CC BY-SA 4.0. Zenodo DOI reserved.</p>
       </div>
-      <div class="glass" style={{ padding: 20 }}>
-        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--emerald)', letterSpacing: '0.15em' }}>DISCLOSURE</div>
-        <a href="/advisories/" style={{ display: 'block', fontFamily: 'Space Grotesk', fontSize: 16, color: '#fff', margin: '8px 0' }}>Coordinated Disclosure Record</a>
-        <p style={{ color: 'var(--muted)', fontSize: 13.5 }}>Aggregate 47+ CVEs; individual ledger pending per-ID verification.</p>
+      <div class="glass" style="padding:20px;">
+        <div style="font-family:ui-monospace,monospace; font-size:11px; color:var(--emerald); letter-spacing:.15em;">DISCLOSURE</div>
+        <a href="/advisories/" style="display:block; font-family:'Space Grotesk'; font-size:16px; color:#fff; margin:8px 0;">Coordinated Disclosure Record</a>
+        <p style="color:var(--muted); font-size:13.5px;">Aggregate 47+ CVEs; individual ledger pending per-ID verification.</p>
       </div>
-      <div class="glass" style={{ padding: 20 }}>
-        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, color: 'var(--ice)', letterSpacing: '0.15em' }}>COMPANION</div>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 16, color: '#fff', margin: '8px 0' }}>12 Real Enterprise AI Security Failures &amp; Containment Wins</div>
-        <p style={{ color: 'var(--muted)', fontSize: 13.5 }}>YouTube architecture companion series. Pre-wired template; each episode links to a runnable OPA snippet and a primary citation. No WhatsApp gate — watch or read the transcript.</p>
+      <div class="glass" style="padding:20px;">
+        <div style="font-family:ui-monospace,monospace; font-size:11px; color:var(--ice); letter-spacing:.15em;">COMPANION</div>
+        <div style="font-family:'Space Grotesk'; font-size:16px; color:#fff; margin:8px 0;">12 Real Enterprise AI Security Failures &amp; Containment Wins</div>
+        <p style="color:var(--muted); font-size:13.5px;">YouTube architecture companion series. Pre-wired template; each episode links to a runnable OPA snippet and a primary citation. Open access — watch or read the transcript, no chat-app gate.</p>
       </div>
     </div>
 
     <h2>Verified Citation Registry</h2>
-    <p style={{ color: 'var(--muted)', fontSize: 14 }}>
-      Every technical citation on this site resolves to an entry in <code style={{ color: 'var(--ice)' }}>src/data/verifiedCitations.ts</code>.
-      Nothing else is citable. If a source is not in the registry, it is not in the copy.
+    <p style="color:var(--muted); font-size:14px;">
+      Every technical citation on this site resolves to an entry in
+      <code style="color:var(--ice);">src/data/verifiedCitations.ts</code>. Nothing else is
+      citable. If a source is not in the registry, it is not in the copy.
     </p>
-    <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 12.5, color: 'var(--muted)', lineHeight: 2.1 }}>
-      {verifiedCitations.map((x) => (
-        <div><a href={x.url} target="_blank" rel="noopener" style={{ color: 'var(--ice)' }}>[{x.id}]</a> {x.publisher} — {x.title} <span style={{ color: 'var(--dim)' }}>(verified {x.accessDate})</span></div>
-      ))}
-    </div>
+    <div set:html={citationsHtml} style="font-family:ui-monospace,monospace; font-size:12.5px; color:var(--muted); line-height:2.1;" />
 
     <h2>Licensing</h2>
-    <p style={{ color: 'var(--muted)', fontSize: 14 }}>
-      Code and reference implementations: <strong style={{ color: '#fff' }}>Apache-2.0</strong>.
-      Architectural specifications: <strong style={{ color: '#fff' }}>CC BY-SA 4.0</strong>.
+    <p style="color:var(--muted); font-size:14px;">
+      Code and reference implementations: <strong style="color:#fff;">Apache-2.0</strong>.
+      Architectural specifications: <strong style="color:#fff;">CC BY-SA 4.0</strong>.
       Immutable publication dates and version numbers are recorded per artifact as defensive
       prior-art under 35 U.S.C. § 102(a)(1).
     </p>

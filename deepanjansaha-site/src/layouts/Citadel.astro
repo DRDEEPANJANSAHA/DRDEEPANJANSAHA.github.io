@@ -1,8 +1,7 @@
 ---
 // Sovereign Citadel layout. 100% static: all SEO-critical content ships in HTML.
-// Fonts: @fontsource only — zero external font hosts (Ironclad Rule 12).
-// JSON-LD: external self-origin file (CSP: script-src 'self').
-// All JS ships as hashed external chunks — zero inline script.
+// Zero external font hosts (Rule 12). JSON-LD: external self-origin file (CSP: script-src 'self').
+// All JS ships as one bundled external chunk — no inline script.
 interface Props {
   title: string;
   description: string;
@@ -10,7 +9,8 @@ interface Props {
   hub?: boolean; // long-form editorial: enables paper-mode toggle
 }
 const { title, description, canonical, hub = false } = Astro.props;
-const origin = Astro.env.PUBLIC_SITE_ORIGIN;
+// import.meta.env works without an env.schema; .env supplies values, fallbacks here.
+const origin = import.meta.env.PUBLIC_SITE_ORIGIN || 'https://deepanjansaha.com';
 const pageUrl = canonical ?? new URL(Astro.url.pathname, origin).href;
 ---
 <!doctype html>
@@ -80,15 +80,21 @@ const pageUrl = canonical ?? new URL(Astro.url.pathname, origin).href;
     .nav-links { display:flex; gap:22px; align-items:center; font-size:13px; }
     .nav-links a { color:var(--muted); letter-spacing:.02em; }
     .nav-links a:hover, .nav-links a.active { color:var(--ink); }
-    .nav-links .view-pill { border:var(--hairline); padding:5px 10px; border-radius:999px; font-family:ui-monospace,monospace; font-size:11px; color:var(--ice); }
     .paper-toggle { font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.06em; border:var(--hairline);
       border-radius:999px; padding:5px 11px; background:transparent; color:var(--muted); cursor:pointer; }
     .paper-toggle:hover { color:var(--ink); border-color:var(--ice); }
-    body.paper .wrap, body.paper section, body.paper { background:var(--paper); color:var(--paper-ink); }
-    body.paper { background:var(--paper); }
+    body.paper { background:var(--paper); color:var(--paper-ink); }
     body.paper .glass { background:#fff; border-color:rgba(20,20,19,.14); }
+    .paper-mode { background:var(--paper); color:var(--paper-ink); }
     body.paper .kicker, body.paper .foot-txt { color:#6b6659; }
     body.paper a { color:#0B5FA5; }
+    /* dual-lens (Boardroom / Architect) static panels */
+    .lens-toggle { display:inline-flex; border:var(--hairline); border-radius:999px; overflow:hidden; }
+    .lens-toggle button { font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.08em; padding:8px 16px;
+      cursor:pointer; border:none; background:transparent; color:var(--muted); transition:all .2s; }
+    .lens-toggle button[aria-pressed="true"] { background:rgba(56,189,248,.12); color:var(--ice); }
+    html[data-view="architect"] .lens-panel-boardroom { display:none; }
+    html:not([data-view="architect"]) .lens-panel-architect { display:none; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
     @media (max-width:800px) { .nav-links { gap:14px; font-size:12px; } .nav-links .hide-sm { display:none; } }
   </style>
@@ -128,23 +134,7 @@ const pageUrl = canonical ?? new URL(Astro.url.pathname, origin).href;
     </div>
   </footer>
 
-  <script>
-    // Paper-mode toggle (persisted)
-    (function () {
-      var b = document.getElementById('paperToggle');
-      if (!b) return;
-      var saved = localStorage.getItem('ds-paper');
-      if (saved === '1') document.body.classList.add('paper');
-      b.addEventListener('click', function () {
-        var on = document.body.classList.toggle('paper');
-        localStorage.setItem('ds-paper', on ? '1' : '0');
-      });
-      // ?view=boardroom|architect
-      var q = new URLSearchParams(location.search);
-      var view = q.get('view');
-      if (view) localStorage.setItem('ds-view', view);
-      document.documentElement.dataset.view = localStorage.getItem('ds-view') || 'boardroom';
-    })();
-  </script>
+  <!-- Global UI init ships as an external bundled chunk (CSP: script-src 'self'). -->
+  <script src="../scripts/citadel-init.ts"></script>
 </body>
 </html>

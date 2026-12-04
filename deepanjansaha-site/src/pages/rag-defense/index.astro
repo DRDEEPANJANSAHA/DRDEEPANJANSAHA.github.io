@@ -19,7 +19,7 @@ const c = (id: string) => {
       A retrieval-augmented pipeline is a document-poisoning surface. The model only ever sees what the
       retriever decides to hand it — so the <em>retrieval layer</em>, not the prompt layer, is where
       most indirect injection succeeds.
-      {c('owasp-llm-2025')}
+      <span set:html={c('owasp-llm-2025')}></span>
     </p>
     <h2>Control Architecture</h2>
     <h3>1 · Ingestion Quarantine</h3>
@@ -37,16 +37,16 @@ const c = (id: string) => {
     <h2>Air-Gapped BFSI RAG &amp; TEE Isolation</h2>
     <p>
       In banking-grade deployments the retrieval corpus never leaves the trust boundary: indices are
-      air-gapped, inference executes inside Intel TDX {c('intel-tdx')} or AMD SEV-SNP
-      {c('amd-sev-snp')} confidential VMs, and each reasoning step emits a SHA-256-anchored trace.
+      air-gapped, inference executes inside Intel TDX <span set:html={c('intel-tdx')}></span> or AMD SEV-SNP
+      <span set:html={c('amd-sev-snp')}></span> confidential VMs, and each reasoning step emits a SHA-256-anchored trace.
       The host kernel cannot read the model or the corpus; exfiltration attempts are detectable
       because the audit chain is tamper-evident. This is the DORA/EU-CRA engineering posture in one
-      paragraph {c('dora')}{c('eu-cra')}.
+      paragraph <span set:html={c('dora')}></span><span set:html={c('eu-cra')}></span>.
     </p>
     <h2>Crosswalk</h2>
-    <p>OWASP LLM01/LLM05 (injection, sensitive disclosure) {c('owasp-llm-2025')}; ATLAS inference-stage
-      poisoning techniques {c('mitre-atlas')}; risk controls structured per NIST AI RMF
-      MEASURE/GOVERN {c('nist-ai-rmf')}.</p>
+    <p>OWASP LLM01/LLM05 (injection, sensitive disclosure) <span set:html={c('owasp-llm-2025')}></span>; ATLAS inference-stage
+      poisoning techniques <span set:html={c('mitre-atlas')}></span>; risk controls structured per NIST AI RMF
+      MEASURE/GOVERN <span set:html={c('nist-ai-rmf')}></span>.</p>
     <div style={{ display: 'flex', gap: 12, margin: '26px 0', flexWrap: 'wrap' }}>
       <a class="btn" href="/ai-security-architecture/">Flagship: AI Security Architecture</a>
       <a class="btn" href="/tools/">DAG risk simulator</a>

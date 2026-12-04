@@ -1,19 +1,35 @@
 ---
 // Sovereign Executive Citadel — home. 100% static; 3D hydrates after first paint.
+// Chapter copy ships as static HTML built in the frontmatter (no JSX maps in template).
+// Components use NAMED exports -> import by name.
+// 3D mount: mesh-mount.js (external chunk) reads the #mesh3d-gate data attribute.
 import Citadel from '../layouts/Citadel.astro';
-import ContainmentScrollytelling, { CHAPTERS } from '../components/ContainmentScrollytelling';
-import NeutralityCounterMatrix from '../components/NeutralityCounterMatrix';
+import { ContainmentScrollytelling, CHAPTERS } from '../components/ContainmentScrollytelling';
+import { NeutralityCounterMatrix } from '../components/NeutralityCounterMatrix';
 import { ContainmentMesh3D } from '../components/ContainmentMesh3D';
 
-const enable3d = Astro.env.PUBLIC_ENABLE_3D === 'true';
+const enable3d = (import.meta.env.PUBLIC_ENABLE_3D ?? 'true') === 'true';
+
+// Static chapter HTML (Rule 6: full text in HTML, readable with JS disabled).
+const chaptersHtml = CHAPTERS.map((ch) =>
+  '<div style="margin-bottom:26px;max-width:860px">' +
+  '<div style="font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.28em;color:var(--muted)">CHAPTER ' +
+  String(ch.n).padStart(2, '0') + ' / 05</div>' +
+  '<h3>' + ch.title + '</h3>' +
+  '<p>' + ch.body + '</p>' +
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">' +
+  ch.controls.map((ct) => '<span class="tag">' + ct + '</span>').join('') +
+  '</div></div>'
+).join('');
 ---
 <Citadel
   title="Dr. Deepanjan Saha — Chief Cybersecurity Architect & AI Security Principal"
   description="Cybersecurity architecture, AI security architecture, and red team architecture. Deterministic containment for autonomous AI — mapped to MITRE ATLAS, OWASP Agentic, NIST AI RMF, and post-quantum migration."
 >
-  <!-- Hero: static SVG blueprint ships in HTML; Three.js island upgrades in place after idle -->
+  <!-- Hero: static SVG blueprint ships in HTML; Three.js upgrades in place after idle -->
   <section style={{ position: 'relative' }} aria-label="Autonomous AI containment boundary">
     <ContainmentMesh3D enable3d={enable3d} />
+    <div id="mesh3d-gate" data-enabled={enable3d ? 'true' : 'false'} aria-hidden="true"></div>
     <div class="wrap" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-end', paddingBottom: 60, pointerEvents: 'none' }}>
       <div style={{ maxWidth: 720, pointerEvents: 'auto' }}>
         <div class="kicker">CHIEF CYBERSECURITY ARCHITECT // CHIEF AI SECURITY RED TEAM PRINCIPAL</div>
@@ -57,21 +73,10 @@ const enable3d = Astro.env.PUBLIC_ENABLE_3D === 'true';
     <ContainmentScrollytelling client:load />
   </section>
 
-  <!-- Static chapter copy (Rule 6: full text in HTML, readable with JS disabled) -->
+  <!-- Static chapter copy -->
   <section class="wrap prose" style={{ padding: '30px 28px 10px' }}>
     <h2 style={{ margin: '0 0 18px' }}>The Five Containment Chapters</h2>
-    {CHAPTERS.map((ch) => (
-      <div style={{ marginBottom: 26, maxWidth: 860 }}>
-        <div style={{ fontFamily: 'ui-monospace,monospace', fontSize: 11, letterSpacing: '0.28em', color: 'var(--muted)' }}>
-          CHAPTER {String(ch.n).padStart(2, '0')} / 05
-        </div>
-        <h3>{ch.title}</h3>
-        <p>{ch.body}</p>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
-          {ch.controls.map((ctl) => <span class="tag">{ctl}</span>)}
-        </div>
-      </div>
-    ))}
+    <div set:html={chaptersHtml} />
   </section>
 
   <!-- Counter-positioning matrix -->
@@ -89,7 +94,7 @@ const enable3d = Astro.env.PUBLIC_ENABLE_3D === 'true';
         <a class="btn primary" href="/advisory/">See advisory structure</a>
       </div>
       <div class="glass" style={{ padding: 24, border: '1px dashed rgba(148,163,184,.3)' }}>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 18, color: 'var(--gold)' }}>Open-Core & Ventures Bridge</div>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 18, color: 'var(--gold)' }}>Open-Core &amp; Ventures Bridge</div>
         <p style={{ color: 'var(--muted)', fontSize: 14, margin: '10px 0' }}>Open research lives here on the personal citadel. Institutional software products bridge to a separate trademarked venture in Year 2+ — protecting personal-name valuation. (Slot reserved; no fabricated products.)</p>
       </div>
       <div class="glass" style={{ padding: 24 }}>
@@ -101,19 +106,6 @@ const enable3d = Astro.env.PUBLIC_ENABLE_3D === 'true';
   </section>
 </Citadel>
 
-<script>
-  // Lazy Three.js hydration after idle (zero layout shift — static SVG already painted).
-  // Gated by the PUBLIC_ENABLE_3D kill-switch (value injected at build time).
-  (function () {
-    if (!{JSON.stringify(enable3d)}) return; // PUBLIC_ENABLE_3D=false -> blueprint stays
-    var mount = document.querySelector('[data-containment-mesh]');
-    if (!mount) return;
-    var doMount = function () {
-      import('../components/ContainmentMesh3D.tsx')
-        .then(function (m) { m.mountContainmentMesh(); })
-        .catch(function () { /* keep static blueprint */ });
-    };
-    if ('requestIdleCallback' in window) requestIdleCallback(doMount, { timeout: 2500 });
-    else setTimeout(doMount, 400);
-  })();
-</script>
+<!-- 3D lazy-mount: external chunk, gated by the server-rendered #mesh3d-gate attribute.
+     No inline vanilla script — CSP: script-src 'self'. -->
+<script src="../scripts/mesh-mount.js" type="module"></script>

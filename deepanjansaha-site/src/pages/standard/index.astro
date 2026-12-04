@@ -2,6 +2,7 @@
 // /standard/ — Containment Over Prevention Formal Specification (upgraded legacy route).
 // Replaces naive independent-layer multiplication with the Conditional
 // Attack-Path DAG Risk Model + Wilson 95% CIs. Versioned, prior-art notice.
+// Parse-safe: no raw braces in template text, no JSX-in-props, plain string styles.
 import Citadel from '../../layouts/Citadel.astro';
 import { DagRiskSimulator } from '../../components/DagRiskSimulator';
 
@@ -10,82 +11,90 @@ const DATE = '2026-07-15';
 const LICENSE = 'CC BY-SA 4.0 (specification) · Apache-2.0 (reference code)';
 ---
 <Citadel
-  title="Containment Over Prevention — Formal Specification (v{VERSION}) | Dr. Deepanjan Saha"
+  title="Containment Over Prevention — Formal Specification (v2.0) | Dr. Deepanjan Saha"
   description="Versioned containment specification: conditional attack-path DAG risk model with Wilson 95% confidence intervals, replacing independent-layer multiplication. CC BY-SA 4.0."
   hub
 >
-  <section class="wrap prose" style={{ padding: '60px 28px' }}>
+  <section class="wrap prose" style="padding:60px 28px;">
     <div class="disambig" role="note">
       Entity: Dr. Deepanjan Saha, cybersecurity executive &amp; architect (Mizuho Global Services) —
       not the NIT Rourkela academic of the same name.
     </div>
 
-    <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', margin: '22px 0' }}>
-      <span class="tag gold">SPEC v{VERSION}</span>
-      <span class="tag">Published {DATE}</span>
-      <span class="tag emerald">{LICENSE}</span>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin:22px 0;">
+      <span class="tag gold">SPEC v2.0.0</span>
+      <span class="tag">Published 2026-07-15</span>
+      <span class="tag emerald">CC BY-SA 4.0 · Apache-2.0 reference code</span>
       <span class="tag crimson">Supersedes independent-layer model</span>
     </div>
 
     <h1>Containment Over Prevention</h1>
     <p>
-      A multiplicative defense-in-depth claim — "six independent layers, each catching 58%, residual risk
-      0.42⁶ ≈ 0.005%" — fails on one assumption: independence. A single well-formed payload (poisoned RAG
-      document, injected MCP schema, zero-click agent message) is <em>correlated</em> across layers: it
-      defeats several at once, or none. This specification replaces the flawed product rule with a
-      <strong>Conditional Attack-Path DAG</strong> where each layer's bypass probability is conditional on
-      the attack reaching it, with a correlation coefficient <strong>ρ</strong> capturing payload overlap,
-      and <strong>Wilson 95% confidence intervals</strong> on the empirical red-team bypass rate.
+      A multiplicative defense-in-depth claim — "six independent layers, each catching 58 percent,
+      residual risk 0.42 to the sixth power, about 0.005 percent" — fails on one assumption:
+      independence. A single well-formed payload (poisoned RAG document, injected MCP schema,
+      zero-click agent message) is <em>correlated</em> across layers: it defeats several at once,
+      or none. This specification replaces the flawed product rule with a
+      <strong>Conditional Attack-Path DAG</strong> where each layer's bypass probability is
+      conditional on the attack reaching it, with a correlation coefficient <strong>rho</strong>
+      capturing payload overlap, and <strong>Wilson 95 percent confidence intervals</strong> on the
+      empirical red-team bypass rate.
     </p>
 
-    <h2>§1 The Flaw in the Product Rule</h2>
+    <h2>1 · The Flaw in the Product Rule</h2>
     <p>
-      Let P(Lᵢ) be the bypass probability of layer i under an <em>unconditional, independent</em> threat.
-      The product rule computes R_indep = Π P(Lᵢ). With P = 0.42 across six layers this yields ≈ 0.005% —
-      a number that looks like "solved." But the threat that matters is not independent; it is a
-      <em>path</em> through the attack graph. The correct quantity is the maximum-risk path probability in
-      a directed acyclic graph, with conditional edges e=(u→v): P(v bypassed | u bypassed, payload class c).
+      Let P(i) be the bypass probability of layer i under an <em>unconditional, independent</em>
+      threat. The product rule multiplies all six and claims a tiny residual. But the threat that
+      matters is not independent; it is a <em>path</em> through the attack graph. The correct
+      quantity is the maximum-risk path probability in a directed acyclic graph, with conditional
+      edges: for each arc from upstream stage u to downstream stage v, the relevant number is the
+      probability that v is bypassed <em>given that u was bypassed and given the payload class</em>.
+      Multiplying the wrong, unconditional numbers flatters the architecture.
     </p>
 
-    <h2>§2 Conditional Attack-Path DAG Model</h2>
+    <h2>2 · Conditional Attack-Path DAG Model</h2>
     <p>
-      G = (V, E) where V = {layers L1…L6, sink S}. Path risk is the max-likelihood path; residual
-      containment risk R_DAG = max over paths π of Π_{e∈π} P(e | c, ρ). Correlation ρ pulls each layer's
-      effective bypass probability toward the payload-class mean — capturing "one payload, multiple layers."
-      The interactive simulator below is a live instance of §2 with per-layer sliders, ρ, and red-team
-      sample size n with observed bypasses k.
+      The graph G = (V, E) has nodes V — the six defense layers plus a sink node S — and directed
+      attack arcs E. Each arc e = (u, v) carries a conditional bypass probability P(v bypassed,
+      given u bypassed, payload class c). A correlation coefficient rho pulls each layer's
+      effective bypass probability toward the payload-class mean, capturing "one payload defeats
+      several layers at once." Residual containment risk is the maximum-risk path through the DAG
+      under the worst payload class. The interactive simulator below is a live instance of this
+      model with per-layer sliders, rho, and red-team sample size n with observed bypasses k.
     </p>
 
-    <div style={{ margin: '28px 0' }}>
+    <div style="margin:28px 0;">
       <DagRiskSimulator client:load />
     </div>
 
-    <h2>§3 Wilson 95% Confidence Bound on Bypass Rate</h2>
+    <h2>3 · Wilson 95 Percent Confidence Bound on Bypass Rate</h2>
     <p>
-      Empirical bypass rate p̂ = k/n is noisy at small n. The gate publishes the <strong>lower-tail
-      Wilson bound</strong> as the decision statistic — a layer is "verified" only when its Wilson 95%
-      upper bound on bypass rate clears the threshold, which is far stricter than the point estimate.
-      This is what makes the release gate a <em>measurement</em> with a trend line, not a PDF.
+      The empirical bypass rate (k bypasses out of n attempts) is noisy at small sample sizes.
+      The release gate therefore publishes the <strong>Wilson lower-tail bound</strong> as the
+      decision statistic: a layer is "verified" only when its Wilson 95 percent upper bound on the
+      bypass rate clears the threshold — far stricter than the point estimate. This is what makes
+      the release gate a <em>measurement with a trend line</em>, not a PDF.
     </p>
 
-    <h2>§4 Release Gate (Eight Checks)</h2>
+    <h2>4 · The Release Gate (Eight Checks)</h2>
     <p>
-      G1 threat-model currency · G2 per-layer empirical bypass (Wilson-bounded) · G3 correlated-path
-      residual under worst payload class · G4 signed tool manifest integrity · G5 egress allowlist
-      determinism · G6 identity (SVID) coverage of every agent workload · G7 trace-hash continuity
-      (SHA-256 audit chain) · G8 HITL policy for write-class actions. The gate passes only when all eight
-      hold simultaneously; each check emits a trace hash.
+      G1 threat-model currency · G2 per-layer empirical bypass, Wilson-bounded · G3 correlated-path
+      residual under the worst payload class · G4 signed tool-manifest integrity · G5 egress
+      allowlist determinism · G6 identity (SVID) coverage of every agent workload · G7 trace-hash
+      continuity, SHA-256 audit chain · G8 human-in-the-loop policy for write-class actions. The
+      gate passes only when all eight hold simultaneously; each check emits a trace hash.
     </p>
 
     <h2>Prior-Art &amp; Licensing Notice</h2>
     <p>
       This specification is published under CC BY-SA 4.0 with immutable publication metadata
-      (version {VERSION}, {DATE}). Reference implementation artifacts are Apache-2.0. Publication of the
-      specification text and its versioned changelog constitutes defensive prior-art disclosure.
-      Zenodo DOI slot reserved: <code style={{ color: 'var(--ice)' }}>DOI: reserved — register before external publication</code>.
+      (version 2.0.0, 2026-07-15). Reference implementation artifacts are Apache-2.0. Publication
+      of the specification text and its versioned changelog constitutes defensive prior-art
+      disclosure. Zenodo DOI slot: <code style="color:var(--ice);">reserved — register before
+      external publication</code>.
     </p>
 
-    <div style={{ display: 'flex', gap: 12, margin: '30px 0', flexWrap: 'wrap' }}>
+    <div style="display:flex; gap:12px; margin:30px 0; flex-wrap:wrap;">
       <a class="btn" href="/tools/">Open the live engineering lab</a>
       <a class="btn" href="/research/">Related research</a>
       <a class="btn" href="/advisory/">Advisory engagement</a>

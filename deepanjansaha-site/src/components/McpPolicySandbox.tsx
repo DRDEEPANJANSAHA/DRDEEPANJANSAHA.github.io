@@ -2,8 +2,9 @@
  * MCP Deterministic Policy Gate Sandbox.
  * Trigger realistic adversarial agent scenarios and inspect deterministic
  * OPA-style policy decisions (ALLOW / DENY / REQUIRE_HITL) with a live
- * SHA-256 trace hash over the decision record. 100% client-side, no login,
- * no email gate. Non-reliance disclaimer included.
+ * SHA-256 trace hash. 100% client-side, no login, no email gate.
+ * SSR-safe: the trace hash is computed in an effect (window.crypto), never
+ * at render time.
  */
 import { useEffect, useState } from 'react';
 
@@ -134,10 +135,10 @@ export function McpPolicySandbox() {
         </div>
       </div>
 
-      <div className="disclaimer" role="note">
-        <strong>NON-RELIANCE / ARCHITECTURAL SIMULATION.</strong> Deterministic decisions are computed against reference policy,
-        not your estate. No live system was tested. Verify every control against your own tool manifests, egress inventory, and
-        identity fabric before operationalizing.
+      <div className="disclaimer" role="note" style={{ marginTop: 16 }}>
+        <strong>NON-RELIANCE / ARCHITECTURAL SIMULATION.</strong> Deterministic decisions are computed
+        against reference policy, not your estate. No live system was tested. Verify every control
+        against your own tool manifests, egress inventory, and identity fabric before operationalizing.
       </div>
       <style>{`@media (max-width:700px){.mcp-cols{grid-template-columns:1fr !important}}`}</style>
     </div>

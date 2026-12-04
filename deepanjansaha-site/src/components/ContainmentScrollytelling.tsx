@@ -2,6 +2,8 @@
  * ContainmentScrollytelling — pinned CSS-sticky + IntersectionObserver scrollytelling.
  * Zero scroll-jacking, zero CLS: each chapter is a full-viewport sticky stage;
  * the stage panel swaps on threshold. Reduced-motion: static stage, no transforms.
+ * NOTE: chapter numbers are plain integers (leading-zero literals are illegal
+ * octal syntax in ES modules).
  */
 import { useEffect, useRef, useState } from 'react';
 
@@ -9,7 +11,7 @@ import { useEffect, useRef, useState } from 'react';
 // (Rule 6: zero client-side SEO suicide) while the island drives the pinned visual.
 export const CHAPTERS = [
   {
-    n: 01,
+    n: 1,
     title: 'Why Probabilistic Filters Fail',
     body:
       'LLM filters are statistical: they sample, they can miss. Indirect RAG poisoning and zero-click agent chains exploit structural context collapse — the guardrail sees a benign surface while the payload rides in the retrieval vector or the tool schema. Containment is deterministic; prevention is not.',
@@ -17,7 +19,7 @@ export const CHAPTERS = [
     accent: 'crimson',
   },
   {
-    n: 02,
+    n: 2,
     title: 'Default-Zero MCP & A2A Governance',
     body:
       'Ten-thousand-server MCP estates cannot be manually allowlisted. Default-zero means every tool, every egress, every schema drift fails closed until a signed, versioned policy grants it. Signed tool manifests and capability-union grants make the attack surface finite and enumerable.',
@@ -25,7 +27,7 @@ export const CHAPTERS = [
     accent: 'ice',
   },
   {
-    n: 03,
+    n: 3,
     title: 'Cryptographic Workload Identity & ReBAC',
     body:
       'Agents are workloads. SPIFFE/SPIRE mints short-lived SVIDs; OpenFGA ReBAC evaluates every tool call against the trust domain. No ambient credentials, no long-lived API keys — a compromised agent holds only what the policy graph currently permits.',
@@ -33,7 +35,7 @@ export const CHAPTERS = [
     accent: 'emerald',
   },
   {
-    n: 04,
+    n: 4,
     title: 'Air-Gapped BFSI RAG & TEE Isolation',
     body:
       'In bank-grade RAG, retrieval never leaves the trust boundary: indices are air-gapped, inference executes in Intel TDX / AMD SEV-SNP confidential VMs, and the reasoning trace is SHA-256 anchored so exfiltration is detectable and the model itself is unreadable to the host.',
@@ -41,14 +43,14 @@ export const CHAPTERS = [
     accent: 'gold',
   },
   {
-    n: 05,
+    n: 5,
     title: 'Post-Quantum Readiness & Tamper-Evident Audit',
     body:
       'NIST FIPS 203/204/205 and IR 8547: hybrid KEM/DEM pipelines now, ML-DSA signatures on the audit log later. Every containment decision emits a tamper-evident trace — the residual-risk number in the release gate is a measurement with a trend line, not a PDF.',
     controls: ['FIPS 203 ML-KEM', 'FIPS 204 ML-DSA', 'NIST IR 8547 transition plan'],
     accent: 'ice',
   },
-] as const;
+];
 
 export function ContainmentScrollytelling() {
   const [active, setActive] = useState(0);
@@ -66,7 +68,7 @@ export function ContainmentScrollytelling() {
       },
       { threshold: 0.6 },
     );
-    refs.current.forEach((el) => el && io.observe(el));
+    refs.current.forEach((el) => { if (el) io.observe(el); });
     return () => io.disconnect();
   }, []);
 
@@ -139,7 +141,7 @@ export function ContainmentScrollytelling() {
         <div
           key={c.n}
           data-ch={i}
-          ref={(el) => (refs.current[i] = el)}
+          ref={(el) => { refs.current[i] = el; }}
           style={{ height: '60vh' }}
         />
       ))}
