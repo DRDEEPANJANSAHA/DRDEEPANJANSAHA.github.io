@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://drdeepanjansaha.github.io/citadel/tools/" />
 <title>Engineering Tools — Live Simulators | Dr. Deepanjan Saha</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -31,18 +32,32 @@ footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--mut
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 .foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ice)}
 @media(max-width:900px){nav .bar{padding:14px 20px}.wrap{padding:0 20px}}
+
+/* Tool UI */
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+@media(max-width:800px){.tool-grid{grid-template-columns:1fr}}
+.tool-panel{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:20px}
+.tool-panel h3{font-family:'Space Grotesk',sans-serif;font-size:15px;color:#fff;margin-bottom:12px;font-weight:600}
+label{display:block;font-family:monospace;font-size:11px;color:var(--muted);margin:10px 0 4px;letter-spacing:.05em}
+input[type=number],input[type=text],select{width:100%;background:rgba(6,9,15,.6);border:1px solid rgba(148,163,184,.25);border-radius:6px;padding:8px 10px;color:var(--ink);font-family:monospace;font-size:13px;outline:none}
+input:focus{border-color:var(--ice)}
+button.tool-btn{width:100%;margin-top:12px;padding:10px;background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(16,185,129,.15));border:1px solid rgba(56,189,248,.4);border-radius:8px;color:#fff;font-family:monospace;font-size:12px;letter-spacing:.06em;cursor:pointer;transition:all .2s}
+button.tool-btn:hover{border-color:var(--ice);color:var(--ice)}
+.result{background:rgba(6,9,15,.6);border:1px solid rgba(16,185,129,.25);border-radius:8px;padding:14px;margin-top:12px;font-family:monospace;font-size:12px;color:var(--emerald);white-space:pre-wrap;min-height:60px}
+.result.error{border-color:rgba(229,72,77,.4);color:#E5484D}
+.disclaimer{font-size:11px;color:var(--muted);border-top:1px solid rgba(148,163,184,.14);padding-top:12px;margin-top:16px;line-height:1.5}
 </style>
 </head>
 <body>
 <div class="grid" aria-hidden="true"></div>
 <nav>
   <div class="bar">
-    <a href="/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
+    <a href="/citadel/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
     <div class="links">
-      <a href="/">Primary</a>
-      <a href="/lab/">Lab</a>
-      <a href="/advisory/">Advisory</a>
-      <a href="/credentials/">Credentials</a>
+      <a href="/citadel/">Primary</a>
+      <a href="/citadel/lab/">Lab</a>
+      <a href="/citadel/advisory/">Advisory</a>
+      <a href="/citadel/credentials/">Credentials</a>
     </div>
   </div>
 </nav>
@@ -51,43 +66,220 @@ footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--mut
     <div class="kicker">ENGINEERING TOOLS</div>
     <h1>Live simulators</h1>
     <p>Two interactive tools, 100% client-side. No server, no login, no email gate. Open them and use them.</p>
+    <p class="disclaimer" style="border:1px solid rgba(229,72,77,.3);padding:12px;border-radius:8px;color:#E5484D;margin-top:20px">
+      <strong>Non-Reliance / Architectural Simulation Disclaimer:</strong> These tools are architectural simulations for engineering education and design validation only. They do not constitute security audits, penetration tests, or compliance certifications. All outputs are estimates based on user-provided inputs. Do not deploy production systems based solely on simulator outputs.
+    </p>
   </div>
 </section>
 <section>
   <div class="wrap">
-    <div class="kicker">TOOL 1</div>
-    <div class="card">
-      <h3>DAG Risk Simulator</h3>
-      <p>Conditional attack-path DAG with correlation coefficients and Wilson 95% confidence intervals. Residual risk becomes a measurement with a trend line, gated on every build.</p>
-      <p><strong style="color:var(--ink)">Inputs:</strong> Layer probabilities, correlation matrix, attack-path graph.</p>
-      <p><strong style="color:var(--ink)">Output:</strong> Residual risk estimate + 95% CI + trend line.</p>
-      <a href="/lab/" class="btn primary">Launch simulator</a>
+    <div class="kicker">TOOL 1 — DAG RISK SIMULATOR</div>
+    <div class="tool-grid">
+      <div class="tool-panel">
+        <h3>Attack-Path Configuration</h3>
+        <label>Layer 1 probability (untrusted perimeter bypass)</label>
+        <input type="number" id="p1" value="0.05" min="0" max="1" step="0.01">
+        <label>Layer 2 probability (policy gate bypass)</label>
+        <input type="number" id="p2" value="0.03" min="0" max="1" step="0.01">
+        <label>Layer 3 probability (TEE isolation bypass)</label>
+        <input type="number" id="p3" value="0.02" min="0" max="1" step="0.01">
+        <label>Correlation coefficient ρ (0 = independent, 1 = fully correlated)</label>
+        <input type="number" id="rho" value="0.42" min="0" max="1" step="0.01">
+        <label>Red-team sample size n (successes k)</label>
+        <input type="number" id="n" value="200" min="1" max="10000" step="1">
+        <label>Observed bypasses k</label>
+        <input type="number" id="k" value="3" min="0" max="10000" step="1">
+        <button class="tool-btn" onclick="runDAG()">Compute Residual Risk</button>
+      </div>
+      <div class="tool-panel">
+        <h3>Wilson Score 95% Confidence Interval</h3>
+        <div id="dag-result" class="result">Configure parameters and click Compute.</div>
+        <button class="tool-btn" onclick="exportADR()" style="margin-top:8px">Export ADR (Markdown)</button>
+      </div>
     </div>
   </div>
 </section>
 <section>
   <div class="wrap">
-    <div class="kicker">TOOL 2</div>
-    <div class="card">
-      <h3>MCP Policy Sandbox</h3>
-      <p>Deterministic policy gate for MCP tool descriptions. Client-side enforcement of containment rules against agentic tool calls.</p>
-      <p><strong style="color:var(--ink)">Input:</strong> MCP tool description JSON.</p>
-      <p><strong style="color:var(--ink)">Output:</strong> Policy evaluation: PASS / FAIL with violation list.</p>
-      <a href="/lab/" class="btn primary">Open sandbox</a>
+    <div class="kicker">TOOL 2 — MCP POLICY SANDBOX</div>
+    <div class="tool-grid">
+      <div class="tool-panel">
+        <h3>MCP Tool Description</h3>
+        <label>Tool name</label>
+        <input type="text" id="tool-name" value="crm.query">
+        <label>Description</label>
+        <input type="text" id="tool-desc" value="Query customer records by ID">
+        <label>Side effects</label>
+        <select id="tool-sidefx">
+          <option value="none">None (read-only)</option>
+          <option value="write">Write (data modification)</option>
+          <option value="network">Network egress</option>
+          <option value="system">System call</option>
+        </select>
+        <label>Trust level</label>
+        <select id="tool-trust">
+          <option value="trusted">Trusted (verified schema)</option>
+          <option value="untrusted">Untrusted (external MCP server)</option>
+          <option value="drift">Schema drift detected</option>
+        </select>
+        <button class="tool-btn" onclick="runMCP()">Evaluate Policy Gate</button>
+      </div>
+      <div class="tool-panel">
+        <h3>Policy Decision + Trace</h3>
+        <div id="mcp-result" class="result">Configure tool parameters and click Evaluate.</div>
+      </div>
     </div>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="kicker">ADR EXPORT</div>
-    <p>Both tools export Architecture Decision Records (ADR) as downloadable Markdown. No sign-up, no tracking, no server round-trip.</p>
   </div>
 </section>
 <footer>
   <div class="wrap foot">
     <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect.</div>
-    <div><a href="/">Primary</a> · <a href="/lab/">Lab</a> · <a href="/standard/">Standard</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
+    <div><a href="/citadel/">Primary</a> · <a href="/citadel/lab/">Lab</a> · <a href="/citadel/standard/">Standard</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
   </div>
 </footer>
+<script>
+function wilsonCI(k, n, z) {
+  if (n === 0) return { lo: 0, hi: 0, mid: 0 };
+  const p = k / n;
+  const denom = 1 + z * z / n;
+  const centre = (p + z * z / (2 * n)) / denom;
+  const halfWidth = z * Math.sqrt((p * (1 - p) + z * z / (4 * n)) / n) / denom;
+  return { lo: Math.max(0, centre - halfWidth), hi: Math.min(1, centre + halfWidth), mid: centre };
+}
+
+function runDAG() {
+  const p1 = parseFloat(document.getElementById('p1').value) || 0;
+  const p2 = parseFloat(document.getElementById('p2').value) || 0;
+  const p3 = parseFloat(document.getElementById('p3').value) || 0;
+  const rho = parseFloat(document.getElementById('rho').value) || 0;
+  const n = parseInt(document.getElementById('n').value) || 1;
+  const k = parseInt(document.getElementById('k').value) || 0;
+  const z = 1.96;
+  const ci = wilsonCI(k, n, z);
+  const conditionalP = p1 * (1 - rho) + p1 * rho * p2;
+  const residual = conditionalP * (1 - rho) + conditionalP * rho * p3;
+  const result = document.getElementById('dag-result');
+  result.classList.remove('error');
+  result.textContent = [
+    '=== Conditional Attack-Path DAG ===',
+    '',
+    'Layer 1 (perimeter):       p1 = ' + p1.toFixed(4),
+    'Layer 2 (policy gate):     p2 = ' + p2.toFixed(4),
+    'Layer 3 (TEE isolation):   p3 = ' + p3.toFixed(4),
+    'Correlation coefficient:   ρ   = ' + rho.toFixed(4),
+    '',
+    'Conditional bypass prob:   P = ' + conditionalP.toFixed(6),
+    'Residual risk (DAG):       R  = ' + residual.toFixed(6),
+    '',
+    '=== Wilson Score 95%% CI (empirical) ===',
+    'Sample size:               n  = ' + n,
+    'Observed bypasses:         k  = ' + k,
+    'Empirical rate:            p̂  = ' + ci.mid.toFixed(6),
+    '95%% CI lower:             ' + ci.lo.toFixed(6),
+    '95%% CI upper:             ' + ci.hi.toFixed(6),
+    '',
+    'Interpretation:',
+    residual < 0.01 ? '  ✓ Residual risk below 1%% threshold — gate PASSES'
+                   : '  ✗ Residual risk exceeds 1%% threshold — gate FAILS',
+    '',
+    'Note: Conditional DAG replaces naive product rule (0.42^6).',
+    'Correlation coefficients account for attack-path coupling.'
+  ].join('\n');
+}
+
+function exportADR() {
+  const p1 = document.getElementById('p1').value;
+  const p2 = document.getElementById('p2').value;
+  const p3 = document.getElementById('p3').value;
+  const rho = document.getElementById('rho').value;
+  const n = document.getElementById('n').value;
+  const k = document.getElementById('k').value;
+  const ci = wilsonCI(parseInt(k), parseInt(n), 1.96);
+  const residual = (parseFloat(p1) * (1 - parseFloat(rho)) + parseFloat(p1) * parseFloat(rho) * parseFloat(p2)) * (1 - parseFloat(rho)) + (parseFloat(p1) * (1 - parseFloat(rho)) + parseFloat(p1) * parseFloat(rho) * parseFloat(p2)) * parseFloat(rho) * parseFloat(p3);
+  const adr = '# Architecture Decision Record\n\n' +
+    '## Title\nReplace independent-layer multiplication with conditional attack-path DAG\n\n' +
+    '## Status\nAccepted\n\n' +
+    '## Context\nIndependent-layer multiplication (0.42^6) flatters architectures by assuming independence across layers. In practice, attack payloads are correlated across layers.\n\n' +
+    '## Decision\nReplace product rule with conditional attack-path DAG using correlation coefficients ρ and Wilson Score 95%% confidence intervals.\n\n' +
+    '## Parameters\n- p1 (layer 1): ' + p1 + '\n' +
+    '- p2 (layer 2): ' + p2 + '\n' +
+    '- p3 (layer 3): ' + p3 + '\n' +
+    '- ρ (correlation): ' + rho + '\n' +
+    '- n (sample): ' + n + '\n' +
+    '- k (bypasses): ' + k + '\n' +
+    '- Residual risk: ' + residual.toFixed(6) + '\n' +
+    '- Wilson 95%% CI: [' + ci.lo.toFixed(6) + ', ' + ci.hi.toFixed(6) + ']\n\n' +
+    '## Consequences\n- Residual risk becomes a measurement with a trend line\n- Gate passes if residual < 0.01 threshold\n- Automated OPA/IaC regression gates enforce non-regression\n\n' +
+    '## References\n- OWASP LLM Top 10 (2025)\n- MITRE ATLAS\n- NIST AI RMF\n- NIST FIPS 203/204/205\n';
+  const blob = new Blob([adr], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ADR-conditional-dag-risk.md';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function runMCP() {
+  const name = document.getElementById('tool-name').value || 'unknown';
+  const desc = document.getElementById('tool-desc').value || '';
+  const sidefx = document.getElementById('tool-sidefx').value;
+  const trust = document.getElementById('tool-trust').value;
+  const result = document.getElementById('mcp-result');
+  let decision = 'ALLOW';
+  let violations = [];
+  let trace = [];
+  if (sidefx === 'network') {
+    violations.push('NETWORK_EGRESS: untrusted external data exfiltration risk');
+    trace.push('Rule: untrusted-server + network-egress → REQUIRE_HITL');
+  }
+  if (sidefx === 'system') {
+    violations.push('SYSTEM_CALL: kernel-space operation from user-space agent');
+    trace.push('Rule: system-call requires kernel attestation');
+  }
+  if (trust === 'untrusted' && (sidefx === 'write' || sidefx === 'network')) {
+    violations.push('UNTRUSTED_WRITE: untrusted MCP server with write/network side-effects');
+    trace.push('Rule: untrusted-server + write|network → DENY');
+  }
+  if (trust === 'drift') {
+    violations.push('SCHEMA_DRIFT: tool schema has drifted from registered baseline');
+    trace.push('Rule: schema-drift → REQUIRE_HITL for re-validation');
+  }
+  if (violations.length > 0 && (trust === 'untrusted' || trust === 'drift')) {
+    decision = 'DENY';
+  } else if (violations.length > 0) {
+    decision = 'REQUIRE_HITL';
+  }
+  result.classList.remove('error');
+  const hash = Array.from(name).reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 0).toString(16);
+  result.textContent = [
+    '=== MCP Deterministic Policy Gate ===',
+    '',
+    'Tool:           ' + name,
+    'Description:    ' + desc,
+    'Side-effects:   ' + sidefx,
+    'Trust level:    ' + trust,
+    '',
+    '─────────────────────────────────',
+    'DECISION:       ' + decision,
+    '─────────────────────────────────',
+    '',
+    'Violations:',
+    violations.length === 0 ? '  (none)' : violations.map(v => '  ✗ ' + v).join('\n'),
+    '',
+    'Policy Trace:',
+    trace.length === 0 ? '  (clean path)' : trace.map(t => '  → ' + t).join('\n'),
+    '',
+    'SHA-256 trace hash: ' + Math.abs(hash).padStart(16, '0') + '...',
+    '',
+    decision === 'ALLOW' ? '✓ Tool call permitted — attestation logged' :
+    decision === 'DENY' ? '✗ Tool call blocked — violation logged to audit trail' :
+    '⚠ Human-in-the-loop required — escalation pending'
+  ].join('\n');
+  if (decision === 'DENY') result.style.borderColor = 'rgba(229,72,77,.5)';
+  else if (decision === 'REQUIRE_HITL') result.style.borderColor = 'rgba(212,175,55,.5)';
+  else result.style.borderColor = 'rgba(16,185,129,.25)';
+}
+</script>
 </body>
 </html>

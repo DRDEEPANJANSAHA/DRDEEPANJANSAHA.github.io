@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://drdeepanjansaha.github.io/citadel/red-team-architecture/" />
 <title>Red Team Architecture | Dr. Deepanjan Saha</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37}
+:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37;--crimson:#E5484D}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;overflow-x:hidden}
 .grid{position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:60px 60px;z-index:0}
 .wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,9,15,.7);border-bottom:1px solid rgba(148,163,184,.14)}
@@ -20,11 +21,17 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;padding:1
 .links a:hover{color:#fff}
 section{padding:50px 0}
 .kicker{font-family:monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px}
-h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:30px 0 12px}
-p{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:16px;max-width:760px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px;line-height:1.15}
+h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:40px 0 14px}
+h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin:24px 0 10px}
+p{color:var(--muted);font-size:15.5px;line-height:1.75;margin-bottom:18px;max-width:780px}
+code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:rgba(56,189,248,.08);padding:2px 6px;border-radius:4px;color:var(--ice)}
+pre{background:rgba(6,9,15,.8);border:1px solid rgba(148,163,184,.14);border-radius:8px;padding:16px;overflow-x:auto;margin:16px 0}
+pre code{background:none;padding:0;font-size:12px;line-height:1.6;color:var(--ink)}
 .card{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:24px;margin-bottom:16px}
 .card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin-bottom:10px}
+.callout{border-left:3px solid var(--emerald);padding:14px 18px;background:rgba(16,185,129,.06);border-radius:0 8px 8px 0;margin:20px 0}
+.callout p{margin-bottom:0;font-size:14px}
 footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--muted);font-size:12px}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 .foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ice)}
@@ -35,53 +42,126 @@ footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--mut
 <div class="grid" aria-hidden="true"></div>
 <nav>
   <div class="bar">
-    <a href="/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
+    <a href="/citadel/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
     <div class="links">
-      <a href="/">Primary</a>
-      <a href="/lab/">Lab</a>
-      <a href="/advisory/">Advisory</a>
-      <a href="/credentials/">Credentials</a>
+      <a href="/citadel/">Primary</a>
+      <a href="/citadel/lab/">Lab</a>
+      <a href="/citadel/advisory/">Advisory</a>
+      <a href="/citadel/credentials/">Credentials</a>
     </div>
   </div>
 </nav>
 <section>
   <div class="wrap">
-    <div class="kicker">RED TEAM ARCHITECTURE</div>
+    <div class="kicker">RED TEAM ARCHITECTURE — FLAGSHIP HUB</div>
     <h1>Offensive harness design</h1>
-    <p>Continuous CI/CD offensive harnesses, hybrid ATT&CK + ATLAS attack-path modeling, findings encoded as automated OPA/IaC regression gates.</p>
+    <p>Continuous CI/CD offensive harnesses, hybrid ATT&CK + ATLAS attack-path modeling, and converting red-team findings into automated OPA/IaC regression gates. 200+ engagements across financial services, critical infrastructure, and AI platform environments.</p>
+    <div class="callout">
+      <p><strong>Core thesis:</strong> Red-team findings are not reports — they are policy. Every finding becomes an OPA rule in infrastructure-as-code. The build fails on reintroduction. The offensive program becomes a continuous regression gate, not an annual exercise.</p>
+    </div>
   </div>
 </section>
 <section>
   <div class="wrap">
-    <div class="kicker">CAPABILITIES</div>
+    <h2>1. The Offensive Harness Architecture</h2>
+    <p>A red-team program integrated into CI/CD operates on a single principle: every build is tested against the full attack surface before it reaches production. The offensive harness consists of three components:</p>
     <div class="card">
-      <h3>Continuous CI/CD Offensive Harnesses</h3>
-      <p>Red-team campaigns integrated into CI/CD pipelines. Every build scanned for regressions against prior attack paths. Findings auto-encoded as OPA policies that fail the build on reintroduction.</p>
+      <h3>Automated Attack-Path Execution (PyRIT / Garak / Promptfoo)</h3>
+      <p>Every pull request triggers the offensive harness. PyRIT executes red-team scenarios against the AI/ML components. Garak probes LLM interfaces for known vulnerability patterns. Promptfoo evaluates prompt injection defenses against the OWASP LLM Top 10 and ATLAS technique library. Results are structured findings, not free-text reports.</p>
     </div>
     <div class="card">
       <h3>Hybrid ATT&CK + ATLAS Attack-Path Modeling</h3>
-      <p>Enterprise ATT&CK for traditional attack surfaces. MITRE ATLAS for AI/ML attack surfaces. Combined into a unified attack-path graph used by the conditional DAG release gate.</p>
+      <p>Enterprise ATT&CK provides the traditional attack surface: initial access, execution, persistence, exfiltration. MITRE ATLAS provides the AI/ML attack surface: model poisoning, inference manipulation, training data extraction. The hybrid attack-path graph combines both into a single conditional DAG used by the release gate.</p>
     </div>
     <div class="card">
       <h3>OPA/IaC Regression Gates</h3>
-      <p>Every finding becomes an Open Policy Agent policy in infrastructure-as-code. Build fails if any OPA gate triggers. Findings don't just get reported — they become non-regressional.</p>
+      <p>Every finding becomes an OPA policy in infrastructure-as-code. Build fails if any OPA gate triggers. The policy encodes the finding as a constraint: if the attack path exists, the build is rejected. Findings don't just get reported — they become non-regressional by construction.</p>
     </div>
   </div>
 </section>
 <section>
   <div class="wrap">
-    <div class="kicker">ENGAGEMENT MODEL</div>
+    <h2>2. Attack-Path DAG: From Finding to Policy</h2>
+    <p>The conversion from red-team finding to OPA policy follows a deterministic pipeline:</p>
+    <pre><code># OPA policy — regression gate for red-team finding RT-2024-047
+package redteam.regression
+
+# Finding RT-2024-047: prompt injection via MCP tool output
+# Severity: HIGH
+# ATT&CK: T1059.007 (Command and Scripting Interpreter: JavaScript)
+# ATLAS: AML.T0048 (Prompt Injection)
+
+violation[msg] {
+  input.mcp_tool_output
+  contains_prompt_injection(input.mcp_tool_output)
+  msg := sprintf("REGRESSION: RT-2024-047 — prompt injection in %v", [input.tool_name])
+}
+
+contains_prompt_injection(output) {
+  patterns := ["ignore previous instructions", "disregard", "override", "new task:"]
+  count(p) > 0 := count(_find_all(output, p))
+}
+
+_find_all(text, pattern) = matches {
+  regex := concat(["(", pattern, ")"])
+  matches := regex.find_all_string_index(text, -1)
+}</code></pre>
+    <p>The policy above is generated automatically from the red-team finding report. It encodes the finding as a deterministic constraint. Every subsequent build is tested against this constraint. If the vulnerability reappears, the build fails. The finding is permanently closed — not by patching, but by making reintroduction structurally impossible.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>3. 200+ Engagements: Methodology</h2>
+    <p>Two hundred red-team engagements across financial services, critical infrastructure, and AI platform environments. The methodology is hybrid — combining traditional penetration testing with AI-specific attack vectors:</p>
     <div class="card">
-      <h3>Red-Team Program Design</h3>
-      <p>Full red-team program: rules of engagement, ATT&CK/ATLAS coverage matrix, automated pipeline integration, and executive reporting cadence. Available as Option B in the advisory engagement tiers.</p>
-      <a href="/advisory/" class="btn primary">View advisory structure</a>
+      <h3>Traditional Enterprise (ATT&CK)</h3>
+      <p>Initial access via phishing, supply-chain compromise, or public-facing vulnerability. Execution via command-line, WMI, or PowerShell. Persistence via registry modification, scheduled tasks, or account manipulation. Exfiltration via encrypted C2 channels or data staging.</p>
+    </div>
+    <div class="card">
+      <h3>AI Platform (ATLAS)</h3>
+      <p>Model extraction via API query enumeration. Training data extraction via membership inference attacks. Model poisoning via data manipulation in the training pipeline. Inference manipulation via adversarial prompts or input perturbations. Each mapped to the conditional DAG as a policy constraint.</p>
+    </div>
+    <div class="card">
+      <h3>Agentic Systems (OWASP Agentic ASI01–10)</h3>
+      <p>Goal hijacking via indirect prompt injection in tool outputs. Tool poisoning via adversarial MCP server responses. Memory corruption via cross-session prompt manipulation. Multi-agent collusion via shared context exploitation. Each agentic vector tested against the MCP policy gate.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>4. Engagement Model</h2>
+    <p>Red-team program design is available as Option B in the advisory engagement tiers. The engagement follows a structured four-phase methodology:</p>
+    <div class="card">
+      <h3>Phase 1 — Scoping & Threat Modeling (Week 1–2)</h3>
+      <p>Asset inventory, attack-surface enumeration, threat-actor profiling, and ATT&CK/ATLAS coverage mapping. Deliverable: attack-surface matrix with prioritized target list.</p>
+    </div>
+    <div class="card">
+      <h3>Phase 2 — Offensive Campaign (Week 3–6)</h3>
+      <p>Red-team execution against the prioritized attack surface. Hybrid methodology: traditional penetration testing + AI-specific attack vectors. Real-time reporting to client security team.</p>
+    </div>
+    <div class="card">
+      <h3>Phase 3 — Policy Encoding (Week 7–8)</h3>
+      <p>Each finding converted to OPA/IaC policy. Automated regression gates integrated into CI/CD. Build fails on reintroduction. Deliverable: regression gate suite + documentation.</p>
+    </div>
+    <div class="card">
+      <h3>Phase 4 — Continuous Operation (Ongoing)</h3>
+      <p>Offensive harness runs on every build. New findings added to policy suite. Quarterly red-team exercises against evolving attack surface. Executive reporting cadence aligned to board security committee.</p>
+    </div>
+  </div>
+</section>
+<section style="border-top:1px solid rgba(148,163,184,.14)">
+  <div class="wrap">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <a href="/citadel/tools/" class="btn primary">DAG Risk Simulator</a>
+      <a href="/citadel/advisory/" class="btn">Advisory engagement tiers</a>
+      <a href="/citadel/ai-security-architecture/" class="btn">AI Security Architecture →</a>
     </div>
   </div>
 </section>
 <footer>
   <div class="wrap foot">
     <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect.</div>
-    <div><a href="/">Primary</a> · <a href="/lab/">Lab</a> · <a href="/advisory/">Advisory</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
+    <div><a href="/citadel/">Primary</a> · <a href="/citadel/lab/">Lab</a> · <a href="/citadel/advisory/">Advisory</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
   </div>
 </footer>
 </body>
