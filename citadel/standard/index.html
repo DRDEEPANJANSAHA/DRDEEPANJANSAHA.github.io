@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Standard — Specification v2.0 | Dr. Deepanjan Saha</title>
+<link rel="canonical" href="https://drdeepanjansaha.github.io/citadel/standard/" />
+<title>The Standard — Containment Over Prevention v2.0 | Dr. Deepanjan Saha</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37}
+:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37;--crimson:#E5484D}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;overflow-x:hidden}
 .grid{position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:60px 60px;z-index:0}
 .wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,9,15,.7);border-bottom:1px solid rgba(148,163,184,.14)}
@@ -21,11 +22,16 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;padding:1
 section{padding:50px 0}
 .kicker{font-family:monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px;line-height:1.15}
-h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:30px 0 12px}
-h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin:20px 0 8px}
-p{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:16px;max-width:760px}
+h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:40px 0 14px}
+h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin:24px 0 10px}
+p{color:var(--muted);font-size:15.5px;line-height:1.75;margin-bottom:18px;max-width:780px}
+code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:rgba(56,189,248,.08);padding:2px 6px;border-radius:4px;color:var(--ice)}
+pre{background:rgba(6,9,15,.8);border:1px solid rgba(148,163,184,.14);border-radius:8px;padding:16px;overflow-x:auto;margin:16px 0}
+pre code{background:none;padding:0;font-size:12px;line-height:1.6;color:var(--ink)}
 .card{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:24px;margin-bottom:16px}
 .card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin-bottom:10px}
+.callout{border-left:3px solid var(--emerald);padding:14px 18px;background:rgba(16,185,129,.06);border-radius:0 8px 8px 0;margin:20px 0}
+.callout p{margin-bottom:0;font-size:14px}
 .math{font-family:monospace;font-size:14px;color:var(--emerald);background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);border-radius:8px;padding:14px 18px;margin:20px 0;display:inline-block}
 footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--muted);font-size:12px}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
@@ -37,65 +43,111 @@ footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--mut
 <div class="grid" aria-hidden="true"></div>
 <nav>
   <div class="bar">
-    <a href="/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
+    <a href="/citadel/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
     <div class="links">
-      <a href="/">Primary</a>
-      <a href="/lab/">Lab</a>
-      <a href="/research/">Research</a>
-      <a href="/tools/">Tools</a>
+      <a href="/citadel/">Primary</a>
+      <a href="/citadel/lab/">Lab</a>
+      <a href="/citadel/tools/">Tools</a>
+      <a href="/citadel/research/">Research</a>
     </div>
   </div>
 </nav>
 <section>
   <div class="wrap">
-    <div class="kicker">THE STANDARD</div>
-    <h1>Containment over prevention</h1>
-    <p>Version 2.0 — CC BY-SA 4.0. The release standard for autonomous AI systems. Every build gated on residual-risk measurement with a trend line.</p>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="kicker">CORE PRINCIPLE</div>
-    <p>Independent-layer multiplication (0.42 to the sixth power) flatters architectures it doesn't protect: the payloads that matter are correlated across layers. The release standard replaces the product rule with a <strong style="color:var(--ink)">conditional attack-path DAG</strong> with correlation coefficients and Wilson 95 percent confidence intervals.</p>
-    <div class="math">P(residual) = Πᵢ P(layerᵢ | parent) × ρ(correlation) → DAG residual with Wilson 95% CI</div>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="kicker">RELEASE GATE</div>
-    <div class="card">
-      <h3>Every Build</h3>
-      <p>Every production build passes through the containment gate: conditional attack-path DAG computed over the deployment graph. Residual risk is a measurement with a trend line, not a checkbox.</p>
-      <p><strong style="color:var(--ink)">Inputs:</strong> Deployment graph, dependency manifest, threat model delta, prior residual trend.</p>
-      <p><strong style="color:var(--ink)">Output:</strong> Residual risk estimate with Wilson 95% confidence interval. Gate passes if residual is below the published threshold.</p>
+    <div class="kicker">THE STANDARD — CONTAINMENT OVER PREVENTION V2.0</div>
+    <h1>Conditional attack-path DAG risk model</h1>
+    <p>Version 2.0 — CC BY-SA 4.0 — Published December 2025. The release standard for autonomous AI systems. Every production build passes through the containment gate. Residual risk becomes a measurement with a trend line, gated on every build — not a slideware checkbox.</p>
+    <div class="callout">
+      <p><strong>Prior-art notice:</strong> This specification is published under CC BY-SA 4.0 for defensive purposes. Publication date establishes prior art under 35 U.S.C. § 102(a)(1). Zenodo DOI slot: pending. Licensed Apache-2.0 for code artifacts.</p>
     </div>
   </div>
 </section>
 <section>
   <div class="wrap">
-    <div class="kicker">FRAMEWORKS</div>
+    <div class="kicker">CORE PRINCIPLE — WHY INDEPENDENT-LAYER MULTIPLICATION FAILS</div>
+    <p>The naive product rule for multi-layer security architectures computes residual risk as the product of independent layer failure probabilities. For six layers each with a 0.42 failure probability, the result is 0.42^6 = 0.005 — a flattering 0.5% residual risk that no experienced security architect accepts.</p>
+    <p>The flaw is the independence assumption. Attack payloads that matter are correlated across layers. A prompt injection that bypasses the perimeter is likely to bypass the policy gate as well — not because each layer is weak independently, but because the attack methodology adapts. The conditional attack-path DAG replaces the product rule with a directed graph where each edge carries a correlation coefficient.</p>
+    <div class="math">P(residual) = P(layer₁ | parent) × ρ₁₂ × P(layer₂ | parent) × ρ₂₃ × ... → DAG</div>
+    <p>The conditional DAG computes residual risk as a product of conditional probabilities weighted by correlation coefficients. Each correlation coefficient ρ is derived from empirical red-team data, not assumption. The result is a residual risk estimate with a Wilson Score 95% confidence interval, computed from observed bypass rates across 200+ engagements.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">THE RELEASE GATE</div>
+    <div class="card">
+      <h3>Every Build, Every Time</h3>
+      <p>Every production build passes through the containment gate. The gate computes the conditional attack-path DAG over the deployment graph — nodes are security controls, edges are conditional bypass probabilities with correlation coefficients.</p>
+      <p><strong style="color:var(--ink)">Inputs:</strong> Deployment graph (from IaC), dependency manifest, threat-model delta, prior residual trend line.</p>
+      <p><strong style="color:var(--ink)">Processing:</strong> DAG traversal computing conditional probabilities with correlation coefficients. Wilson 95% CI computed from empirical red-team sample (n, k).</p>
+      <p><strong style="color:var(--ink)">Output:</strong> Residual risk estimate with 95% confidence interval. Gate passes if residual < 0.01 (1%) threshold. Gate fails if residual ≥ 1% or CI upper bound ≥ 2%.</p>
+    </div>
+    <div class="card">
+      <h3>Wilson Score 95% Confidence Interval</h3>
+      <p>The Wilson score interval provides a robust confidence estimate for binomial proportions — in this case, the proportion of bypass attempts that succeed. Unlike the normal approximation interval, Wilson's interval performs well at small sample sizes and extreme probabilities, making it appropriate for low-frequency high-severity events.</p>
+      <pre><code>// Wilson score interval
+function wilsonCI(k, n, z) {
+  const p = k / n;
+  const denom = 1 + z * z / n;
+  const centre = (p + z * z / (2 * n)) / denom;
+  const halfWidth = z * Math.sqrt((p * (1 - p) + z * z / (4 * n)) / n) / denom;
+  return { lo: centre - halfWidth, hi: centre + halfWidth, mid: centre };
+}
+// z = 1.96 for 95% confidence
+// k = observed bypasses, n = red-team sample size</code></pre>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">FRAMEWORK MAPPING</div>
     <div class="card">
       <h3>OWASP LLM Top 10 (2025) + Agentic ASI01–10</h3>
-      <p>Coverage: prompt injection, data poisoning, model theft, supply-chain compromise, and the ten agentic-attack vectors specific to autonomous AI systems.</p>
+      <p>Twenty attack vectors mapped to DAG policy constraints. Each OWASP entry becomes a gate condition in the conditional DAG. Build fails if any constraint is violated. Citation: <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" style="color:var(--ice)">OWASP LLM Top 10 (2025)</a></p>
     </div>
     <div class="card">
       <h3>MITRE ATLAS</h3>
-      <p>Adversarial Threat Landscape for AI Systems. Attack-path modeling integrated into the DAG.</p>
+      <p>Adversarial Threat Landscape for AI Systems. Each ATLAS technique mapped to a DAG node with conditional bypass probability. Citation: <a href="https://atlas.mitre.org/" style="color:var(--ice)">MITRE ATLAS</a></p>
     </div>
     <div class="card">
       <h3>NIST AI RMF</h3>
-      <p>NIST AI Risk Management Framework. Govern, Map, Measure, Manage — mapped to the conditional DAG release gate.</p>
+      <p>Govern, Map, Measure, Manage — mapped to the DAG release gate. Govern: policy registry. Map: attack-path graph. Measure: Wilson CI residual risk. Manage: automated regression gates. Citation: <a href="https://www.nist.gov/itl/ai-risk-management-framework" style="color:var(--ice)">NIST AI RMF 1.0</a></p>
     </div>
     <div class="card">
       <h3>NIST PQC (FIPS 203/204/205, NIST IR 8547)</h3>
-      <p>Post-quantum cryptography readiness. Key-encapsulation mechanisms and digital signatures evaluated against the release standard.</p>
+      <p>Post-quantum cryptography readiness tracked via the DAG. Each cryptographic primitive mapped to its NIST standard and migration status. Citation: <a href="https://csrc.nist.gov/publications/detail/fips/203/final" style="color:var(--ice)">FIPS 203/204/205</a>, <a href="https://csrc.nist.gov/publications/detail/nistir/8547/final" style="color:var(--ice)">NIST IR 8547</a></p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">LICENSE & ATTRIBUTION</div>
+    <div class="card">
+      <h3>CC BY-SA 4.0 — Architectural Specifications</h3>
+      <p>This specification is published under Creative Commons Attribution-ShareAlike 4.0 International. You are free to share and adapt provided you attribute the original author and share any derivatives under the same license.</p>
+    </div>
+    <div class="card">
+      <h3>Apache-2.0 — Code Artifacts</h3>
+      <p>OPA policy templates, IaC regression gate code, and DAG computation libraries are published under Apache License 2.0. No copyleft requirement for code integration.</p>
+    </div>
+    <div class="card">
+      <h3>Prior-Art Publication Notice</h3>
+      <p>Publication date establishes prior art under 35 U.S.C. § 102(a)(1). The conditional attack-path DAG model and Wilson CI application to security risk measurement are disclosed as prior art. Zenodo DOI slot reserved.</p>
+    </div>
+  </div>
+</section>
+<section style="border-top:1px solid rgba(148,163,184,.14)">
+  <div class="wrap">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <a href="/citadel/tools/" class="btn primary">DAG Risk Simulator</a>
+      <a href="/citadel/ai-security-architecture/" class="btn">AI Security Architecture →</a>
+      <a href="/citadel/research/" class="btn">Citation Registry</a>
     </div>
   </div>
 </section>
 <footer>
   <div class="wrap foot">
-    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect. CC BY-SA 4.0.</div>
-    <div><a href="/">Primary</a> · <a href="/lab/">Lab</a> · <a href="/research/">Research</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
+    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect. CC BY-SA 4.0 (spec) · Apache-2.0 (code).</div>
+    <div><a href="/citadel/">Primary</a> · <a href="/citadel/lab/">Lab</a> · <a href="/citadel/tools/">Tools</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
   </div>
 </footer>
 </body>

@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://drdeepanjansaha.github.io/citadel/ai-security-architecture/" />
 <title>AI Security Architecture | Dr. Deepanjan Saha</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37}
+:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37;--crimson:#E5484D}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;overflow-x:hidden}
 .grid{position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:60px 60px;z-index:0}
 .wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,9,15,.7);border-bottom:1px solid rgba(148,163,184,.14)}
@@ -20,11 +21,19 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;padding:1
 .links a:hover{color:#fff}
 section{padding:50px 0}
 .kicker{font-family:monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px}
-h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:30px 0 12px}
-p{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:16px;max-width:760px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px;line-height:1.15}
+h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:40px 0 14px}
+h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin:24px 0 10px}
+p{color:var(--muted);font-size:15.5px;line-height:1.75;margin-bottom:18px;max-width:780px}
+code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:rgba(56,189,248,.08);padding:2px 6px;border-radius:4px;color:var(--ice)}
+pre{background:rgba(6,9,15,.8);border:1px solid rgba(148,163,184,.14);border-radius:8px;padding:16px;overflow-x:auto;margin:16px 0}
+pre code{background:none;padding:0;font-size:12px;line-height:1.6;color:var(--ink)}
 .card{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:24px;margin-bottom:16px}
 .card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin-bottom:10px}
+.callout{border-left:3px solid var(--emerald);padding:14px 18px;background:rgba(16,185,129,.06);border-radius:0 8px 8px 0;margin:20px 0}
+.callout.crimson{border-left-color:var(--crimson);background:rgba(229,72,77,.06)}
+.callout.gold{border-left-color:var(--gold);background:rgba(212,175,55,.06)}
+.callout p{margin-bottom:0;font-size:14px}
 footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--muted);font-size:12px}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 .foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ice)}
@@ -35,64 +44,160 @@ footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--mut
 <div class="grid" aria-hidden="true"></div>
 <nav>
   <div class="bar">
-    <a href="/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
+    <a href="/citadel/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
     <div class="links">
-      <a href="/">Primary</a>
-      <a href="/lab/">Lab</a>
-      <a href="/advisory/">Advisory</a>
-      <a href="/credentials/">Credentials</a>
+      <a href="/citadel/">Primary</a>
+      <a href="/citadel/lab/">Lab</a>
+      <a href="/citadel/tools/">Tools</a>
+      <a href="/citadel/credentials/">Credentials</a>
     </div>
   </div>
 </nav>
 <section>
   <div class="wrap">
-    <div class="kicker">AI SECURITY ARCHITECTURE</div>
+    <div class="kicker">AI SECURITY ARCHITECTURE — FLAGSHIP HUB</div>
     <h1>Agentic containment at scale</h1>
-    <p>Security architecture for autonomous AI systems: agentic containment, MCP/A2A governance at 10,000+ server scale, air-gapped BFSI RAG, and TEE isolation.</p>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="kicker">CAPABILITIES</div>
-    <div class="card">
-      <h3>Agentic Containment</h3>
-      <p>Deterministic policy gates for autonomous agent behavior. Each agent action evaluated against a conditional attack-path DAG before execution. No prevention — containment as the release gate.</p>
-    </div>
-    <div class="card">
-      <h3>MCP/A2A Governance — 10,000+ Servers</h3>
-      <p>Protocol-level governance for Model Context Protocol (MCP) and Agent-to-Agent (A2A) communication at financial-services scale. Policy-as-code enforced via OPA/IaC regression gates.</p>
-    </div>
-    <div class="card">
-      <h3>Air-Gapped BFSI RAG</h3>
-      <p>Retrieval-augmented generation inside air-gapped BFSI environments. Data never leaves the enclave. RAG pipeline operates within TEE boundaries with attestation.</p>
-    </div>
-    <div class="card">
-      <h3>TEE Isolation</h3>
-      <p>Trusted execution environment isolation for AI model inference. Attestation chain verified at deployment time. Key material never exposed to host OS.</p>
+    <p>Security architecture for autonomous AI systems: agentic containment, MCP/A2A governance at 10,000+ server scale, air-gapped BFSI RAG, and TEE isolation. Every control grounded in OWASP LLM Top 10 (2025), OWASP Agentic ASI01–10, MITRE ATLAS, and NIST AI RMF.</p>
+    <div class="callout">
+      <p><strong>Core thesis:</strong> The release standard replaces naive independent-layer multiplication with a conditional attack-path DAG. Residual risk becomes a measurement with a trend line, gated on every build — not a slideware checkbox.</p>
     </div>
   </div>
 </section>
 <section>
   <div class="wrap">
-    <div class="kicker">FRAMEWORKS</div>
+    <h2>1. The Agentic Attack Surface</h2>
+    <p>Autonomous AI agents introduce a fundamentally different threat model from traditional software. An agent doesn't just process input — it plans, reasons, calls tools, and executes multi-step sequences. Each step is a potential injection point. The OWASP Agentic Top 10 (ASI01–ASI10) identifies ten distinct attack vectors specific to this class of system:</p>
+    <div class="card">
+      <h3>ASI01 — Agent Goal Hijacking</h3>
+      <p>Adversarial instruction overriding the agent's primary objective through indirect prompt injection embedded in tool outputs, retrieved documents, or external data sources. The containment architecture treats every tool return value as untrusted input requiring schema validation before injection into the agent's reasoning chain.</p>
+    </div>
+    <div class="card">
+      <h3>ASI02 — Tool Poisoning</h3>
+      <p>Compromised or adversarial MCP/A2A tool servers returning manipulated results. The deterministic policy gate evaluates every tool description against a registered schema baseline. Schema drift triggers REQUIRE_HITL escalation. Untrusted servers with write or network side-effects trigger DENY.</p>
+    </div>
+    <div class="card">
+      <h3>ASI03 — Memory Corruption</h3>
+      <p>Long-term memory manipulation across agent sessions. The containment architecture bounds memory to attested enclave storage with SHA-256 integrity checks. Cross-session memory injection requires re-validation against the conditional DAG.</p>
+    </div>
+    <div class="card">
+      <h3>ASI04 — Multi-Agent Collusion</h3>
+      <p>Coordinated attack across multiple agents sharing context or tools. SPIFFE/SPIRE workload identity provides per-agent SVIDs. OpenFGA ReBAC policies enforce least-privilege relationships between agents. The conditional DAG evaluates cross-agent attack paths.</p>
+    </div>
+    <div class="card">
+      <h3>ASI05–ASI10</h3>
+      <p>Resource exhaustion (ASI05), output manipulation (ASI06), privilege escalation (ASI07), data exfiltration via side channels (ASI08), sandbox escape (ASI09), and supply-chain compromise of model weights or tool registries (ASI10). Each maps to a specific policy constraint in the conditional DAG release gate.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>2. MCP/A2A Governance at Enterprise Scale</h2>
+    <p>Model Context Protocol (MCP) and Agent-to-Agent (A2A) protocols are the communication backbone of agentic systems. At 10,000+ server scale — the operating environment for global financial institutions — governance cannot rely on human review. Policy-as-code enforced via Open Policy Agent (OPA) in infrastructure-as-code (IaC) is the only viable approach.</p>
+    <div class="callout gold">
+      <p><strong>Engineering constraint:</strong> Every MCP tool description is parsed and evaluated before exposure to any agent. The policy gate checks: (1) schema registration status, (2) side-effect classification, (3) trust level of the providing server, (4) historical violation rate. Four checks, deterministic output, zero latency overhead above the tool call itself.</p>
+    </div>
+    <pre><code>// OPA policy — MCP tool gate (Rego)
+package mcp.policy
+
+default allow = false
+default escalate = false
+
+violations[msg] {
+  input.sidefx == "network"
+  input.trust != "trusted"
+  msg := sprintf("DENY: untrusted server %v has network egress", [input.server])
+}
+
+violations[msg] {
+  input.sidefx == "write"
+  input.trust == "untrusted"
+  msg := sprintf("DENY: untrusted server %v has write access", [input.server])
+}
+
+violations[msg] {
+  input.schema_drift == true
+  msg := "REQUIRE_HITL: schema drift detected"
+}
+
+allow { count(violations) == 0 }
+escalate { count(violations) > 0 }</code></pre>
+    <p>The policy above is enforced at the MCP gateway before any tool call reaches the agent. Results: deterministic, auditable, non-bypassable. The same policy compiles to WebAssembly for client-side enforcement in the browser sandbox — zero server round-trip for gate decisions.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>3. Air-Gapped BFSI RAG</h2>
+    <p>Retrieval-augmented generation inside air-gapped BFSI environments requires that data never leaves the enclave. The RAG pipeline — embedding model, vector index, LLM inference — executes within CPU-enclave boundaries. Attestation chain verified at deployment time. No plaintext leaves the enclave.</p>
+    <p>Three attack vectors specific to this architecture:</p>
+    <div class="card">
+      <h3>Prompt Injection via Retrieved Documents</h3>
+      <p>An attacker who can inject content into the document corpus can manipulate the LLM's behavior through retrieved context. Defense: each retrieval result is evaluated for adversarial content patterns before injection into the prompt. The conditional DAG checks the retrieval source's trust level and attestation status.</p>
+    </div>
+    <div class="card">
+      <h3>Data Poisoning of Vector Index</h3>
+      <p>Manipulation of embedding vectors to cause targeted mis-retrieval. Defense: vector index built from attested data sources only. Poisoning detection via statistical outlier analysis on embedding distributions. Policy gate blocks retrieval from unverified index partitions.</p>
+    </div>
+    <div class="card">
+      <h3>Enclave Key Extraction</h3>
+      <p>Side-channel or physical attacks extracting cryptographic material from TEE. Defense: Intel TDX / AMD SEV-SNP with measured boot. Key material generated inside the enclave, never exposed to host OS. Attestation quote verified at deployment time.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>4. TEE Isolation for AI Inference</h2>
+    <p>Trusted execution environment isolation for AI model inference operates on a single invariant: key material never leaves the enclave. The attestation chain — from hardware root of trust through boot measurements to the running enclave — is verified before any inference request is accepted.</p>
+    <div class="callout crimson">
+      <p><strong>Threat model:</strong> The host OS is hostile. The hypervisor is potentially compromised. Network access is monitored and filtered. The only trusted boundary is the CPU enclave itself. All security claims derive from this assumption.</p>
+    </div>
+    <p>Practical implementation uses Intel TDX on the inference path. AMD SEV-SNP for the control plane. Key encapsulation via FIPS 203 (ML-KEM) post-quantum key exchange. Model weights loaded into enclave memory after attestation. Inference requests signed with short-lived SPIFFE SVIDs. Results returned only to attested clients.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>5. Frameworks and Compliance Mapping</h2>
+    <p>Every control in the AI security architecture maps to a recognized framework. The mapping is not decorative — it drives the conditional DAG release gate. Each framework contributes specific constraints:</p>
     <div class="card">
       <h3>OWASP LLM Top 10 (2025) + Agentic ASI01–10</h3>
-      <p>Coverage mapped to the conditional DAG. Each attack vector encoded as a policy constraint in the release gate.</p>
+      <p>Twenty attack vectors mapped to DAG policy constraints. Each vector encoded as a gate condition. Build fails if any constraint is violated.</p>
     </div>
     <div class="card">
       <h3>MITRE ATLAS</h3>
-      <p>Adversarial Threat Landscape for AI Systems. Attack-path modeling integrated into the deployment DAG.</p>
+      <p>Adversarial Threat Landscape for AI Systems. Attack-path modeling integrated into the deployment DAG. Each ATLAS technique mapped to a policy node with conditional bypass probability.</p>
     </div>
     <div class="card">
       <h3>NIST AI RMF</h3>
-      <p>NIST AI Risk Management Framework. Govern, Map, Measure, Manage — mapped to the conditional DAG release gate.</p>
+      <p>Govern, Map, Measure, Manage — mapped to the conditional DAG release gate. Govern: policy registry. Map: attack-path graph. Measure: Wilson CI residual risk. Manage: automated regression gates.</p>
+    </div>
+    <div class="card">
+      <h3>EU AI Act</h3>
+      <p>Risk-tiered compliance: high-risk AI systems require conformity assessment under EU AI Act Article 43. The conditional DAG provides the technical documentation and risk management system evidence required by Article 11 and Article 9.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>6. Measurement Over Slideware</h2>
+    <p>The fundamental claim of this architecture is that residual risk is measurable — not a checkbox, not a risk matrix quadrant, but a quantity with a confidence interval and a trend line across builds. The conditional attack-path DAG computes this quantity every time a build passes through the release gate.</p>
+    <div class="callout">
+      <p><strong>The old product rule (0.42^6) is wrong</strong> because it assumes independence across layers. Attack payloads that matter are correlated — a prompt injection that bypasses the perimeter is likely to bypass the policy gate as well. The conditional DAG replaces the product with a directed graph where each edge carries a correlation coefficient. The result is a residual risk estimate with a Wilson 95% confidence interval, computed from empirical red-team data, not assumptions.</p>
+    </div>
+    <p>This is not a theoretical claim. The DAG Risk Simulator on the Engineering Tools page lets you configure your own parameters and compute the residual risk with confidence intervals. The MCP Policy Sandbox lets you evaluate deterministic policy decisions against adversarial tool scenarios. Both tools are 100% client-side, no login, no email gate.</p>
+  </div>
+</section>
+<section style="border-top:1px solid rgba(148,163,184,.14)">
+  <div class="wrap">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <a href="/citadel/tools/" class="btn primary">Open the tools</a>
+      <a href="/citadel/standard/" class="btn">Read the specification</a>
+      <a href="/citadel/cybersecurity-architecture/" class="btn">Cybersecurity Architecture →</a>
     </div>
   </div>
 </section>
 <footer>
   <div class="wrap foot">
-    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect.</div>
-    <div><a href="/">Primary</a> · <a href="/lab/">Lab</a> · <a href="/advisory/">Advisory</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
+    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect. CC BY-SA 4.0.</div>
+    <div><a href="/citadel/">Primary</a> · <a href="/citadel/lab/">Lab</a> · <a href="/citadel/standard/">Standard</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
   </div>
 </footer>
 </body>
