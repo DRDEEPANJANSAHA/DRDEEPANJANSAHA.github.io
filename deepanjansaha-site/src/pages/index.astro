@@ -1,111 +1,142 @@
 ---
-// Sovereign Executive Citadel — home. 100% static; 3D hydrates after first paint.
-// Chapter copy ships as static HTML built in the frontmatter (no JSX maps in template).
-// Components use NAMED exports -> import by name.
-// 3D mount: mesh-mount.js (external chunk) reads the #mesh3d-gate data attribute.
+// / — PRIMARY FACE: restrained executive citadel.
+// No 3D, no scrollytelling, no counter-matrix here — that lives at /lab/.
+// The primary is the credibility surface: name, titles, verified proof,
+// flagship hubs, advisory. Fast, quiet, Palantir-grade restraint.
 import Citadel from '../layouts/Citadel.astro';
-import { ContainmentScrollytelling, CHAPTERS } from '../components/ContainmentScrollytelling';
-import { NeutralityCounterMatrix } from '../components/NeutralityCounterMatrix';
-import { ContainmentMesh3D } from '../components/ContainmentMesh3D';
-
-const enable3d = (import.meta.env.PUBLIC_ENABLE_3D ?? 'true') === 'true';
-
-// Static chapter HTML (Rule 6: full text in HTML, readable with JS disabled).
-const chaptersHtml = CHAPTERS.map((ch) =>
-  '<div style="margin-bottom:26px;max-width:860px">' +
-  '<div style="font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.28em;color:var(--muted)">CHAPTER ' +
-  String(ch.n).padStart(2, '0') + ' / 05</div>' +
-  '<h3>' + ch.title + '</h3>' +
-  '<p>' + ch.body + '</p>' +
-  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">' +
-  ch.controls.map((ct) => '<span class="tag">' + ct + '</span>').join('') +
-  '</div></div>'
-).join('');
+import { getCitation } from '../data/verifiedCitations';
+const c = (id: string) => {
+  const x = getCitation(id);
+  return x ? `<a class="cite" href="${x.url}" rel="noopener" target="_blank" title="${x.publisher}: ${x.title}">[${id}]</a>` : '';
+};
 ---
 <Citadel
   title="Dr. Deepanjan Saha — Chief Cybersecurity Architect & AI Security Principal"
-  description="Cybersecurity architecture, AI security architecture, and red team architecture. Deterministic containment for autonomous AI — mapped to MITRE ATLAS, OWASP Agentic, NIST AI RMF, and post-quantum migration."
+  description="Chief cybersecurity architect and AI security red team principal. Cybersecurity architecture, AI security architecture, and red team architecture — deterministic containment for autonomous AI systems."
 >
-  <!-- Hero: static SVG blueprint ships in HTML; Three.js upgrades in place after idle -->
-  <section style={{ position: 'relative' }} aria-label="Autonomous AI containment boundary">
-    <ContainmentMesh3D enable3d={enable3d} />
-    <div id="mesh3d-gate" data-enabled={enable3d ? 'true' : 'false'} aria-hidden="true"></div>
-    <div class="wrap" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-end', paddingBottom: 60, pointerEvents: 'none' }}>
-      <div style={{ maxWidth: 720, pointerEvents: 'auto' }}>
-        <div class="kicker">CHIEF CYBERSECURITY ARCHITECT // CHIEF AI SECURITY RED TEAM PRINCIPAL</div>
-        <h1 style={{ fontSize: 'clamp(30px,4.6vw,58px)', color: '#fff', margin: '14px 0 10px' }}>
-          Containment over <span style={{ color: 'var(--emerald)' }}>prevention</span>.
-        </h1>
-        <p style={{ color: 'var(--muted)', fontSize: 16, maxWidth: 620, lineHeight: 1.7 }}>
-          Architectural defense for autonomous AI systems — deterministic policy gates, cryptographic workload
-          identity, and tamper-evident residual-risk measurement. Executed as the release gate, not the slideware.
+  <!-- Hero: typographic, no 3D, no motion -->
+  <section style="padding: 110px 0 70px;">
+    <div class="wrap">
+      <div class="kicker">CHIEF CYBERSECURITY ARCHITECT // CHIEF AI SECURITY RED TEAM PRINCIPAL</div>
+      <h1 style="font-size: clamp(34px, 5vw, 62px); color:#fff; margin: 16px 0 10px;">Deepanjan Saha</h1>
+      <p style="font-size: 19px; color: var(--muted); max-width: 640px; line-height: 1.7;">
+        Cybersecurity architecture, AI security architecture, and red team architecture.
+        Deterministic containment for autonomous AI systems — executed as the release gate, not the slideware.
+      </p>
+      <div style="display:flex; gap:12px; margin-top: 28px; flex-wrap: wrap;">
+        <a class="btn primary" href="mailto:advisory@deepanjansaha.com">Work with me</a>
+        <a class="btn" href="/lab/">Open the Lab →</a>
+        <a class="btn" href="/advisory/">Advisory structure</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified credibility — aggregate-verified only, zero fake logos -->
+  <section class="wrap" style="padding: 20px 28px 50px;">
+    <div class="kicker" style="margin-bottom: 16px;">VERIFIED TRACK RECORD</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px;">
+      <div class="glass" style="padding: 18px; text-align:center;">
+        <div style="font-family:'Space Grotesk'; font-size:30px; color:#fff;">15+</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Years security leadership</div>
+      </div>
+      <div class="glass" style="padding: 18px; text-align:center;">
+        <div style="font-family:'Space Grotesk'; font-size:30px; color:#fff;">47+</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">CVEs discovered</div>
+      </div>
+      <div class="glass" style="padding: 18px; text-align:center;">
+        <div style="font-family:'Space Grotesk'; font-size:30px; color:#fff;">200+</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Red-team engagements</div>
+      </div>
+      <div class="glass" style="padding: 18px; text-align:center;">
+        <div style="font-family:'Space Grotesk'; font-size:30px; color:var(--gold);">Mizuho</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Chief Cybersecurity Architect, global financial platform</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The three disciplines -->
+  <section class="wrap" style="padding: 30px 28px 60px;">
+    <div class="kicker" style="margin-bottom: 16px;">DISCIPLINES</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px;">
+      <a href="/ai-security-architecture/" class="glass" style="padding:22px; color:inherit;">
+        <div style="font-family:'Space Grotesk'; font-size:18px; color:#fff;">AI Security Architecture</div>
+        <p style="color:var(--muted); font-size:13.5px; margin:10px 0 0;">
+          Agentic containment, 10,000+ server MCP/A2A governance, air-gapped BFSI RAG, TEE isolation.
+          OWASP LLM 2025 + Agentic ASI01–10, MITRE ATLAS, NIST AI RMF.
+          <span set:html={c('owasp-agentic')}></span> <span set:html={c('nist-ai-rmf')}></span>
         </p>
+      </a>
+      <a href="/cybersecurity-architecture/" class="glass" style="padding:22px; color:inherit;">
+        <div style="font-family:'Space Grotesk'; font-size:18px; color:#fff;">Cybersecurity Architecture</div>
+        <p style="color:var(--muted); font-size:13.5px; margin:10px 0 0;">
+          Global banking-platform security, SPIFFE/SPIRE zero-trust identity, confidential computing,
+          PQC readiness (FIPS 203/204/205, NIST IR 8547), EU CRA / DORA / NIS2.
+          <span set:html={c('spiffe')}></span> <span set:html={c('nist-pqc-migration')}></span>
+        </p>
+      </a>
+      <a href="/red-team-architecture/" class="glass" style="padding:22px; color:inherit;">
+        <div style="font-family:'Space Grotesk'; font-size:18px; color:#fff;">Red Team Architecture</div>
+        <p style="color:var(--muted); font-size:13.5px; margin:10px 0 0;">
+          Continuous CI/CD offensive harnesses, hybrid ATT&CK + ATLAS attack-path modeling,
+          findings encoded as automated OPA/IaC regression gates.
+          <span set:html={c('mitre-attack')}></span> <span set:html={c('mitre-atlas')}></span>
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <!-- The standard, briefly -->
+  <section class="wrap prose" style="padding: 30px 28px 50px; max-width: 900px;">
+    <div class="kicker" style="margin-bottom: 10px;">THE SPECIFICATION</div>
+    <h2 style="margin-top: 0;">Containment over prevention</h2>
+    <p>
+      Independent-layer multiplication (0.42 to the sixth power) flatters architectures it doesn't
+      protect: the payloads that matter are correlated across layers. The release standard replaces
+      the product rule with a <strong>conditional attack-path DAG</strong> with correlation
+      coefficients and Wilson 95 percent confidence intervals — residual risk becomes a measurement
+      with a trend line, gated on every build.
+      <span set:html={c('nist-genai-profile')}></span>
+    </p>
+    <div style="margin: 20px 0;">
+      <a class="btn" href="/standard/">Read the specification</a>
+    </div>
+  </section>
+
+  <!-- Advisory + research -->
+  <section class="wrap" style="padding: 20px 28px 70px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px;">
+      <div class="glass" style="padding:22px;">
+        <div style="font-family:'Space Grotesk'; font-size:17px; color:#fff;">Advisory</div>
+        <p style="color:var(--muted); font-size:13.5px; margin:8px 0 14px;">
+          Two-speed engagement: 14–30 day PE/VC due-diligence sprints and enterprise 3-option tiers.
+          No hourly billing. Non-binding scope.
+        </p>
+        <a class="btn" href="/advisory/">Engagement structure</a>
+      </div>
+      <div class="glass" style="padding:22px;">
+        <div style="font-family:'Space Grotesk'; font-size:17px; color:#fff;">The Lab</div>
+        <p style="color:var(--muted); font-size:13.5px; margin:8px 0 14px;">
+          The cinematic side: interactive 3D containment topology, live risk simulators, and the
+          preserved 200-problem Apex library.
+        </p>
+        <a class="btn" href="/lab/">Enter the lab</a>
+      </div>
+      <div class="glass" style="padding:22px;">
+        <div style="font-family:'Space Grotesk'; font-size:17px; color:var(--gold);">Proof</div>
+        <p style="color:var(--muted); font-size:13.5px; margin:8px 0 14px;">
+          Verifiable credentials, disclosure record, and the citation registry every claim resolves to.
+        </p>
+        <a class="btn" href="/credentials/">Credentials</a>
       </div>
     </div>
   </section>
 
-  <!-- Verified credibility bar — no fake logos, no fabricated metrics -->
-  <section class="wrap" style={{ padding: '60px 28px' }}>
-    <div class="kicker" style={{ marginBottom: 18 }}>VERIFIED CREDIBILITY</div>
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 14 }}>
-      <div class="glass" style={{ padding: 20 }}>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 22, color: '#fff' }}>Cybersecurity Architecture</div>
-        <div style={{ color: 'var(--muted)', fontSize: 13, marginTop: 6 }}>Global banking-platform security, SPIFFE/SPIRE zero-trust workload identity, confidential computing, PQC readiness.</div>
-      </div>
-      <div class="glass" style={{ padding: 20 }}>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 22, color: '#fff' }}>AI Security Architecture</div>
-        <div style={{ color: 'var(--muted)', fontSize: 13, marginTop: 6 }}>Agentic containment, MCP/A2A default-zero governance, air-gapped BFSI RAG, TEE isolation.</div>
-      </div>
-      <div class="glass" style={{ padding: 20 }}>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 22, color: '#fff' }}>Red Team Architecture</div>
-        <div style={{ color: 'var(--muted)', fontSize: 13, marginTop: 6 }}>Continuous CI/CD offensive harnesses, hybrid ATT&CK + ATLAS attack-path modeling, OPA regression gates.</div>
-      </div>
-      <div class="glass" style={{ padding: 20 }}>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 22, color: 'var(--gold)' }}>Formerly Mizuho Global Services</div>
-        <div style={{ color: 'var(--muted)', fontSize: 13, marginTop: 6 }}>Chief Cybersecurity Architect at a global financial-services platform.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Scroll-driven isometric teardown -->
-  <section class="wrap" style={{ paddingTop: 20 }}>
-    <div class="kicker" style={{ marginBottom: 8 }}>CONTAINMENT OVER PREVENTION</div>
-    <ContainmentScrollytelling client:load />
-  </section>
-
-  <!-- Static chapter copy -->
-  <section class="wrap prose" style={{ padding: '30px 28px 10px' }}>
-    <h2 style={{ margin: '0 0 18px' }}>The Five Containment Chapters</h2>
-    <div set:html={chaptersHtml} />
-  </section>
-
-  <!-- Counter-positioning matrix -->
-  <section class="wrap" style={{ padding: '70px 28px' }}>
-    <div class="kicker" style={{ marginBottom: 18 }}>STRICT NEUTRALITY — COUNTER-POSITIONING</div>
-    <NeutralityCounterMatrix client:load />
-  </section>
-
-  <!-- Two-speed commercial preview + Tier-2 ventures bridge slot -->
-  <section class="wrap" style={{ padding: '40px 28px 80px' }}>
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: 18 }}>
-      <div class="glass" style={{ padding: 24 }}>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 18, color: '#fff' }}>Two-Speed Engagement</div>
-        <p style={{ color: 'var(--muted)', fontSize: 14, margin: '10px 0 16px' }}>Fast-cash 14–30 day PE/VC due-diligence sprints alongside enterprise 3-option tiers. No hourly billing, no FOMO timers.</p>
-        <a class="btn primary" href="/advisory/">See advisory structure</a>
-      </div>
-      <div class="glass" style={{ padding: 24, border: '1px dashed rgba(148,163,184,.3)' }}>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 18, color: 'var(--gold)' }}>Open-Core &amp; Ventures Bridge</div>
-        <p style={{ color: 'var(--muted)', fontSize: 14, margin: '10px 0' }}>Open research lives here on the personal citadel. Institutional software products bridge to a separate trademarked venture in Year 2+ — protecting personal-name valuation. (Slot reserved; no fabricated products.)</p>
-      </div>
-      <div class="glass" style={{ padding: 24 }}>
-        <div style={{ fontFamily: 'Space Grotesk', fontSize: 18, color: '#fff' }}>Open Research</div>
-        <p style={{ color: 'var(--muted)', fontSize: 14, margin: '10px 0 16px' }}>Versioned specifications and disclosure records.</p>
-        <a class="btn" href="/research/">Browse research</a>
-      </div>
+  <!-- Contact — the only public channel -->
+  <section class="wrap" style="padding: 30px 28px 80px; border-top: var(--hairline);">
+    <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+      <a class="btn primary" href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/1deep/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="/trust/">Trust &amp; procurement kit</a>
     </div>
   </section>
 </Citadel>
-
-<!-- 3D lazy-mount: external chunk, gated by the server-rendered #mesh3d-gate attribute.
-     No inline vanilla script — CSP: script-src 'self'. -->
-<script src="../scripts/mesh-mount.js" type="module"></script>

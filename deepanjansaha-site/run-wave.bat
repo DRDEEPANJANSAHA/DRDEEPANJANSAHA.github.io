@@ -1,15 +1,14 @@
 @echo off
 setlocal EnableExtensions
 REM ============================================================
-REM run-wave.bat v4 - build + QA gates + tag
+REM run-wave.bat v5 - build + QA gates + tag
 REM   Lives at <repo>\deepanjansaha-site\run-wave.bat
 REM   Usage:  deepanjansaha-site\run-wave.bat <N>
 REM
-REM   - Resolves Node (PATH, fnm multishell, or fnm install dirs)
-REM   - Static site output is <project>\dist (NOT dist\cloudflare\static,
-REM     which holds only the server runtime)
-REM   - Carries pre-built apex/apex-cyber detail pages into dist (no python)
-REM   - Both QA gates must pass or no tag is created
+REM   Self-contained: the 200 Apex detail pages live in .\legacy-apex\
+REM   inside the project; `npm run build` auto-runs postbuild (copy +
+REM   normalize + apex-sitemap), so local and Cloudflare builds are
+REM   byte-identical. No repo-root folders, no python.
 REM ============================================================
 
 set "N=%~1"
@@ -49,34 +48,14 @@ REM ---- locate dirs (this script sits in <repo>\deepanjansaha-site) ----
 cd /d "%~dp0"
 set "PROJ=%CD%"
 set "REPO=%CD%\.."
-set "DIST=%CD%\dist"
 
-REM QA scripts resolve dist/ relative to process.cwd() - run from PROJ.
-cd /d "%PROJ%"
-
-echo [wave %N%] building citadel...
+echo [wave %N%] building citadel (postbuild carries + normalizes legacy-apex)...
 call npm run build
 if errorlevel 1 (
   echo [wave %N%] BUILD FAILED - no tag created. Read the error above.
   pause
   exit /b 1
 )
-
-REM ---- carry pre-built Apex detail pages into dist (NO python) ----
-REM Keeps the Astro-built hub index.html; copies only the 100 detail pages each.
-for %%L in (apex apex-cyber) do (
-  if exist "%REPO%\%%L\*.html" (
-    if not exist "%DIST%\%%L" mkdir "%DIST%\%%L"
-    for %%F in ("%REPO%\%%L\*.html") do if /i not "%%~nF"=="index" copy /Y "%%F" "%DIST%\%%L\" >nul
-    echo [wave %N%] copied %%L detail pages into dist
-  ) else (
-    echo [wave %N%] WARN: ..\%%L missing - legacy detail pages will 404; hub still builds
-  )
-)
-
-REM ---- normalize legacy pages + emit apex-sitemap.xml ----
-echo [wave %N%] normalizing legacy pages...
-node "%PROJ%\scripts\normalize-legacy-apex.mjs"
 
 REM ---- QA gate 1: URL parity ----
 echo [wave %N%] QA gate 1: URL parity...

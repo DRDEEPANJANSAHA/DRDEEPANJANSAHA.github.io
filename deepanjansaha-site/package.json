@@ -1,11 +1,12 @@
 {
   "name": "deepanjansaha-citadel",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node scripts/postbuild.mjs",
     "preview": "astro preview",
     "qa:parity": "node scripts/verify-url-parity.mjs",
     "qa:hostile": "node scripts/hostile-site-audit.mjs",
@@ -21,7 +22,6 @@
     "@astrojs/cloudflare": "^12.0.0",
     "@astrojs/mdx": "^4.0.0",
     "@astrojs/react": "^4.0.0",
-    "@astrojs/sitemap": "^3.0.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

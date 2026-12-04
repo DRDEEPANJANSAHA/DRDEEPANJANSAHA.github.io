@@ -1,7 +1,8 @@
 ---
 // Sovereign Citadel layout. 100% static: all SEO-critical content ships in HTML.
 // Zero external font hosts (Rule 12). JSON-LD: external self-origin file (CSP: script-src 'self').
-// All JS ships as one bundled external chunk — no inline script.
+// Global UI (paper toggle + reading lens) ships as one bundled external chunk.
+// Nav: the primary face + a Lab link to the cinematic companion.
 interface Props {
   title: string;
   description: string;
@@ -9,7 +10,6 @@ interface Props {
   hub?: boolean; // long-form editorial: enables paper-mode toggle
 }
 const { title, description, canonical, hub = false } = Astro.props;
-// import.meta.env works without an env.schema; .env supplies values, fallbacks here.
 const origin = import.meta.env.PUBLIC_SITE_ORIGIN || 'https://deepanjansaha.com';
 const pageUrl = canonical ?? new URL(Astro.url.pathname, origin).href;
 ---
@@ -17,7 +17,7 @@ const pageUrl = canonical ?? new URL(Astro.url.pathname, origin).href;
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={pageUrl} />
@@ -34,11 +34,13 @@ const pageUrl = canonical ?? new URL(Astro.url.pathname, origin).href;
       --paper:#FAF8F5; --paper-ink:#141413; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin:0; background:var(--void); color:var(--ink);
+    html, body { overflow-x: hidden; max-width: 100%; }
+    body { margin:0; min-width:0; background:var(--void); color:var(--ink);
       font-family:'Inter',system-ui,-apple-system,sans-serif; line-height:1.65; overflow-x:hidden; }
+    img, svg, canvas, video { max-width:100%; height:auto; }
     h1,h2,h3 { font-family:'Space Grotesk','Inter',system-ui,sans-serif; letter-spacing:-.01em; line-height:1.15; }
     a { color:var(--ice); text-decoration:none; }
-    .wrap { max-width:1200px; margin:0 auto; padding:0 28px; position:relative; z-index:2; }
+    .wrap { max-width:1200px; margin:0 auto; padding:0 28px; position:relative; z-index:2; width:100%; }
     .grid-overlay { position:fixed; inset:0; z-index:0; pointer-events:none;
       background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);
       background-size:60px 60px; opacity:.5; }
@@ -74,12 +76,13 @@ const pageUrl = canonical ?? new URL(Astro.url.pathname, origin).href;
       padding:8px 12px; background:rgba(212,175,55,.06); }
     nav.global { position:sticky; top:0; z-index:50; backdrop-filter:blur(18px); background:rgba(6,9,15,.7);
       border-bottom:var(--hairline); }
-    nav.global .bar { display:flex; align-items:center; justify-content:space-between; height:64px; }
+    nav.global .bar { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:64px; padding:0 4px; flex-wrap:wrap; }
     .brand { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px; letter-spacing:.02em; color:#fff; }
     .brand small { display:block; font-family:ui-monospace,monospace; font-size:9px; letter-spacing:.22em; color:var(--muted); font-weight:400; }
-    .nav-links { display:flex; gap:22px; align-items:center; font-size:13px; }
+    .nav-links { display:flex; gap:22px; align-items:center; flex-wrap:wrap; font-size:13px; }
     .nav-links a { color:var(--muted); letter-spacing:.02em; }
     .nav-links a:hover, .nav-links a.active { color:var(--ink); }
+    .nav-links a.lab-link { color:var(--ice); }
     .paper-toggle { font-family:ui-monospace,monospace; font-size:11px; letter-spacing:.06em; border:var(--hairline);
       border-radius:999px; padding:5px 11px; background:transparent; color:var(--muted); cursor:pointer; }
     .paper-toggle:hover { color:var(--ink); border-color:var(--ice); }
@@ -95,8 +98,37 @@ const pageUrl = canonical ?? new URL(Astro.url.pathname, origin).href;
     .lens-toggle button[aria-pressed="true"] { background:rgba(56,189,248,.12); color:var(--ice); }
     html[data-view="architect"] .lens-panel-boardroom { display:none; }
     html:not([data-view="architect"]) .lens-panel-architect { display:none; }
+
+    /* ============================================================
+       MOBILE LAYER — no horizontal scroll, readable text, sane hero
+       ============================================================ */
+    @media (max-width: 900px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 20px; }
+      .prose p { max-width: 100%; }
+      .prose h2 { font-size: 24px; margin-top: 32px; }
+      .prose h3 { font-size: 17px; }
+      .glass { padding: 18px; }
+      .nav-links { gap: 12px; }
+      .nav-links .hide-sm { display: none; }
+      .nav-links .btn { flex: 1 1 auto; text-align: center; }
+      [data-containment-mesh], [data-containment-blueprint] {
+        height: 76svh !important; min-height: 380px !important;
+      }
+      .scrolly-grid { grid-template-columns: 1fr !important; }
+      .scrolly-grid > svg { display: none; }
+      .scrolly-grid > div:last-child { max-width: 100% !important; }
+    }
+    @media (max-width: 480px) {
+      .wrap { padding: 0 14px; }
+      .brand { font-size: 14px; }
+      .brand small { letter-spacing: .12em; }
+      .kicker { font-size: 10px; letter-spacing: .18em; }
+      .btn { font-size: 12px; padding: 9px 12px; }
+      .foot-row { flex-direction: column; }
+      [data-containment-mesh] h1, [data-containment-blueprint] h1 { font-size: clamp(24px, 8vw, 34px) !important; }
+    }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
-    @media (max-width:800px) { .nav-links { gap:14px; font-size:12px; } .nav-links .hide-sm { display:none; } }
   </style>
 </head>
 <body>
@@ -107,11 +139,11 @@ const pageUrl = canonical ?? new URL(Astro.url.pathname, origin).href;
     <div class="wrap bar">
       <a class="brand" href="/">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
       <div class="nav-links">
+        <a href="/lab/">The Lab</a>
         <a href="/standard/" class="hide-sm">Standard</a>
-        <a href="/advisory/" class="hide-sm">Advisory</a>
         <a href="/tools/" class="hide-sm">Tools</a>
+        <a href="/advisory/" class="hide-sm">Advisory</a>
         <a href="/credentials/" class="hide-sm">Credentials</a>
-        <a href="/trust/" class="hide-sm">Trust</a>
         <a href="/advisory/" class="btn primary">Work with me</a>
       </div>
     </div>
@@ -126,9 +158,9 @@ const pageUrl = canonical ?? new URL(Astro.url.pathname, origin).href;
     <div class="wrap foot-row">
       <div class="foot-txt">© {new Date().getFullYear()} Dr. Deepanjan Saha — Chief Cybersecurity Architect. Entity: cybersecurity/AI-security executive (Mizuho Global Services), not the NIT Rourkela academic of the same name.</div>
       <div class="foot-links">
+        <a href="/lab/">The Lab</a>
         <a href="/credentials/">Credentials</a>
         <a href="/trust/">Trust</a>
-        <a href="/standard/">Standard</a>
         <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a>
       </div>
     </div>

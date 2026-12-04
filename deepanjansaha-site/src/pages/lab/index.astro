@@ -1,0 +1,102 @@
+---
+// /lab/ — THE LAB: cinematic companion. 3D containment hero, scrollytelling,
+// counter-positioning matrix, two-speed preview. This is where the spectacle
+// lives; the primary face at / stays restrained.
+// NOTE: this page lives at src/pages/lab/ — all relative imports use ../../
+import Citadel from '../../layouts/Citadel.astro';
+import { ContainmentScrollytelling, CHAPTERS } from '../../components/ContainmentScrollytelling';
+import { NeutralityCounterMatrix } from '../../components/NeutralityCounterMatrix';
+import { ContainmentMesh3D } from '../../components/ContainmentMesh3D';
+
+const enable3d = (import.meta.env.PUBLIC_ENABLE_3D ?? 'true') === 'true';
+
+const chaptersHtml = CHAPTERS.map((ch) =>
+  '<div style="margin-bottom:26px;max-width:860px">' +
+  '<div style="font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.28em;color:var(--muted)">CHAPTER ' +
+  String(ch.n).padStart(2, '0') + ' / 05</div>' +
+  '<h3>' + ch.title + '</h3>' +
+  '<p>' + ch.body + '</p>' +
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">' +
+  ch.controls.map((ct) => '<span class="tag">' + ct + '</span>').join('') +
+  '</div></div>'
+).join('');
+---
+<Citadel
+  title="The Lab — Interactive Containment & Engineering | Dr. Deepanjan Saha"
+  description="The interactive side: a real-time 3D autonomous-AI containment topology, the five containment chapters, counter-positioning analysis, and live engineering tools."
+>
+  <!-- Cinematic hero: static SVG blueprint ships in HTML; Three.js upgrades in place after idle -->
+  <section style={{ position: 'relative' }} aria-label="Autonomous AI containment boundary">
+    <ContainmentMesh3D enable3d={enable3d} />
+    <div id="mesh3d-gate" data-enabled={enable3d ? 'true' : 'false'} aria-hidden="true"></div>
+    <div class="wrap" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-end', paddingBottom: 60, pointerEvents: 'none' }}>
+      <div style={{ maxWidth: 720, pointerEvents: 'auto' }}>
+        <div class="kicker">THE LAB // INTERACTIVE ENGINEERING COMPANION</div>
+        <h1 style={{ fontSize: 'clamp(30px,4.6vw,58px)', color: '#fff', margin: '14px 0 10px' }}>
+          Containment over <span style={{ color: 'var(--emerald)' }}>prevention</span>.
+        </h1>
+        <p style={{ color: 'var(--muted)', fontSize: 16, maxWidth: 620, lineHeight: 1.7 }}>
+          A real-time topology of an autonomous-AI containment boundary: untrusted perimeter,
+          deterministic policy gate, and armored TEE core — plus the live tools that prove it.
+        </p>
+        <div style="margin-top:18px;">
+          <a class="btn" href="/">← Return to the citadel</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll-driven isometric teardown -->
+  <section class="wrap" style={{ paddingTop: 20 }}>
+    <div class="kicker" style={{ marginBottom: 8 }}>CONTAINMENT OVER PREVENTION</div>
+    <ContainmentScrollytelling client:load />
+  </section>
+
+  <!-- Static chapter copy (crawlers read this even with JS disabled) -->
+  <section class="wrap prose" style={{ padding: '30px 28px 10px' }}>
+    <h2 style={{ margin: '0 0 18px' }}>The Five Containment Chapters</h2>
+    <div set:html={chaptersHtml} />
+  </section>
+
+  <!-- Counter-positioning matrix -->
+  <section class="wrap" style={{ padding: '70px 28px' }}>
+    <div class="kicker" style={{ marginBottom: 18 }}>STRICT NEUTRALITY — COUNTER-POSITIONING</div>
+    <NeutralityCounterMatrix client:load />
+  </section>
+
+  <!-- Live tools + preserved library -->
+  <section class="wrap" style={{ padding: '40px 28px 80px' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: 18 }}>
+      <div class="glass" style={{ padding: 24 }}>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 18, color: '#fff' }}>Live Engineering Lab</div>
+        <p style={{ color: 'var(--muted)', fontSize: 14, margin: '10px 0 16px' }}>
+          The conditional attack-path DAG risk simulator and the MCP deterministic policy gate
+          sandbox — both 100% client-side, no login, no email gate.
+        </p>
+        <a class="btn primary" href="/tools/">Open the tools</a>
+      </div>
+      <div class="glass" style={{ padding: 24 }}>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 18, color: '#fff' }}>The Apex 100 Libraries</div>
+        <p style={{ color: 'var(--muted)', fontSize: 14, margin: '10px 0 16px' }}>
+          Two preserved libraries of one hundred highest-leverage problem statements each, with
+          control architectures and measured defenses.
+        </p>
+        <a class="btn" href="/apex/">AI red-teaming 100</a>
+        <a class="btn" href="/apex-cyber/">AI-driven cybersecurity 100</a>
+      </div>
+      <div class="glass" style={{ padding: 24 }}>
+        <div style={{ fontFamily: 'Space Grotesk', fontSize: 18, color: 'var(--gold)' }}>Standard & Research</div>
+        <p style={{ color: 'var(--muted)', fontSize: 14, margin: '10px 0 16px' }}>
+          The versioned specification (CC BY-SA 4.0), the disclosure record, and the citation
+          registry every claim resolves to.
+        </p>
+        <a class="btn" href="/standard/">Specification</a>
+        <a class="btn" href="/research/">Research</a>
+      </div>
+    </div>
+  </section>
+</Citadel>
+
+<!-- 3D lazy-mount: external chunk, gated by the server-rendered #mesh3d-gate attribute.
+     NOTE: lab page is one level deeper -> ../../scripts path. -->
+<script src="../../scripts/mesh-mount.js" type="module"></script>
