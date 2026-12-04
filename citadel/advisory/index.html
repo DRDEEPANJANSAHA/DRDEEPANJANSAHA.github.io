@@ -7,9 +7,9 @@
 <title>Advisory — Engagement Structure | Dr. Deepanjan Saha</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37}
+:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37;--crimson:#E5484D}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;overflow-x:hidden}
 .grid{position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:60px 60px;z-index:0}
 .wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,9,15,.7);border-bottom:1px solid rgba(148,163,184,.14)}
@@ -21,11 +21,14 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;padding:1
 .links a:hover{color:#fff}
 section{padding:50px 0}
 .kicker{font-family:monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px}
-h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:30px 0 12px}
-p{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:16px;max-width:760px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px;line-height:1.15}
+h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:40px 0 14px}
+h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin:24px 0 10px}
+p{color:var(--muted);font-size:15.5px;line-height:1.75;margin-bottom:18px;max-width:780px}
 .card{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:24px;margin-bottom:16px}
 .card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin-bottom:10px}
+.callout{border-left:3px solid var(--emerald);padding:14px 18px;background:rgba(16,185,129,.06);border-radius:0 8px 8px 0;margin:20px 0}
+.callout p{margin-bottom:0;font-size:14px}
 .btn{display:inline-block;font-family:monospace;font-size:12px;letter-spacing:.06em;padding:11px 18px;border-radius:8px;border:1px solid rgba(148,163,184,.25);color:var(--ink);text-decoration:none;margin-right:10px;margin-bottom:10px}
 .btn.primary{background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(16,185,129,.15));border-color:rgba(56,189,248,.4);color:#fff}
 footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--muted);font-size:12px}
@@ -49,46 +52,78 @@ footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--mut
 </nav>
 <section>
   <div class="wrap">
-    <div class="kicker">ADVISORY</div>
+    <div class="kicker">ADVISORY — TWO-SPEED CASH ENGINE</div>
     <h1>Engagement structure</h1>
-    <p>Two-speed advisory practice: fast due-diligence sprints for PE/VC, and structured enterprise engagements. No hourly billing. Non-binding scope.</p>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="kicker">SPEED 1 — DUE DILIGENCE</div>
-    <div class="card">
-      <h3>14–30 Day PE/VC Sprint</h3>
-      <p>Targeted technical diligence for security claims in AI infrastructure, agentic systems, and zero-trust architecture. Deliverable: a board-ready containment risk memo with citation-backed findings.</p>
-      <p><strong style="color:var(--ink)">Scope:</strong> Architecture review, threat-model delta, citation verification, residual-risk estimate.</p>
-      <p><strong style="color:var(--ink)">Deliverable:</strong> 12–18 page memorandum. Non-binding.</p>
+    <p>Two-speed advisory practice designed to collapse legal and technical review timelines. Track A delivers 14–30 day PE/VC diligence sprints. Track B delivers three enterprise tiers with zero hourly billing. Non-binding scope. Email-only engagement initiation.</p>
+    <div class="callout">
+      <p><strong>No LinkedIn DM. No WhatsApp. No "book a free call" calendar links.</strong> Enterprise inquiries arrive via advisory@deepanjansaha.com with a structured executive brief. Response within 24 hours.</p>
     </div>
   </div>
 </section>
 <section>
   <div class="wrap">
-    <div class="kicker">SPEED 2 — ENTERPRISE</div>
+    <div class="kicker">TRACK A — FAST-CASH VELOCITY</div>
     <div class="card">
-      <h3>Three-Option Engagement Tiers</h3>
-      <p>Structured advisory for enterprise security leadership: architecture review, red-team program design, or continuous containment governance.</p>
-      <p><strong style="color:var(--ink)">Option A:</strong> Architecture audit — 4–6 week engagement, full-stack containment review with OPA/IaC regression gates.</p>
-      <p><strong style="color:var(--ink)">Option B:</strong> Red-team program — offensive harness design, ATT&CK/ATLAS coverage mapping, automated finding pipeline.</p>
-      <p><strong style="color:var(--ink)">Option C:</strong> Continuous governance — quarterly release-gate review, DAG residual-risk tracking, citation-registry maintenance.</p>
+      <h3>PE / VC Pre-Acquisition Technical & AI-Security Due Diligence Sprint — 14–30 Days</h3>
+      <p>Targeted technical diligence for security claims in AI infrastructure, agentic systems, and zero-trust architecture. The sprint is designed to fit within a standard PE/VC acquisition timeline — not add weeks to it.</p>
+      <p><strong style="color:var(--ink)">Scope:</strong> Architecture review against published security claims, threat-model delta analysis, citation verification of technical assertions, residual-risk estimate using the conditional attack-path DAG model.</p>
+      <p><strong style="color:var(--ink)">Deliverable:</strong> 12–18 page board-ready memorandum with citation-backed findings. Non-binding. No vendor relationship. No compensation tied to deal outcome.</p>
+      <p><strong style="color:var(--ink)">Why this exists:</strong> Most PE/VC technical diligence relies on vendor-supplied slideware. This sprint replaces slideware with measured residual risk. The conditional DAG provides a quantity — not a qualitative rating — that the investment committee can compare across deals.</p>
+    </div>
+    <div class="card">
+      <h3>Executive Red-Team Architecture Diagnostic — 14 Days</h3>
+      <p>Focused red-team assessment of the executive's understanding of their own architecture. Not a penetration test — a structural audit of security assumptions. Identifies where the executive's mental model diverges from the actual attack surface.</p>
+      <p><strong style="color:var(--ink)">Deliverable:</strong> Executive briefing (8–10 pages) with annotated architecture diagram showing assumption gaps, recommended containment controls, and OPA policy templates.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">TRACK B — ENTERPRISE RAIFFA 3-OPTION TIERS</div>
+    <p>Named after Howard Raiffa's three-option proposal framework — designed to compress the enterprise sales cycle by presenting three distinct value propositions rather than a single negotiable scope. Zero hourly billing. Fixed-scope deliverables.</p>
+    <div class="card">
+      <h3>Tier 1: Containment Architecture Diagnostic & Board Risk Blueprint — 4–6 Weeks</h3>
+      <p>Full-stack containment review of the enterprise AI and cybersecurity architecture. Produces a board-ready risk blueprint with quantified residual risk for each attack surface, mapped to OWASP LLM Top 10, MITRE ATT&CK, MITRE ATLAS, and NIST AI RMF.</p>
+      <p><strong style="color:var(--ink)">Deliverables:</strong> (1) Attack-surface inventory with conditional DAG risk scores, (2) Board presentation deck (20 slides, citation-backed), (3) OPA/IaC regression gate templates for CI/CD integration, (4) 90-day implementation roadmap.</p>
+    </div>
+    <div class="card">
+      <h3>Tier 2: Production Control-Plane & CI/CD Hardening Deployment — 8–12 Weeks</h3>
+      <p>Hands-on deployment of the containment architecture: MCP/A2A policy gates, SPIFFE/SPIRE workload identity, OPA/IaC regression gates, and automated SBOM generation. The architecture moves from blueprint to production code.</p>
+      <p><strong style="color:var(--ink)">Deliverables:</strong> (1) Deployed policy gate infrastructure, (2) CI/CD pipeline with automated regression gates, (3) CycloneDX SBOM + VEX automation, (4) Knowledge transfer sessions for client engineering team, (5) 30-day post-deployment support window.</p>
+    </div>
+    <div class="card">
+      <h3>Tier 3: Embedded Forward-Deployed Principal Architect Retainer — Ongoing</h3>
+      <p>Continuous containment governance for enterprises with evolving AI platforms. The principal architect operates as an embedded extension of the client's security leadership — participating in architecture reviews, release gates, and incident response.</p>
+      <p><strong style="color:var(--ink)">Deliverables:</strong> (1) Quarterly release-gate reviews with DAG residual-risk tracking, (2) Monthly threat-model delta updates, (3) Citation-registry maintenance for all technical claims, (4) 24-hour critical advisory response SLA, (5) Board-level reporting cadence aligned to security committee meetings.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">IP & ENGAGEMENT TERMS</div>
+    <div class="card">
+      <h3>Background IP vs. Foreground Deliverable</h3>
+      <p>The conditional attack-path DAG model, MCP policy gate framework, and OPA/IaC regression patterns are background IP — retained 100% by the engagement entity. The client receives perpetual, royalty-free internal usage rights to all foreground deliverables: OPA policies, IaC templates, architecture diagrams, and risk memos produced during the engagement.</p>
+      <p>This structure preserves the core containment engines as reusable assets while granting clients full operational value from the engagement output. No lock-in. No licensing fees post-engagement.</p>
+    </div>
+    <div class="card">
+      <h3>Non-Reliance Disclaimer</h3>
+      <p>All advisory outputs are architectural simulations and design validations, not security audits, penetration tests, or compliance certifications. Engagement scope is non-binding unless executed via signed agreement. Technical assertions are citation-backed; any claim without a primary source is flagged in the VERIFICATION_REQUIRED registry and omitted from deliverables.</p>
     </div>
   </div>
 </section>
 <section>
   <div class="wrap">
     <div class="kicker">CONTACT</div>
-    <p>All inquiries: <a href="mailto:advisory@deepanjansaha.com" style="color:var(--ice)">advisory@deepanjansaha.com</a></p>
-    <p>No LinkedIn DM. No WhatsApp. Email only — the same channel the engagement scope arrives on.</p>
+    <p>All enterprise inquiries via email only. Structured executive brief preferred — one page covering: (1) organization and sector, (2) AI/security architecture in scope, (3) desired engagement track (A or B), (4) timeline constraints.</p>
     <a href="mailto:advisory@deepanjansaha.com" class="btn primary">advisory@deepanjansaha.com</a>
+    <p style="margin-top:16px">Response within 24 hours. No LinkedIn DM. No WhatsApp. No calendar booking links. The email channel is the engagement channel.</p>
   </div>
 </section>
 <footer>
   <div class="wrap foot">
-    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect.</div>
-    <div><a href="/citadel/">Primary</a> · <a href="/citadel/lab/">Lab</a> · <a href="/citadel/credentials/">Credentials</a></div>
+    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect. Entity: cybersecurity/AI-security executive (Mizuho Global Services). Advisory scope independent of Mizuho employment.</div>
+    <div><a href="/citadel/">Primary</a> · <a href="/citadel/lab/">Lab</a> · <a href="/citadel/credentials/">Credentials</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
   </div>
 </footer>
 </body>

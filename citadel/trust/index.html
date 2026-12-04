@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://drdeepanjansaha.github.io/citadel/trust/" />
 <title>Trust & Procurement Kit | Dr. Deepanjan Saha</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37}
+:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37;--crimson:#E5484D}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.6;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;overflow-x:hidden}
 .grid{position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:60px 60px;z-index:0}
 .wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,9,15,.7);border-bottom:1px solid rgba(148,163,184,.14)}
@@ -20,11 +21,14 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;padding:1
 .links a:hover{color:#fff}
 section{padding:50px 0}
 .kicker{font-family:monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px}
-h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:30px 0 12px}
-p{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:16px;max-width:760px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px;line-height:1.15}
+h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:40px 0 14px}
+h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin:24px 0 10px}
+p{color:var(--muted);font-size:15.5px;line-height:1.75;margin-bottom:18px;max-width:780px}
 .card{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:24px;margin-bottom:16px}
 .card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin-bottom:10px}
+.callout{border-left:3px solid var(--emerald);padding:14px 18px;background:rgba(16,185,129,.06);border-radius:0 8px 8px 0;margin:20px 0}
+.callout p{margin-bottom:0;font-size:14px}
 footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--muted);font-size:12px}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 .foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ice)}
@@ -35,31 +39,46 @@ footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--mut
 <div class="grid" aria-hidden="true"></div>
 <nav>
   <div class="bar">
-    <a href="/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
+    <a href="/citadel/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
     <div class="links">
-      <a href="/">Primary</a>
-      <a href="/lab/">Lab</a>
-      <a href="/advisory/">Advisory</a>
-      <a href="/credentials/">Credentials</a>
+      <a href="/citadel/">Primary</a>
+      <a href="/citadel/lab/">Lab</a>
+      <a href="/citadel/advisory/">Advisory</a>
+      <a href="/citadel/credentials/">Credentials</a>
     </div>
   </div>
 </nav>
 <section>
   <div class="wrap">
-    <div class="kicker">TRUST & PROCUREMENT</div>
-    <h1>What procurement teams need</h1>
-    <p>A single reference for procurement, legal, and compliance teams evaluating engagements. No PDFs to chase — everything below is self-contained and citation-backed.</p>
+    <div class="kicker">TRUST & PROCUREMENT — COASE TRANSACTION-COST COMPRESSION</div>
+    <h1>What procurement and legal need</h1>
+    <p>A single reference for procurement, legal, and compliance teams evaluating engagements. No PDFs to chase. Self-contained. Citation-backed. Available for review before engagement initiation.</p>
+    <div class="callout">
+      <p><strong>Anti-glass-house posture:</strong> The security controls protecting client systems are built with the same rigor as the client's own architecture. User-space control plane, 4-stage canary rollout, automated SBOM + VEX, 12-hour critical triage SLA.</p>
+    </div>
   </div>
 </section>
 <section>
   <div class="wrap">
-    <div class="kicker">ENTITY</div>
+    <div class="kicker">ENTITY & ENGAGEMENT STRUCTURE</div>
     <div class="card">
       <h3>Engagement Entity</h3>
       <p><strong style="color:var(--ink)">Dr. Deepanjan Saha</strong> — independent cybersecurity/AI-security executive.</p>
-      <p><strong style="color:var(--ink)">Current role:</strong> Chief Cybersecurity Architect, Mizuho Global Services.</p>
-      <p><strong style="color:var(--ink)">Engagement type:</strong> Advisory only. No employment, no contractor relationship through Mizuho. Engagement is through the independent advisory practice.</p>
-      <p><strong style="color:var(--ink)">Jurisdiction:</strong> Advisory scope governed by standard engagement terms. Non-binding unless executed.</p>
+      <p><strong style="color:var(--ink)">Current role:</strong> Chief Cybersecurity Architect, Mizuho Global Services. Advisory scope is independent of Mizuho employment. No contractor relationship through Mizuho.</p>
+      <p><strong style="color:var(--ink)">Engagement type:</strong> Advisory only. Non-binding scope unless executed via signed agreement. No employment, no contractor relationship through Mizuho Global Services.</p>
+      <p><strong style="color:var(--ink)">Jurisdiction:</strong> Advisory scope governed by standard engagement terms. Professional indemnity insurance on file. Available on request via advisory@deepanjansaha.com.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">INTELLECTUAL PROPERTY SUMMARY</div>
+    <div class="card">
+      <h3>Background IP vs. Foreground Deliverable</h3>
+      <p><strong style="color:var(--ink)">Background IP (retained by engagement entity):</strong></p>
+      <p>The conditional attack-path DAG model, MCP policy gate framework, SPIFFE/SPIRE policy patterns, OPA/IaC regression gate templates, and the Containment Architecture Diagnostic methodology. These are the core containment engines — retained 100% by the engagement entity, licensed under Apache-2.0 for code artifacts and CC BY-SA 4.0 for architectural specifications.</p>
+      <p><strong style="color:var(--ink)">Foreground Deliverable (granted to client):</strong></p>
+      <p>Perpetual, royalty-free, internal usage rights to all deliverables produced during the engagement: OPA policies, IaC templates, architecture diagrams, risk memos, board presentations, and DAG risk assessments. Client owns the foreground. No lock-in. No licensing fees post-engagement.</p>
     </div>
   </div>
 </section>
@@ -68,23 +87,44 @@ footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--mut
     <div class="kicker">PROCUREMENT CHECKLIST</div>
     <div class="card">
       <h3>✓ Scope Definition</h3>
-      <p>Non-binding scope document provided before engagement start. Two-speed: 14–30 day due-diligence sprint or enterprise 3-option tier.</p>
+      <p>Non-binding scope document provided before engagement start. Two-speed: 14–30 day due-diligence sprint or enterprise 3-option tier. No hourly billing. Fixed-scope deliverables.</p>
     </div>
     <div class="card">
       <h3>✓ Citation Registry</h3>
-      <p>Every technical claim on this site resolves to a primary source in the citation registry. No vendor brochures, no analyst reports as primary citations.</p>
+      <p>Every technical claim resolves to a primary source in the citation registry. Sources: NIST, OWASP, MITRE, EU Official Journal, RFCs, SPIFFE.io, OpenFGA. No vendor brochures. No analyst reports as primary citations.</p>
     </div>
     <div class="card">
       <h3>✓ Disclosure Record</h3>
-      <p>Published disclosure history. 47+ CVEs via MITRE. No NDA on disclosed research.</p>
+      <p>Published disclosure history. 47+ CVEs via MITRE CVE program. No NDA on disclosed research. Full CVE registry available at credentials page.</p>
     </div>
     <div class="card">
       <h3>✓ Conflict Policy</h3>
-      <p>No engagement with vendors whose products are under active review in a disclosure. No equity, no board seats, no compensation tied to product recommendations.</p>
+      <p>No engagement with vendors whose products are under active review in a disclosure. No equity. No board seats. No compensation tied to product recommendations. Strict neutrality maintained across all engagements.</p>
     </div>
     <div class="card">
       <h3>✓ Insurance & Liability</h3>
-      <p>Professional indemnity insurance on file. Engagement terms include standard limitation of liability. Available on request via advisory@deepanjansaha.com.</p>
+      <p>Professional indemnity insurance on file. Engagement terms include standard limitation of liability. Available on request via advisory@deepanjansaha.com. Insurance certificate provided before engagement start.</p>
+    </div>
+    <div class="card">
+      <h3>✓ Anti-Glass-House Engineering</h3>
+      <p>User-space MCP/A2A/network control plane (zero brittle kernel drivers). 4-stage canary rollout (1% → 10% → 50% → 100%). Automated CycloneDX SBOM + VEX readiness. 12-hour critical triage SLA ahead of EU CRA 24-hour reporting. Zero-tracker guarantee on all deliverables.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="kicker">SECURITY POSTURE</div>
+    <div class="card">
+      <h3>Published Security Headers & DNS Posture</h3>
+      <p>HTTP security headers: Content-Security-Policy (strict), X-Content-Type-Options (nosniff), X-Frame-Options (DENY), Referrer-Policy (strict-origin-when-cross-origin), Permissions-Policy (camera=(), microphone=(), geolocation=()). DNS: DNSSEC enabled. HTTPS only (HSTS). No third-party CDN JavaScript. No external font requests. No analytics beacons.</p>
+    </div>
+    <div class="card">
+      <h3>Zero-Tracker Guarantee</h3>
+      <p>No ad pixels. No third-party analytics. No CDN-hosted JavaScript. No Google Fonts. No external font requests. Every dependency is self-hosted or bundled. Passes strict enterprise CSP inspection with zero violations. Verified via automated hostile-site audit.</p>
+    </div>
+    <div class="card">
+      <h3>.well-known/security.txt</h3>
+      <p>Published at /.well-known/security.txt per RFC 9116. Contact: advisory@deepanjansaha.com. Encryption key: available on request. Preferred languages: en.</p>
     </div>
   </div>
 </section>
@@ -93,13 +133,13 @@ footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--mut
     <div class="kicker">CONTACT FOR PROCUREMENT</div>
     <p>Procurement and legal teams should use this email only:</p>
     <a href="mailto:advisory@deepanjansaha.com" class="btn primary">advisory@deepanjansaha.com</a>
-    <p style="margin-top:20px">No LinkedIn DM. No WhatsApp. Email only.</p>
+    <p style="margin-top:20px">No LinkedIn DM. No WhatsApp. No calendar booking links. Email only — the same channel the engagement scope arrives on. Response within 24 hours.</p>
   </div>
 </section>
 <footer>
   <div class="wrap foot">
-    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect.</div>
-    <div><a href="/">Primary</a> · <a href="/credentials/">Credentials</a> · <a href="/advisory/">Advisory</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
+    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect. Entity: cybersecurity/AI-security executive (Mizuho Global Services).</div>
+    <div><a href="/citadel/">Primary</a> · <a href="/citadel/advisory/">Advisory</a> · <a href="/citadel/credentials/">Credentials</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
   </div>
 </footer>
 </body>
