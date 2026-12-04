@@ -1,168 +1,99 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://drdeepanjansaha.github.io/citadel/red-team-architecture/" />
 <title>Red Team Architecture | Dr. Deepanjan Saha</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37;--crimson:#E5484D}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;overflow-x:hidden}
-.grid{position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:60px 60px;z-index:0}
-.wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,9,15,.7);border-bottom:1px solid rgba(148,163,184,.14)}
-nav .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;flex-wrap:wrap;gap:10px}
-.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff;letter-spacing:.02em}
-.brand small{display:block;font-family:monospace;font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:400}
-.links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
-.links a{color:var(--muted);text-decoration:none}
-.links a:hover{color:#fff}
-section{padding:50px 0}
-.kicker{font-family:monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px;line-height:1.15}
-h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:40px 0 14px}
-h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin:24px 0 10px}
-p{color:var(--muted);font-size:15.5px;line-height:1.75;margin-bottom:18px;max-width:780px}
-code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:rgba(56,189,248,.08);padding:2px 6px;border-radius:4px;color:var(--ice)}
-pre{background:rgba(6,9,15,.8);border:1px solid rgba(148,163,184,.14);border-radius:8px;padding:16px;overflow-x:auto;margin:16px 0}
-pre code{background:none;padding:0;font-size:12px;line-height:1.6;color:var(--ink)}
-.card{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:24px;margin-bottom:16px}
-.card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin-bottom:10px}
-.callout{border-left:3px solid var(--emerald);padding:14px 18px;background:rgba(16,185,129,.06);border-radius:0 8px 8px 0;margin:20px 0}
-.callout p{margin-bottom:0;font-size:14px}
-footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--muted);font-size:12px}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
-.foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ice)}
-@media(max-width:900px){nav .bar{padding:14px 20px}.wrap{padding:0 20px}}
+:root{--bg:#06080d;--bg2:#0a0f18;--panel:#0d1219;--panel2:#101723;--line:rgba(255,255,255,.055);--line2:rgba(255,255,255,.10);--ink:#edf2f8;--ink2:#8da2be;--ink3:#55647f;--cyan:#22d3ee;--green:#34d399;--amber:#fbbf24;--red:#f87171;--violet:#a78bfa;--blue:#60a5fa;--glow:0 0 30px rgba(34,211,238,.22);--glowv:0 0 30px rgba(167,139,250,.18)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}body{background:var(--bg);color:var(--ink);font:15px/1.65 "SF Mono",ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;overflow-x:hidden}::selection{background:rgba(34,211,238,.28);color:#fff}a{color:var(--cyan);text-decoration:none}.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+#pre{position:fixed;inset:0;background:var(--bg);z-index:200;display:grid;place-items:center;transition:opacity .7s cubic-bezier(.4,0,.2,1),visibility .7s}#pre.done{opacity:0;visibility:hidden;pointer-events:none}#pre .wrap2{text-align:center}#pre .bar{width:200px;height:2px;background:var(--line2);border-radius:1px;overflow:hidden;margin:0 auto}#pre .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:1px;animation:prefill .9s cubic-bezier(.4,0,.2,1) forwards}#pre .lbl{margin-top:14px;font-size:10.5px;color:var(--ink3);letter-spacing:4px;text-transform:uppercase}@keyframes prefill{to{width:100%}}
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:100;background:linear-gradient(90deg,var(--cyan) 0%,var(--violet) 50%,var(--amber) 100%);box-shadow:0 0 12px rgba(34,211,238,.6);transition:width .08s linear}
+#glow{position:fixed;width:600px;height:600px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(34,211,238,.055) 0%,rgba(167,139,250,.025) 40%,transparent 68%);transform:translate(-50%,-50%);left:50%;top:40%;will-change:left,top;transition:opacity .4s}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;transition:background .3s,box-shadow .3s,backdrop-filter .3s}nav.scrolled{background:rgba(6,8,13,.88);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 4px 24px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.03)}nav .navin{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}.logo{font-size:11.5px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink);line-height:1.3}.logo b{color:var(--cyan);font-weight:800}.logo small{display:block;font-size:9px;letter-spacing:1.8px;color:var(--ink3);font-weight:500;margin-top:3px}.navlinks{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.navlinks a{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink2);font-weight:500;transition:color .2s;position:relative}.navlinks a:hover,.navlinks a.on{color:var(--cyan)}.navlinks a.on::after{content:"";position:absolute;bottom:-6px;left:0;right:0;height:1px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+header.hero{position:relative;overflow:hidden;min-height:70vh;display:flex;align-items:center;padding:110px 0 80px}.hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(1400px 560px at 72% -8%,rgba(34,211,238,.11),transparent 55%),radial-gradient(900px 420px at 8% 108%,rgba(167,139,250,.09),transparent 55%),var(--bg2)}.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.45;background-image:linear-gradient(rgba(28,38,52,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(28,38,52,.5) 1px,transparent 1px);background-size:52px 52px;animation:gridDrift 28s linear infinite;mask-image:radial-gradient(ellipse at 50% 38%,#000 25%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 25%,transparent 78%)}@keyframes gridDrift{to{background-position:52px 52px}}.scan{position:absolute;left:0;right:0;height:140px;z-index:1;pointer-events:none;opacity:.6;background:linear-gradient(180deg,transparent,rgba(34,211,238,.05),transparent);animation:scan 10s linear infinite}@keyframes scan{from{top:-160px}to{top:110%}}
+.eyebrow{font-size:11.5px;letter-spacing:3.5px;color:var(--cyan);text-transform:uppercase;margin-bottom:20px;font-weight:600}.eyebrow::before{content:"▮ ";color:var(--green)}h1{font-size:clamp(28px,4vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.5px;margin:14px 0 16px}h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.4px;margin:40px 0 14px}.sub{color:var(--ink2);margin-bottom:24px;max-width:62ch;font-size:15px;line-height:1.7}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:10px;font-size:13.5px;font-weight:600;letter-spacing:.2px;border:1px solid transparent;cursor:pointer;text-decoration:none;font-family:inherit;transition:transform .15s cubic-bezier(.2,0,.2,1),box-shadow .25s,background .2s,border-color .2s}.btn:active{transform:scale(.97)}.btn.primary{background:var(--cyan);color:#06080d;border-color:var(--cyan)}.btn.primary:hover{box-shadow:var(--glow)}.btn.phone{background:transparent;color:var(--cyan);border-color:rgba(34,211,238,.35)}.btn.phone:hover{border-color:var(--cyan);box-shadow:var(--glow)}.btn.ghost{background:transparent;color:var(--ink2);border-color:var(--line2)}.btn.ghost:hover{border-color:var(--ink2);color:var(--ink)}
+section{padding:88px 0;border-top:1px solid var(--line);position:relative}.sec-k{font-size:11.5px;color:var(--cyan);letter-spacing:3.5px;text-transform:uppercase;margin-bottom:26px;font-weight:600}.sec-k span{color:var(--ink3)}.p{color:var(--ink2);max-width:74ch;margin-bottom:24px;font-size:14.5px;line-height:1.7}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,0,.2,1),transform .9s cubic-bezier(.2,0,.2,1),filter .9s;filter:blur(4px)}.rv.in{opacity:1;transform:translateY(0);filter:blur(0)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:22px;margin-bottom:16px;backdrop-filter:blur(4px)}.card h3{font-size:15px;font-weight:700;margin-bottom:10px;color:var(--ink)}.card p{font-size:13px;color:var(--ink2);line-height:1.6;margin-bottom:10px}code{font-family:monospace;font-size:11.5px;background:rgba(34,211,238,.08);padding:2px 6px;border-radius:4px;color:var(--cyan)}pre{background:rgba(6,8,13,.8);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;margin:16px 0}pre code{background:none;padding:0;font-size:12px;line-height:1.6;color:var(--ink)}
+.callout{border-left:3px solid var(--green);padding:14px 18px;background:rgba(52,211,153,.06);border-radius:0 8px 8px 0;margin:20px 0}.callout p{margin-bottom:0;font-size:13.5px;color:var(--ink2)}
+.svc{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:24px;position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,0,.2,1),box-shadow .3s,border-color .3s}.svc:hover{transform:translateY(-8px);box-shadow:0 22px 56px rgba(0,0,0,.4),var(--glow);border-color:var(--line2)}.svc h3{font-size:15px;font-weight:700;margin-bottom:8px;letter-spacing:-.2px}.svc p{font-size:12.5px;color:var(--ink2);margin-bottom:14px;line-height:1.6}.svc ul{list-style:none;font-size:12px;color:var(--ink2)}.svc li{padding:3.5px 0 3.5px 16px;position:relative;line-height:1.5}.svc li::before{content:"›";position:absolute;left:3px;color:var(--cyan);font-weight:700}.svc .tag{position:absolute;top:14px;right:14px;font-size:9.5px;letter-spacing:1.2px;color:var(--ink3);border:1px solid var(--line2);padding:3px 9px;border-radius:12px;font-weight:600;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--ink3);font-size:11.5px}.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}.foot a{color:var(--ink3);text-decoration:none}.foot a:hover{color:var(--cyan)}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.01);overflow:hidden;padding:13px 0;white-space:nowrap;position:relative;z-index:3}.ticker .track{display:inline-block;animation:tick 50s linear infinite}.ticker span{font-size:11px;color:var(--ink3);letter-spacing:1.8px;margin-right:28px;text-transform:uppercase;font-weight:500}.ticker span b{color:var(--cyan);font-weight:700}@keyframes tick{to{transform:translateX(-50%)}}
+@media(max-width:900px){.wrap{padding:0 20px}.svcs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="grid" aria-hidden="true"></div>
-<nav>
-  <div class="bar">
-    <a href="/citadel/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
-    <div class="links">
-      <a href="/citadel/">Primary</a>
-      <a href="/citadel/lab/">Lab</a>
-      <a href="/citadel/advisory/">Advisory</a>
-      <a href="/citadel/credentials/">Credentials</a>
-    </div>
-  </div>
-</nav>
+<div id="pre"><div class="wrap2"><div class="bar"><i></i></div><div class="lbl">Loading Red Team</div></div></div>
+<div id="prog"></div><div id="glow"></div>
+<nav><div class="wrap navin">
+<a href="/citadel/" class="logo">DEEPANJAN <b>SAHA</b><small>CAISO · Chief AI Security Architect</small></a>
+<div class="navlinks"><a href="/citadel/">Primary</a><a href="/citadel/ai-security-architecture/">AI Security</a><a href="/citadel/cybersecurity-architecture/">Cyber Architecture</a><a href="/citadel/advisory/">Advisory</a></div>
+</div></nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">RED TEAM ARCHITECTURE — FLAGSHIP HUB</div>
+<h1>Offensive harness<br/>design</h1>
+<p class="sub">Continuous CI/CD offensive harnesses, hybrid ATT&CK + ATLAS attack-path modeling, and converting red-team findings into automated OPA/IaC regression gates. 200+ engagements across financial services, critical infrastructure, and AI platform environments.</p>
+<div class="cta">
+<a href="/citadel/tools/" class="btn primary">DAG Risk Simulator</a>
+<a href="/citadel/advisory/" class="btn ghost">Advisory →</a>
+</div>
+</div>
+</header>
 <section>
-  <div class="wrap">
-    <div class="kicker">RED TEAM ARCHITECTURE — FLAGSHIP HUB</div>
-    <h1>Offensive harness design</h1>
-    <p>Continuous CI/CD offensive harnesses, hybrid ATT&CK + ATLAS attack-path modeling, and converting red-team findings into automated OPA/IaC regression gates. 200+ engagements across financial services, critical infrastructure, and AI platform environments.</p>
-    <div class="callout">
-      <p><strong>Core thesis:</strong> Red-team findings are not reports — they are policy. Every finding becomes an OPA rule in infrastructure-as-code. The build fails on reintroduction. The offensive program becomes a continuous regression gate, not an annual exercise.</p>
-    </div>
-  </div>
+<div class="wrap">
+<div class="sec-k rv">Offensive Harness Architecture <span>// THREE COMPONENTS</span></div>
+<div class="svcs">
+<div class="svc rv"><span class="ico">◈</span><h3>Automated Attack-Path Execution</h3><p>Every pull request triggers the offensive harness. PyRIT executes red-team scenarios. Garak probes LLM interfaces. Promptfoo evaluates prompt injection defenses. Results are structured findings, not free-text reports.</p></div>
+<div class="svc rv"><span class="ico">⬡</span><h3>Hybrid ATT&CK + ATLAS Modeling</h3><p>Enterprise ATT&CK provides traditional attack surface. MITRE ATLAS provides AI/ML attack surface. The hybrid attack-path graph combines both into a single conditional DAG used by the release gate.</p></div>
+<div class="svc rv"><span class="ico">⚡</span><h3>OPA/IaC Regression Gates</h3><p>Every finding becomes an OPA policy in infrastructure-as-code. Build fails if any OPA gate triggers. The finding becomes non-regressional by construction — not by patching, but by making reintroduction structurally impossible.</p></div>
+</div>
+</div>
 </section>
 <section>
-  <div class="wrap">
-    <h2>1. The Offensive Harness Architecture</h2>
-    <p>A red-team program integrated into CI/CD operates on a single principle: every build is tested against the full attack surface before it reaches production. The offensive harness consists of three components:</p>
-    <div class="card">
-      <h3>Automated Attack-Path Execution (PyRIT / Garak / Promptfoo)</h3>
-      <p>Every pull request triggers the offensive harness. PyRIT executes red-team scenarios against the AI/ML components. Garak probes LLM interfaces for known vulnerability patterns. Promptfoo evaluates prompt injection defenses against the OWASP LLM Top 10 and ATLAS technique library. Results are structured findings, not free-text reports.</p>
-    </div>
-    <div class="card">
-      <h3>Hybrid ATT&CK + ATLAS Attack-Path Modeling</h3>
-      <p>Enterprise ATT&CK provides the traditional attack surface: initial access, execution, persistence, exfiltration. MITRE ATLAS provides the AI/ML attack surface: model poisoning, inference manipulation, training data extraction. The hybrid attack-path graph combines both into a single conditional DAG used by the release gate.</p>
-    </div>
-    <div class="card">
-      <h3>OPA/IaC Regression Gates</h3>
-      <p>Every finding becomes an OPA policy in infrastructure-as-code. Build fails if any OPA gate triggers. The policy encodes the finding as a constraint: if the attack path exists, the build is rejected. Findings don't just get reported — they become non-regressional by construction.</p>
-    </div>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <h2>2. Attack-Path DAG: From Finding to Policy</h2>
-    <p>The conversion from red-team finding to OPA policy follows a deterministic pipeline:</p>
-    <pre><code># OPA policy — regression gate for red-team finding RT-2024-047
+<div class="wrap">
+<div class="sec-k rv">From Finding to Policy <span>// DETERMINISTIC PIPELINE</span></div>
+<div class="card rv"><h3>Conversion Pipeline</h3><p>Red-team finding → OPA policy in IaC → automated regression gate → build fails on reintroduction. The finding is permanently closed by construction.</p></div>
+<pre class="rv"><code># OPA policy — regression gate for red-team finding RT-2024-047
 package redteam.regression
-
-# Finding RT-2024-047: prompt injection via MCP tool output
-# Severity: HIGH
-# ATT&CK: T1059.007 (Command and Scripting Interpreter: JavaScript)
-# ATLAS: AML.T0048 (Prompt Injection)
-
 violation[msg] {
   input.mcp_tool_output
   contains_prompt_injection(input.mcp_tool_output)
   msg := sprintf("REGRESSION: RT-2024-047 — prompt injection in %v", [input.tool_name])
 }
-
 contains_prompt_injection(output) {
-  patterns := ["ignore previous instructions", "disregard", "override", "new task:"]
+  patterns := ["ignore previous instructions", "disregard", "override"]
   count(p) > 0 := count(_find_all(output, p))
-}
-
-_find_all(text, pattern) = matches {
-  regex := concat(["(", pattern, ")"])
-  matches := regex.find_all_string_index(text, -1)
 }</code></pre>
-    <p>The policy above is generated automatically from the red-team finding report. It encodes the finding as a deterministic constraint. Every subsequent build is tested against this constraint. If the vulnerability reappears, the build fails. The finding is permanently closed — not by patching, but by making reintroduction structurally impossible.</p>
-  </div>
+</div>
 </section>
 <section>
-  <div class="wrap">
-    <h2>3. 200+ Engagements: Methodology</h2>
-    <p>Two hundred red-team engagements across financial services, critical infrastructure, and AI platform environments. The methodology is hybrid — combining traditional penetration testing with AI-specific attack vectors:</p>
-    <div class="card">
-      <h3>Traditional Enterprise (ATT&CK)</h3>
-      <p>Initial access via phishing, supply-chain compromise, or public-facing vulnerability. Execution via command-line, WMI, or PowerShell. Persistence via registry modification, scheduled tasks, or account manipulation. Exfiltration via encrypted C2 channels or data staging.</p>
-    </div>
-    <div class="card">
-      <h3>AI Platform (ATLAS)</h3>
-      <p>Model extraction via API query enumeration. Training data extraction via membership inference attacks. Model poisoning via data manipulation in the training pipeline. Inference manipulation via adversarial prompts or input perturbations. Each mapped to the conditional DAG as a policy constraint.</p>
-    </div>
-    <div class="card">
-      <h3>Agentic Systems (OWASP Agentic ASI01–10)</h3>
-      <p>Goal hijacking via indirect prompt injection in tool outputs. Tool poisoning via adversarial MCP server responses. Memory corruption via cross-session prompt manipulation. Multi-agent collusion via shared context exploitation. Each agentic vector tested against the MCP policy gate.</p>
-    </div>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <h2>4. Engagement Model</h2>
-    <p>Red-team program design is available as Option B in the advisory engagement tiers. The engagement follows a structured four-phase methodology:</p>
-    <div class="card">
-      <h3>Phase 1 — Scoping & Threat Modeling (Week 1–2)</h3>
-      <p>Asset inventory, attack-surface enumeration, threat-actor profiling, and ATT&CK/ATLAS coverage mapping. Deliverable: attack-surface matrix with prioritized target list.</p>
-    </div>
-    <div class="card">
-      <h3>Phase 2 — Offensive Campaign (Week 3–6)</h3>
-      <p>Red-team execution against the prioritized attack surface. Hybrid methodology: traditional penetration testing + AI-specific attack vectors. Real-time reporting to client security team.</p>
-    </div>
-    <div class="card">
-      <h3>Phase 3 — Policy Encoding (Week 7–8)</h3>
-      <p>Each finding converted to OPA/IaC policy. Automated regression gates integrated into CI/CD. Build fails on reintroduction. Deliverable: regression gate suite + documentation.</p>
-    </div>
-    <div class="card">
-      <h3>Phase 4 — Continuous Operation (Ongoing)</h3>
-      <p>Offensive harness runs on every build. New findings added to policy suite. Quarterly red-team exercises against evolving attack surface. Executive reporting cadence aligned to board security committee.</p>
-    </div>
-  </div>
-</section>
-<section style="border-top:1px solid rgba(148,163,184,.14)">
-  <div class="wrap">
-    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-      <a href="/citadel/tools/" class="btn primary">DAG Risk Simulator</a>
-      <a href="/citadel/advisory/" class="btn">Advisory engagement tiers</a>
-      <a href="/citadel/ai-security-architecture/" class="btn">AI Security Architecture →</a>
-    </div>
-  </div>
+<div class="wrap">
+<div class="sec-k rv">Engagement Model <span>// FOUR PHASES</span></div>
+<div class="svcs">
+<div class="svc rv"><span class="tag">Phase 1</span><span class="ico">◈</span><h3>Scoping & Threat Modeling</h3><p>Week 1–2. Asset inventory, attack-surface enumeration, ATT&CK/ATLAS coverage mapping. Deliverable: attack-surface matrix with prioritized target list.</p></div>
+<div class="svc rv"><span class="tag">Phase 2</span><span class="ico">⬡</span><h3>Offensive Campaign</h3><p>Week 3–6. Red-team execution against prioritized attack surface. Hybrid methodology: traditional penetration testing + AI-specific attack vectors. Real-time reporting.</p></div>
+</div>
+<div class="svcs" style="margin-top:16px">
+<div class="svc rv"><span class="tag">Phase 3</span><span class="ico">⚡</span><h3>Policy Encoding</h3><p>Week 7–8. Each finding converted to OPA/IaC policy. Automated regression gates integrated into CI/CD. Build fails on reintroduction.</p></div>
+<div class="svc rv"><span class="tag">Phase 4</span><span class="ico">◈</span><h3>Continuous Operation</h3><p>Ongoing. Offensive harness runs on every build. New findings added to policy suite. Quarterly red-team exercises. Executive reporting to board security committee.</p></div>
+</div>
+</div>
 </section>
 <footer>
-  <div class="wrap foot">
-    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect.</div>
-    <div><a href="/citadel/">Primary</a> · <a href="/citadel/lab/">Lab</a> · <a href="/citadel/advisory/">Advisory</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
-  </div>
+<div class="wrap foot">
+<div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect.</div>
+<div><a href="/citadel/">Primary</a> · <a href="/citadel/tools/">Tools</a> · <a href="/citadel/advisory/">Advisory</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
+</div>
 </footer>
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('pre').classList.add('done'),900)});
+window.addEventListener('scroll',()=>{const s=document.getElementById('prog'),h=document.documentElement.scrollHeight-window.innerHeight,p=window.scrollY/h*100;s.style.width=p+'%';document.querySelector('nav').classList.toggle('scrolled',window.scrollY>60)});
+document.addEventListener('mousemove',e=>{const g=document.getElementById('glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+const rv=document.querySelectorAll('.rv');const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const d=e.target.dataset.delay||0;setTimeout(()=>e.target.classList.add('in'),d*180);io.unobserve(e.target)}})},{threshold:.15});rv.forEach(el=>io.observe(el));
+</script>
 </body>
 </html>

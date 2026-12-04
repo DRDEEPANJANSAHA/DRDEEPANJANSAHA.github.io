@@ -1,164 +1,96 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://drdeepanjansaha.github.io/citadel/cybersecurity-architecture/" />
 <title>Cybersecurity Architecture | Dr. Deepanjan Saha</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37;--crimson:#E5484D}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;overflow-x:hidden}
-.grid{position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:60px 60px;z-index:0}
-.wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,9,15,.7);border-bottom:1px solid rgba(148,163,184,.14)}
-nav .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;flex-wrap:wrap;gap:10px}
-.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff;letter-spacing:.02em}
-.brand small{display:block;font-family:monospace;font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:400}
-.links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
-.links a{color:var(--muted);text-decoration:none}
-.links a:hover{color:#fff}
-section{padding:50px 0}
-.kicker{font-family:monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px;line-height:1.15}
-h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:40px 0 14px}
-h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin:24px 0 10px}
-p{color:var(--muted);font-size:15.5px;line-height:1.75;margin-bottom:18px;max-width:780px}
-code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:rgba(56,189,248,.08);padding:2px 6px;border-radius:4px;color:var(--ice)}
-pre{background:rgba(6,9,15,.8);border:1px solid rgba(148,163,184,.14);border-radius:8px;padding:16px;overflow-x:auto;margin:16px 0}
-pre code{background:none;padding:0;font-size:12px;line-height:1.6;color:var(--ink)}
-.card{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:24px;margin-bottom:16px}
-.card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin-bottom:10px}
-.callout{border-left:3px solid var(--emerald);padding:14px 18px;background:rgba(16,185,129,.06);border-radius:0 8px 8px 0;margin:20px 0}
-.callout.crimson{border-left-color:var(--crimson);background:rgba(229,72,77,.06)}
-.callout p{margin-bottom:0;font-size:14px}
-footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--muted);font-size:12px}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
-.foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ice)}
-@media(max-width:900px){nav .bar{padding:14px 20px}.wrap{padding:0 20px}}
+:root{--bg:#06080d;--bg2:#0a0f18;--panel:#0d1219;--panel2:#101723;--line:rgba(255,255,255,.055);--line2:rgba(255,255,255,.10);--ink:#edf2f8;--ink2:#8da2be;--ink3:#55647f;--cyan:#22d3ee;--green:#34d399;--amber:#fbbf24;--red:#f87171;--violet:#a78bfa;--blue:#60a5fa;--glow:0 0 30px rgba(34,211,238,.22);--glowv:0 0 30px rgba(167,139,250,.18)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}body{background:var(--bg);color:var(--ink);font:15px/1.65 "SF Mono",ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;overflow-x:hidden}::selection{background:rgba(34,211,238,.28);color:#fff}a{color:var(--cyan);text-decoration:none}.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+#pre{position:fixed;inset:0;background:var(--bg);z-index:200;display:grid;place-items:center;transition:opacity .7s cubic-bezier(.4,0,.2,1),visibility .7s}#pre.done{opacity:0;visibility:hidden;pointer-events:none}#pre .wrap2{text-align:center}#pre .bar{width:200px;height:2px;background:var(--line2);border-radius:1px;overflow:hidden;margin:0 auto}#pre .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:1px;animation:prefill .9s cubic-bezier(.4,0,.2,1) forwards}#pre .lbl{margin-top:14px;font-size:10.5px;color:var(--ink3);letter-spacing:4px;text-transform:uppercase}@keyframes prefill{to{width:100%}}
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:100;background:linear-gradient(90deg,var(--cyan) 0%,var(--violet) 50%,var(--amber) 100%);box-shadow:0 0 12px rgba(34,211,238,.6);transition:width .08s linear}
+#glow{position:fixed;width:600px;height:600px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(34,211,238,.055) 0%,rgba(167,139,250,.025) 40%,transparent 68%);transform:translate(-50%,-50%);left:50%;top:40%;will-change:left,top;transition:opacity .4s}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;transition:background .3s,box-shadow .3s,backdrop-filter .3s}nav.scrolled{background:rgba(6,8,13,.88);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 4px 24px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.03)}nav .navin{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}.logo{font-size:11.5px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink);line-height:1.3}.logo b{color:var(--cyan);font-weight:800}.logo small{display:block;font-size:9px;letter-spacing:1.8px;color:var(--ink3);font-weight:500;margin-top:3px}.navlinks{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.navlinks a{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink2);font-weight:500;transition:color .2s;position:relative}.navlinks a:hover,.navlinks a.on{color:var(--cyan)}.navlinks a.on::after{content:"";position:absolute;bottom:-6px;left:0;right:0;height:1px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+header.hero{position:relative;overflow:hidden;min-height:70vh;display:flex;align-items:center;padding:110px 0 80px}.hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(1400px 560px at 72% -8%,rgba(34,211,238,.11),transparent 55%),radial-gradient(900px 420px at 8% 108%,rgba(167,139,250,.09),transparent 55%),var(--bg2)}.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.45;background-image:linear-gradient(rgba(28,38,52,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(28,38,52,.5) 1px,transparent 1px);background-size:52px 52px;animation:gridDrift 28s linear infinite;mask-image:radial-gradient(ellipse at 50% 38%,#000 25%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 25%,transparent 78%)}@keyframes gridDrift{to{background-position:52px 52px}}.scan{position:absolute;left:0;right:0;height:140px;z-index:1;pointer-events:none;opacity:.6;background:linear-gradient(180deg,transparent,rgba(34,211,238,.05),transparent);animation:scan 10s linear infinite}@keyframes scan{from{top:-160px}to{top:110%}}
+.eyebrow{font-size:11.5px;letter-spacing:3.5px;color:var(--cyan);text-transform:uppercase;margin-bottom:20px;font-weight:600}.eyebrow::before{content:"▮ ";color:var(--green)}h1{font-size:clamp(28px,4vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.5px;margin:14px 0 16px}h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.4px;margin:40px 0 14px}.sub{color:var(--ink2);margin-bottom:24px;max-width:62ch;font-size:15px;line-height:1.7}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:10px;font-size:13.5px;font-weight:600;letter-spacing:.2px;border:1px solid transparent;cursor:pointer;text-decoration:none;font-family:inherit;transition:transform .15s cubic-bezier(.2,0,.2,1),box-shadow .25s,background .2s,border-color .2s}.btn:active{transform:scale(.97)}.btn.primary{background:var(--cyan);color:#06080d;border-color:var(--cyan)}.btn.primary:hover{box-shadow:var(--glow)}.btn.phone{background:transparent;color:var(--cyan);border-color:rgba(34,211,238,.35)}.btn.phone:hover{border-color:var(--cyan);box-shadow:var(--glow)}.btn.ghost{background:transparent;color:var(--ink2);border-color:var(--line2)}.btn.ghost:hover{border-color:var(--ink2);color:var(--ink)}
+section{padding:88px 0;border-top:1px solid var(--line);position:relative}.sec-k{font-size:11.5px;color:var(--cyan);letter-spacing:3.5px;text-transform:uppercase;margin-bottom:26px;font-weight:600}.sec-k span{color:var(--ink3)}.p{color:var(--ink2);max-width:74ch;margin-bottom:24px;font-size:14.5px;line-height:1.7}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,0,.2,1),transform .9s cubic-bezier(.2,0,.2,1),filter .9s;filter:blur(4px)}.rv.in{opacity:1;transform:translateY(0);filter:blur(0)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:22px;margin-bottom:16px;backdrop-filter:blur(4px)}.card h3{font-size:15px;font-weight:700;margin-bottom:10px;color:var(--ink)}.card p{font-size:13px;color:var(--ink2);line-height:1.6;margin-bottom:10px}code{font-family:monospace;font-size:11.5px;background:rgba(34,211,238,.08);padding:2px 6px;border-radius:4px;color:var(--cyan)}pre{background:rgba(6,8,13,.8);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;margin:16px 0}pre code{background:none;padding:0;font-size:12px;line-height:1.6;color:var(--ink)}
+.callout{border-left:3px solid var(--green);padding:14px 18px;background:rgba(52,211,153,.06);border-radius:0 8px 8px 0;margin:20px 0}.callout p{margin-bottom:0;font-size:13.5px;color:var(--ink2)}.callout.gold{border-left-color:var(--amber);background:rgba(251,191,36,.06)}
+.svc{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:24px;position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,0,.2,1),box-shadow .3s,border-color .3s}.svc:hover{transform:translateY(-8px);box-shadow:0 22px 56px rgba(0,0,0,.4),var(--glow);border-color:var(--line2)}.svc h3{font-size:15px;font-weight:700;margin-bottom:8px;letter-spacing:-.2px}.svc p{font-size:12.5px;color:var(--ink2);margin-bottom:14px;line-height:1.6}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--ink3);font-size:11.5px}.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}.foot a{color:var(--ink3);text-decoration:none}.foot a:hover{color:var(--cyan)}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.01);overflow:hidden;padding:13px 0;white-space:nowrap;position:relative;z-index:3}.ticker .track{display:inline-block;animation:tick 50s linear infinite}.ticker span{font-size:11px;color:var(--ink3);letter-spacing:1.8px;margin-right:28px;text-transform:uppercase;font-weight:500}.ticker span b{color:var(--cyan);font-weight:700}@keyframes tick{to{transform:translateX(-50%)}}
+@media(max-width:900px){.wrap{padding:0 20px}.svcs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="grid" aria-hidden="true"></div>
-<nav>
-  <div class="bar">
-    <a href="/citadel/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
-    <div class="links">
-      <a href="/citadel/">Primary</a>
-      <a href="/citadel/lab/">Lab</a>
-      <a href="/citadel/advisory/">Advisory</a>
-      <a href="/citadel/credentials/">Credentials</a>
-    </div>
-  </div>
-</nav>
+<div id="pre"><div class="wrap2"><div class="bar"><i></i></div><div class="lbl">Loading Cyber</div></div></div>
+<div id="prog"></div><div id="glow"></div>
+<nav><div class="wrap navin">
+<a href="/citadel/" class="logo">DEEPANJAN <b>SAHA</b><small>CAISO · Chief AI Security Architect</small></a>
+<div class="navlinks"><a href="/citadel/">Primary</a><a href="/citadel/ai-security-architecture/">AI Security</a><a href="/citadel/red-team-architecture/">Red Team</a><a href="/citadel/standard/">Standard</a></div>
+</div></nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">CYBERSECURITY ARCHITECTURE — FLAGSHIP HUB</div>
+<h1>Global platform<br/>security</h1>
+<p class="sub">Enterprise cybersecurity architecture for global financial infrastructure: zero-trust identity (SPIFFE/SPIRE), confidential computing, post-quantum cryptography readiness, and compliance alignment across EU CRA, DORA, and NIS2.</p>
+<div class="cta">
+<a href="/citadel/ai-security-architecture/" class="btn primary">AI Security →</a>
+<a href="/citadel/standard/" class="btn ghost">The Standard →</a>
+</div>
+</div>
+</header>
 <section>
-  <div class="wrap">
-    <div class="kicker">CYBERSECURITY ARCHITECTURE — FLAGSHIP HUB</div>
-    <h1>Global platform security</h1>
-    <p>Enterprise cybersecurity architecture for global financial infrastructure: zero-trust identity (SPIFFE/SPIRE), confidential computing, post-quantum cryptography readiness, and compliance alignment across EU CRA, DORA, and NIS2. Every control traceable to a primary source — NIST, ISO, EU Official Journal, or RFC.</p>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <h2>1. Zero-Trust Identity at Scale</h2>
-    <p>SPIFFE/SPIRE workload identity replaces network-perimeter security with cryptographic identity verification. Every workload — container, function, service — receives a short-lived X.509 SVID (SPIFFE Verifiable Identity Document). No static credentials. No shared secrets. No VPN concentrators.</p>
-    <div class="card">
-      <h3>SPIFFE Trust Domain Architecture</h3>
-      <p>A trust domain is a cryptographic namespace. All workloads within a trust domain share a root of trust. Cross-domain federation uses SPIFFE Federation (SPIRE Bundle endpoints). In a global banking platform spanning multiple clusters and clouds, the trust domain is the security boundary — not the network perimeter.</p>
-      <pre><code># SPIRE Server entry — workload registration
-{
+<div class="wrap">
+<div class="sec-k rv">Zero-Trust Identity <span>// SPIFFE/SPIRE</span></div>
+<div class="card rv"><h3>SPIFFE Trust Domain Architecture</h3><p>A trust domain is a cryptographic namespace. All workloads within a trust domain share a root of trust. Every workload — container, function, service — receives a short-lived X.509 SVID. No static credentials. No shared secrets. No VPN concentrators.</p><pre><code>{
   "spiffe_id": "spiffe://mizuho.global/workload/trading-platform",
   "parent_id": "spiffe://mizuho.global/spire/agent/k8s_sat_cluster_prod",
   "ttl": "3600",
-  "selector": "k8s:pod-label:app=trading-platform",
-  "dns_names": ["trading-platform.prod.svc.mizuho.global"]
-}</code></pre>
-    </div>
-    <p>The SVID is presented on every service-to-service call. The receiving workload verifies the SVID chain against the trust bundle. ReBAC (relationship-based access control) via OpenFGA determines whether the caller's identity has the required relationship to the target resource. Identity + relationship = authorization decision. No session tokens. No cached ACLs.</p>
-  </div>
+  "selector": "k8s:pod-label:app=trading-platform"
+}</code></pre></div>
+<p class="rv">The SVID is presented on every service-to-service call. OpenFGA ReBAC determines whether the caller's identity has the required relationship to the target resource. Identity + relationship = authorization decision. No session tokens.</p>
+</div>
 </section>
 <section>
-  <div class="wrap">
-    <h2>2. Confidential Computing</h2>
-    <p>Confidential computing extends the trusted boundary from the network to the CPU enclave. Data in use — the period during which the CPU processes it — is protected by hardware-enforced memory encryption. Intel TDX and AMD SEV-SNP are the two production-grade implementations.</p>
-    <div class="callout gold">
-      <p><strong>Key invariant:</strong> Key material, transaction logic, and AI inference parameters are protected in TEE. The host OS cannot read enclave memory. The hypervisor cannot read enclave memory. The attestation quote — a hardware-signed measurement of the enclave's initial state — is verified before any workload is accepted.</p>
-    </div>
-    <p>For AI inference specifically, the model weights are loaded into enclave memory after attestation. Inference requests are signed with short-lived SVIDs. Results are returned only to attested clients. The model weights never leave the enclave in plaintext form.</p>
-  </div>
+<div class="wrap">
+<div class="sec-k rv">Confidential Computing <span>// TEE ISOLATION</span></div>
+<div class="callout gold rv"><p><strong>Key invariant:</strong> Key material, transaction logic, and AI inference parameters are protected in TEE. The host OS cannot read enclave memory. The attestation quote — a hardware-signed measurement — is verified before any workload is accepted.</p></div>
+<p class="rv">Intel TDX on the inference path. AMD SEV-SNP for the control plane. Key encapsulation via FIPS 203 (ML-KEM) post-quantum key exchange. Model weights loaded into enclave memory after attestation. Results returned only to attested clients.</p>
+</div>
 </section>
 <section>
-  <div class="wrap">
-    <h2>3. Post-Quantum Cryptography Readiness</h2>
-    <p>NIST has standardized three post-quantum cryptography algorithms: ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205). A global banking platform must begin migration now — not when quantum computers break RSA and ECC, but when adversaries begin harvesting encrypted traffic today for decryption tomorrow (harvest-now, decrypt-later).</p>
-    <div class="card">
-      <h3>Migration Roadmap</h3>
-      <p><strong>Phase 1 (now):</strong> Inventory all RSA/ECC keys in scope. Classify by sensitivity and lifetime. Financial messaging keys (SWIFT, ISO 20022) have long lifetimes — highest priority for early migration.</p>
-      <p><strong>Phase 2 (12 months):</strong> Deploy hybrid key exchange (classical + PQC) in TLS 1.3. Test ML-KEM (FIPS 203) for key encapsulation in VPN and API gateway configurations.</p>
-      <p><strong>Phase 3 (24 months):</strong> Full PQC migration for new deployments. Legacy RSA/ECC retained for backward compatibility only. SLH-DSA (FIPS 205) for digital signatures on audit logs and attestation quotes.</p>
-    </div>
-    <p>NIST IR 8547 provides the detailed transition guidance. The architecture maps each cryptographic primitive to its NIST standard and tracks migration status via the conditional DAG release gate.</p>
-  </div>
+<div class="wrap">
+<div class="sec-k rv">Post-Quantum Cryptography <span>// NIST FIPS 203/204/205</span></div>
+<div class="svcs">
+<div class="svc rv"><span class="tag">Phase 1</span><span class="ico">◈</span><h3>Inventory</h3><p>Inventory all RSA/ECC keys in scope. Classify by sensitivity and lifetime. Financial messaging keys have long lifetimes — highest priority for early migration.</p></div>
+<div class="svc rv"><span class="tag">Phase 2</span><span class="ico">⬡</span><h3>Hybrid Deployment</h3><p>Deploy hybrid key exchange (classical + PQC) in TLS 1.3. Test ML-KEM (FIPS 203) for key encapsulation in VPN and API gateway configurations.</p></div>
+<div class="svc rv"><span class="tag">Phase 3</span><span class="ico">⚡</span><h3>Full Migration</h3><p>Full PQC migration for new deployments. Legacy RSA/ECC retained for backward compatibility only. SLH-DSA (FIPS 205) for digital signatures on audit logs.</p></div>
+</div>
+</div>
 </section>
 <section>
-  <div class="wrap">
-    <h2>4. Regulatory Compliance Mapping</h2>
-    <p>Enterprise cybersecurity architecture must satisfy multiple overlapping regulatory frameworks. The architecture below maps controls to four primary frameworks:</p>
-    <div class="card">
-      <h3>EU Cyber Resilience Act (CRA)</h3>
-      <p>Digital products with security implications must meet essential requirements. The conditional DAG provides the technical documentation, vulnerability handling process, and security boundary evidence required by CRA Annex I. The SBOM (Software Bill of Materials) in CycloneDX format satisfies the software composition requirement.</p>
-    </div>
-    <div class="card">
-      <h3>DORA (Digital Operational Resilience Act)</h3>
-      <p>Financial entities must demonstrate operational resilience against ICT disruptions. The architecture provides: (1) incident classification and reporting aligned to DORA Article 19, (2) ICT risk management framework per Article 6, (3) digital operational resilience testing per Article 24. The 12-hour critical triage SLA exceeds DORA's reporting deadlines.</p>
-    </div>
-    <div class="card">
-      <h3>NIS2 Directive</h3>
-      <p>Essential and important entities must implement risk management measures. The conditional DAG release gate, OPA/IaC regression gates, and automated SBOM generation satisfy NIS2 Article 21's security requirements. Incident reporting within 24 hours (early warning) and 72 hours (incident report) is supported by the automated logging and attestation infrastructure.</p>
-    </div>
-    <div class="card">
-      <h3>ISO/IEC 27001</h3>
-      <p>Information security management system (ISMS) controls mapped to Annex A. The architecture provides implementation evidence for: access control (A.9), cryptography (A.10), supplier relationships (A.15), incident management (A.16). Audit-ready documentation generated automatically from the citation registry.</p>
-    </div>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <h2>5. Anti-Glass-House Engineering Discipline</h2>
-    <p>The architecture operates under a strict anti-glass-house posture: the security controls protecting client systems are themselves built with the same rigor. Four principles enforce this:</p>
-    <div class="card">
-      <h3>User-Space Control Plane</h3>
-      <p>All MCP/A2A policy enforcement, network filtering, and attestation logic runs in user space. Zero brittle kernel drivers. Zero kernel modules. If the control plane fails, the system enters a safe state — not a kernel panic.</p>
-    </div>
-    <div class="card">
-      <h3>4-Stage Canary Rollout</h3>
-      <p>Every deployment progresses through 1% → 10% → 50% → 100%. Automated health checks at each stage. Rollback triggered automatically if any metric exceeds threshold. This applies to policy updates, model weight rotations, and infrastructure changes alike.</p>
-    </div>
-    <div class="card">
-      <h3>SBOM + VEX Readiness</h3>
-      <p>CycloneDX SBOM generated at every build. Vulnerability Exploitability eXchange (VEX) statements published within 12 hours of critical CVE disclosure. EU CRA requires 24-hour reporting — this architecture delivers at half that window.</p>
-    </div>
-    <div class="card">
-      <h3>Zero-Tracker Guarantee</h3>
-      <p>No third-party analytics beacons. No CDN-hosted JavaScript. No external font requests. Every dependency is self-hosted or bundled. The site passes strict enterprise Content Security Policy (CSP) inspection with zero violations.</p>
-    </div>
-  </div>
-</section>
-<section style="border-top:1px solid rgba(148,163,184,.14)">
-  <div class="wrap">
-    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-      <a href="/citadel/ai-security-architecture/" class="btn primary">AI Security Architecture →</a>
-      <a href="/citadel/red-team-architecture/" class="btn">Red Team Architecture →</a>
-      <a href="/citadel/standard/" class="btn">The Standard</a>
-    </div>
-  </div>
+<div class="wrap">
+<div class="sec-k rv">Regulatory Compliance <span>// EU CRA / DORA / NIS2</span></div>
+<div class="card rv"><h3>EU Cyber Resilience Act (CRA)</h3><p>Essential requirements for digital products with security implications. Conditional DAG provides technical documentation, vulnerability handling process, and security boundary evidence. CycloneDX SBOM satisfies software composition requirement.</p></div>
+<div class="card rv"><h3>DORA (Digital Operational Resilience Act)</h3><p>Financial entities must demonstrate operational resilience against ICT disruptions. 12-hour critical triage SLA exceeds DORA's reporting deadlines. Incident classification aligned to DORA Article 19.</p></div>
+<div class="card rv"><h3>NIS2 Directive</h3><p>Security requirements for essential and important entities. Conditional DAG release gate, OPA/IaC regression gates, and automated SBOM generation satisfy NIS2 Article 21. Incident reporting within 24 hours supported by automated logging.</p></div>
+</div>
 </section>
 <footer>
-  <div class="wrap foot">
-    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect. CC BY-SA 4.0.</div>
-    <div><a href="/citadel/">Primary</a> · <a href="/citadel/lab/">Lab</a> · <a href="/citadel/standard/">Standard</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
-  </div>
+<div class="wrap foot">
+<div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect. CC BY-SA 4.0.</div>
+<div><a href="/citadel/">Primary</a> · <a href="/citadel/ai-security-architecture/">AI Security</a> · <a href="/citadel/red-team-architecture/">Red Team</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
+</div>
 </footer>
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('pre').classList.add('done'),900)});
+window.addEventListener('scroll',()=>{const s=document.getElementById('prog'),h=document.documentElement.scrollHeight-window.innerHeight,p=window.scrollY/h*100;s.style.width=p+'%';document.querySelector('nav').classList.toggle('scrolled',window.scrollY>60)});
+document.addEventListener('mousemove',e=>{const g=document.getElementById('glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+const rv=document.querySelectorAll('.rv');const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const d=e.target.dataset.delay||0;setTimeout(()=>e.target.classList.add('in'),d*180);io.unobserve(e.target)}})},{threshold:.15});rv.forEach(el=>io.observe(el));
+</script>
 </body>
 </html>

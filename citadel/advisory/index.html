@@ -1,130 +1,98 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://drdeepanjansaha.github.io/citadel/advisory/" />
 <title>Advisory — Engagement Structure | Dr. Deepanjan Saha</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#06090F;--glass:rgba(18,25,41,.8);--ink:#E2E8F0;--muted:#94A3B8;--ice:#38BDF8;--emerald:#10B981;--gold:#D4AF37;--crimson:#E5484D}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.7;overflow-x:hidden}
-.grid{position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:60px 60px;z-index:0}
-.wrap{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,9,15,.7);border-bottom:1px solid rgba(148,163,184,.14)}
-nav .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;flex-wrap:wrap;gap:10px}
-.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff;letter-spacing:.02em}
-.brand small{display:block;font-family:monospace;font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:400}
-.links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
-.links a{color:var(--muted);text-decoration:none}
-.links a:hover{color:#fff}
-section{padding:50px 0}
-.kicker{font-family:monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,48px);color:#fff;margin:14px 0 20px;line-height:1.15}
-h2{font-family:'Space Grotesk',sans-serif;font-size:22px;color:#fff;margin:40px 0 14px}
-h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin:24px 0 10px}
-p{color:var(--muted);font-size:15.5px;line-height:1.75;margin-bottom:18px;max-width:780px}
-.card{background:var(--glass);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:24px;margin-bottom:16px}
-.card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin-bottom:10px}
-.callout{border-left:3px solid var(--emerald);padding:14px 18px;background:rgba(16,185,129,.06);border-radius:0 8px 8px 0;margin:20px 0}
-.callout p{margin-bottom:0;font-size:14px}
-.btn{display:inline-block;font-family:monospace;font-size:12px;letter-spacing:.06em;padding:11px 18px;border-radius:8px;border:1px solid rgba(148,163,184,.25);color:var(--ink);text-decoration:none;margin-right:10px;margin-bottom:10px}
-.btn.primary{background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(16,185,129,.15));border-color:rgba(56,189,248,.4);color:#fff}
-footer{border-top:1px solid rgba(148,163,184,.14);padding:30px 0;color:var(--muted);font-size:12px}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
-.foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ice)}
-@media(max-width:900px){nav .bar{padding:14px 20px}.wrap{padding:0 20px}}
+:root{--bg:#06080d;--bg2:#0a0f18;--panel:#0d1219;--panel2:#101723;--line:rgba(255,255,255,.055);--line2:rgba(255,255,255,.10);--ink:#edf2f8;--ink2:#8da2be;--ink3:#55647f;--cyan:#22d3ee;--green:#34d399;--amber:#fbbf24;--red:#f87171;--violet:#a78bfa;--blue:#60a5fa;--glow:0 0 30px rgba(34,211,238,.22);--glowv:0 0 30px rgba(167,139,250,.18)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}body{background:var(--bg);color:var(--ink);font:15px/1.65 "SF Mono",ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;overflow-x:hidden}::selection{background:rgba(34,211,238,.28);color:#fff}a{color:var(--cyan);text-decoration:none}.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+#pre{position:fixed;inset:0;background:var(--bg);z-index:200;display:grid;place-items:center;transition:opacity .7s cubic-bezier(.4,0,.2,1),visibility .7s}#pre.done{opacity:0;visibility:hidden;pointer-events:none}#pre .wrap2{text-align:center}#pre .bar{width:200px;height:2px;background:var(--line2);border-radius:1px;overflow:hidden;margin:0 auto}#pre .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:1px;animation:prefill .9s cubic-bezier(.4,0,.2,1) forwards}#pre .lbl{margin-top:14px;font-size:10.5px;color:var(--ink3);letter-spacing:4px;text-transform:uppercase}@keyframes prefill{to{width:100%}}
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:100;background:linear-gradient(90deg,var(--cyan) 0%,var(--violet) 50%,var(--amber) 100%);box-shadow:0 0 12px rgba(34,211,238,.6);transition:width .08s linear}
+#glow{position:fixed;width:600px;height:600px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(34,211,238,.055) 0%,rgba(167,139,250,.025) 40%,transparent 68%);transform:translate(-50%,-50%);left:50%;top:40%;will-change:left,top;transition:opacity .4s}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;transition:background .3s,box-shadow .3s,backdrop-filter .3s}nav.scrolled{background:rgba(6,8,13,.88);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 4px 24px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.03)}nav .navin{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}.logo{font-size:11.5px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink);line-height:1.3}.logo b{color:var(--cyan);font-weight:800}.logo small{display:block;font-size:9px;letter-spacing:1.8px;color:var(--ink3);font-weight:500;margin-top:3px}.navlinks{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.navlinks a{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink2);font-weight:500;transition:color .2s;position:relative}.navlinks a:hover,.navlinks a.on{color:var(--cyan)}.navlinks a.on::after{content:"";position:absolute;bottom:-6px;left:0;right:0;height:1px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+header.hero{position:relative;overflow:hidden;min-height:70vh;display:flex;align-items:center;padding:110px 0 80px}.hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(1400px 560px at 72% -8%,rgba(34,211,238,.11),transparent 55%),radial-gradient(900px 420px at 8% 108%,rgba(167,139,250,.09),transparent 55%),var(--bg2)}.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.45;background-image:linear-gradient(rgba(28,38,52,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(28,38,52,.5) 1px,transparent 1px);background-size:52px 52px;animation:gridDrift 28s linear infinite;mask-image:radial-gradient(ellipse at 50% 38%,#000 25%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 25%,transparent 78%)}@keyframes gridDrift{to{background-position:52px 52px}}.scan{position:absolute;left:0;right:0;height:140px;z-index:1;pointer-events:none;opacity:.6;background:linear-gradient(180deg,transparent,rgba(34,211,238,.05),transparent);animation:scan 10s linear infinite}@keyframes scan{from{top:-160px}to{top:110%}}
+.eyebrow{font-size:11.5px;letter-spacing:3.5px;color:var(--cyan);text-transform:uppercase;margin-bottom:20px;font-weight:600}.eyebrow::before{content:"▮ ";color:var(--green)}h1{font-size:clamp(28px,4vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.5px;margin:14px 0 16px}.sub{color:var(--ink2);margin-bottom:24px;max-width:62ch;font-size:15px;line-height:1.7}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:10px;font-size:13.5px;font-weight:600;letter-spacing:.2px;border:1px solid transparent;cursor:pointer;text-decoration:none;font-family:inherit;transition:transform .15s cubic-bezier(.2,0,.2,1),box-shadow .25s,background .2s,border-color .2s}.btn:active{transform:scale(.97)}.btn.primary{background:var(--cyan);color:#06080d;border-color:var(--cyan)}.btn.primary:hover{box-shadow:var(--glow)}.btn.phone{background:transparent;color:var(--cyan);border-color:rgba(34,211,238,.35)}.btn.phone:hover{border-color:var(--cyan);box-shadow:var(--glow)}.btn.ghost{background:transparent;color:var(--ink2);border-color:var(--line2)}.btn.ghost:hover{border-color:var(--ink2);color:var(--ink)}
+section{padding:88px 0;border-top:1px solid var(--line);position:relative}.sec-k{font-size:11.5px;color:var(--cyan);letter-spacing:3.5px;text-transform:uppercase;margin-bottom:26px;font-weight:600}.sec-k span{color:var(--ink3)}.p{color:var(--ink2);max-width:74ch;margin-bottom:24px;font-size:14.5px;line-height:1.7}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,0,.2,1),transform .9s cubic-bezier(.2,0,.2,1),filter .9s;filter:blur(4px)}.rv.in{opacity:1;transform:translateY(0);filter:blur(0)}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:22px;margin-bottom:16px;backdrop-filter:blur(4px)}.card h3{font-size:15px;font-weight:700;margin-bottom:10px;color:var(--ink)}.card p{font-size:13px;color:var(--ink2);line-height:1.6;margin-bottom:10px}
+.svc{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:24px;position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,0,.2,1),box-shadow .3s,border-color .3s}.svc:hover{transform:translateY(-8px);box-shadow:0 22px 56px rgba(0,0,0,.4),var(--glow);border-color:var(--line2)}.svc h3{font-size:15px;font-weight:700;margin-bottom:8px;letter-spacing:-.2px}.svc p{font-size:12.5px;color:var(--ink2);margin-bottom:14px;line-height:1.6}.svc ul{list-style:none;font-size:12px;color:var(--ink2)}.svc li{padding:3.5px 0 3.5px 16px;position:relative;line-height:1.5}.svc li::before{content:"›";position:absolute;left:3px;color:var(--cyan);font-weight:700}.svc .tag{position:absolute;top:14px;right:14px;font-size:9.5px;letter-spacing:1.2px;color:var(--ink3);border:1px solid var(--line2);padding:3px 9px;border-radius:12px;font-weight:600;text-transform:uppercase}
+.callout{border-left:3px solid var(--amber);padding:14px 18px;background:rgba(251,191,36,.06);border-radius:0 8px 8px 0;margin:20px 0}.callout p{margin-bottom:0;font-size:13.5px;color:var(--ink2)}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px)}.gate{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:15px;position:relative;opacity:.45;transition:all .5s cubic-bezier(.2,0,.2,1);backdrop-filter:blur(4px)}.gate.lit{opacity:1;transform:translateY(-8px);box-shadow:0 12px 36px rgba(0,0,0,.25);border-color:var(--line2)}.gate .gn{font-size:10.5px;color:var(--cyan);letter-spacing:1.2px;font-weight:700}.gate .gt{font-size:12.5px;font-weight:700;margin:7px 0 5px;color:var(--ink)}.gate .gd{font-size:11.5px;color:var(--ink3);line-height:1.45}.gate::after{content:"PENDING";position:absolute;bottom:11px;right:12px;font-size:8.5px;color:var(--ink3);border:1px solid var(--line2);border-radius:10px;padding:2px 8px;letter-spacing:.8px;font-weight:700}.gate.lit::after{content:"PASS";color:var(--green);border-color:rgba(52,211,153,.4)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--ink3);font-size:11.5px}.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}.foot a{color:var(--ink3);text-decoration:none}.foot a:hover{color:var(--cyan)}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.01);overflow:hidden;padding:13px 0;white-space:nowrap;position:relative;z-index:3}.ticker .track{display:inline-block;animation:tick 50s linear infinite}.ticker:hover .track{animation-play-state:paused}.ticker span{font-size:11px;color:var(--ink3);letter-spacing:1.8px;margin-right:28px;text-transform:uppercase;font-weight:500}.ticker span b{color:var(--cyan);font-weight:700}@keyframes tick{to{transform:translateX(-50%)}}
+@media(max-width:900px){.wrap{padding:0 20px}.svcs{grid-template-columns:1fr}.gates{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<div class="grid" aria-hidden="true"></div>
-<nav>
-  <div class="bar">
-    <a href="/citadel/" class="brand">DEEPANJAN SAHA<small>CHIEF CYBERSECURITY ARCHITECT</small></a>
-    <div class="links">
-      <a href="/citadel/">Primary</a>
-      <a href="/citadel/lab/">Lab</a>
-      <a href="/citadel/tools/">Tools</a>
-      <a href="/citadel/credentials/">Credentials</a>
-    </div>
-  </div>
-</nav>
+<div id="pre"><div class="wrap2"><div class="bar"><i></i></div><div class="lbl">Loading Advisory</div></div></div>
+<div id="prog"></div><div id="glow"></div>
+<nav><div class="wrap navin">
+<a href="/citadel/" class="logo">DEEPANJAN <b>SAHA</b><small>CAISO · Chief AI Security Architect</small></a>
+<div class="navlinks"><a href="/citadel/">Primary</a><a href="/citadel/lab/">Lab</a><a href="/citadel/standard/">Standard</a><a href="/citadel/credentials/">Credentials</a></div>
+</div></nav>
+<header class="hero">
+<div class="wrap">
+<div class="eyebrow">ADVISORY — TWO-SPEED CASH ENGINE</div>
+<h1>Engagement structure</h1>
+<p class="sub">Two-speed advisory practice designed to collapse legal and technical review timelines. Track A delivers 14–30 day PE/VC diligence sprints. Track B delivers three enterprise tiers with zero hourly billing. Non-binding scope. Email-only engagement initiation.</p>
+<div class="cta">
+<a href="mailto:advisory@deepanjansaha.com" class="btn primary">advisory@deepanjansaha.com</a>
+<a href="/citadel/standard/" class="btn ghost">The Standard →</a>
+</div>
+</div>
+</header>
 <section>
-  <div class="wrap">
-    <div class="kicker">ADVISORY — TWO-SPEED CASH ENGINE</div>
-    <h1>Engagement structure</h1>
-    <p>Two-speed advisory practice designed to collapse legal and technical review timelines. Track A delivers 14–30 day PE/VC diligence sprints. Track B delivers three enterprise tiers with zero hourly billing. Non-binding scope. Email-only engagement initiation.</p>
-    <div class="callout">
-      <p><strong>No LinkedIn DM. No WhatsApp. No "book a free call" calendar links.</strong> Enterprise inquiries arrive via advisory@deepanjansaha.com with a structured executive brief. Response within 24 hours.</p>
-    </div>
-  </div>
+<div class="wrap">
+<div class="sec-k rv">Track A — Fast-Cash Velocity <span>// 14–30 DAYS</span></div>
+<div class="svcs">
+<div class="svc rv"><span class="tag">14–30 Days</span><span class="ico">◈</span><h3>PE / VC Technical & AI-Security Due Diligence Sprint</h3><p>Targeted technical diligence for security claims in AI infrastructure, agentic systems, and zero-trust architecture. Fits within standard PE/VC acquisition timelines — not add weeks to it.</p><ul><li>Architecture review vs. published claims</li><li>Threat-model delta analysis</li><li>Citation verification</li><li>Residual-risk estimate (conditional DAG)</li><li>12–18 page board-ready memorandum</li></ul></div>
+<div class="svc rv"><span class="tag">14 Days</span><span class="ico">⬡</span><h3>Executive Red-Team Architecture Diagnostic</h3><p>Focused red-team assessment of the executive's understanding of their own architecture. Structural audit of security assumptions — not a penetration test.</p><ul><li>Assumption gap identification</li><li>Annotated architecture diagram</li><li>OPA policy templates</li><li>8–10 page executive briefing</li></ul></div>
+</div>
+</div>
 </section>
 <section>
-  <div class="wrap">
-    <div class="kicker">TRACK A — FAST-CASH VELOCITY</div>
-    <div class="card">
-      <h3>PE / VC Pre-Acquisition Technical & AI-Security Due Diligence Sprint — 14–30 Days</h3>
-      <p>Targeted technical diligence for security claims in AI infrastructure, agentic systems, and zero-trust architecture. The sprint is designed to fit within a standard PE/VC acquisition timeline — not add weeks to it.</p>
-      <p><strong style="color:var(--ink)">Scope:</strong> Architecture review against published security claims, threat-model delta analysis, citation verification of technical assertions, residual-risk estimate using the conditional attack-path DAG model.</p>
-      <p><strong style="color:var(--ink)">Deliverable:</strong> 12–18 page board-ready memorandum with citation-backed findings. Non-binding. No vendor relationship. No compensation tied to deal outcome.</p>
-      <p><strong style="color:var(--ink)">Why this exists:</strong> Most PE/VC technical diligence relies on vendor-supplied slideware. This sprint replaces slideware with measured residual risk. The conditional DAG provides a quantity — not a qualitative rating — that the investment committee can compare across deals.</p>
-    </div>
-    <div class="card">
-      <h3>Executive Red-Team Architecture Diagnostic — 14 Days</h3>
-      <p>Focused red-team assessment of the executive's understanding of their own architecture. Not a penetration test — a structural audit of security assumptions. Identifies where the executive's mental model diverges from the actual attack surface.</p>
-      <p><strong style="color:var(--ink)">Deliverable:</strong> Executive briefing (8–10 pages) with annotated architecture diagram showing assumption gaps, recommended containment controls, and OPA policy templates.</p>
-    </div>
-  </div>
+<div class="wrap">
+<div class="sec-k rv">Track B — Enterprise Raiffa 3-Option Tiers <span>// ZERO HOURLY BILLING</span></div>
+<p class="rv">Named after Howard Raiffa's three-option proposal framework — three distinct value propositions, not a single negotiable scope. Fixed-scope deliverables. Zero hourly billing.</p>
+<div class="svcs">
+<div class="svc rv"><span class="tag">4–6 Weeks</span><span class="ico">◈</span><h3>Tier 1: Containment Architecture Diagnostic & Board Risk Blueprint</h3><p>Full-stack containment review of enterprise AI and cybersecurity architecture. Board-ready risk blueprint with quantified residual risk mapped to OWASP, ATT&CK, ATLAS, and NIST AI RMF.</p></div>
+<div class="svc rv"><span class="tag">8–12 Weeks</span><span class="ico">⬡</span><h3>Tier 2: Production Control-Plane & CI/CD Hardening Deployment</h3><p>Hands-on deployment: MCP/A2A policy gates, SPIFFE/SPIRE workload identity, OPA/IaC regression gates, automated SBOM generation. Blueprint to production code.</p></div>
+<div class="svc rv"><span class="tag">Ongoing</span><span class="ico">⚡</span><h3>Tier 3: Embedded Forward-Deployed Principal Architect Retainer</h3><p>Continuous containment governance. Quarterly release-gate reviews with DAG residual-risk tracking. 24-hour critical advisory response SLA. Board-level reporting cadence.</p></div>
+</div>
+</div>
 </section>
 <section>
-  <div class="wrap">
-    <div class="kicker">TRACK B — ENTERPRISE RAIFFA 3-OPTION TIERS</div>
-    <p>Named after Howard Raiffa's three-option proposal framework — designed to compress the enterprise sales cycle by presenting three distinct value propositions rather than a single negotiable scope. Zero hourly billing. Fixed-scope deliverables.</p>
-    <div class="card">
-      <h3>Tier 1: Containment Architecture Diagnostic & Board Risk Blueprint — 4–6 Weeks</h3>
-      <p>Full-stack containment review of the enterprise AI and cybersecurity architecture. Produces a board-ready risk blueprint with quantified residual risk for each attack surface, mapped to OWASP LLM Top 10, MITRE ATT&CK, MITRE ATLAS, and NIST AI RMF.</p>
-      <p><strong style="color:var(--ink)">Deliverables:</strong> (1) Attack-surface inventory with conditional DAG risk scores, (2) Board presentation deck (20 slides, citation-backed), (3) OPA/IaC regression gate templates for CI/CD integration, (4) 90-day implementation roadmap.</p>
-    </div>
-    <div class="card">
-      <h3>Tier 2: Production Control-Plane & CI/CD Hardening Deployment — 8–12 Weeks</h3>
-      <p>Hands-on deployment of the containment architecture: MCP/A2A policy gates, SPIFFE/SPIRE workload identity, OPA/IaC regression gates, and automated SBOM generation. The architecture moves from blueprint to production code.</p>
-      <p><strong style="color:var(--ink)">Deliverables:</strong> (1) Deployed policy gate infrastructure, (2) CI/CD pipeline with automated regression gates, (3) CycloneDX SBOM + VEX automation, (4) Knowledge transfer sessions for client engineering team, (5) 30-day post-deployment support window.</p>
-    </div>
-    <div class="card">
-      <h3>Tier 3: Embedded Forward-Deployed Principal Architect Retainer — Ongoing</h3>
-      <p>Continuous containment governance for enterprises with evolving AI platforms. The principal architect operates as an embedded extension of the client's security leadership — participating in architecture reviews, release gates, and incident response.</p>
-      <p><strong style="color:var(--ink)">Deliverables:</strong> (1) Quarterly release-gate reviews with DAG residual-risk tracking, (2) Monthly threat-model delta updates, (3) Citation-registry maintenance for all technical claims, (4) 24-hour critical advisory response SLA, (5) Board-level reporting cadence aligned to security committee meetings.</p>
-    </div>
-  </div>
+<div class="wrap">
+<div class="sec-k rv">IP & Engagement Terms <span>// BACKGROUND VS. FOREGROUND</span></div>
+<div class="card rv"><h3>Background IP</h3><p>The conditional attack-path DAG model, MCP policy gate framework, and OPA/IaC regression patterns are background IP — retained 100% by the engagement entity. Licensed Apache-2.0 (code) and CC BY-SA 4.0 (architecture specs).</p></div>
+<div class="card rv"><h3>Foreground Deliverable</h3><p>Perpetual, royalty-free, internal usage rights to all deliverables produced during the engagement. Client owns the foreground. No lock-in. No licensing fees post-engagement.</p></div>
+<div class="callout rv"><p><strong>Non-Reliance Disclaimer:</strong> All advisory outputs are architectural simulations and design validations, not security audits or compliance certifications. Engagement scope is non-binding unless executed via signed agreement. Any claim without a primary source is flagged and omitted.</p></div>
+</div>
 </section>
 <section>
-  <div class="wrap">
-    <div class="kicker">IP & ENGAGEMENT TERMS</div>
-    <div class="card">
-      <h3>Background IP vs. Foreground Deliverable</h3>
-      <p>The conditional attack-path DAG model, MCP policy gate framework, and OPA/IaC regression patterns are background IP — retained 100% by the engagement entity. The client receives perpetual, royalty-free internal usage rights to all foreground deliverables: OPA policies, IaC templates, architecture diagrams, and risk memos produced during the engagement.</p>
-      <p>This structure preserves the core containment engines as reusable assets while granting clients full operational value from the engagement output. No lock-in. No licensing fees post-engagement.</p>
-    </div>
-    <div class="card">
-      <h3>Non-Reliance Disclaimer</h3>
-      <p>All advisory outputs are architectural simulations and design validations, not security audits, penetration tests, or compliance certifications. Engagement scope is non-binding unless executed via signed agreement. Technical assertions are citation-backed; any claim without a primary source is flagged in the VERIFICATION_REQUIRED registry and omitted from deliverables.</p>
-    </div>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="kicker">CONTACT</div>
-    <p>All enterprise inquiries via email only. Structured executive brief preferred — one page covering: (1) organization and sector, (2) AI/security architecture in scope, (3) desired engagement track (A or B), (4) timeline constraints.</p>
-    <a href="mailto:advisory@deepanjansaha.com" class="btn primary">advisory@deepanjansaha.com</a>
-    <p style="margin-top:16px">Response within 24 hours. No LinkedIn DM. No WhatsApp. No calendar booking links. The email channel is the engagement channel.</p>
-  </div>
+<div class="wrap">
+<div class="sec-k rv">Contact <span>// EMAIL ONLY</span></div>
+<p class="rv">All enterprise inquiries via email only. Structured executive brief preferred — one page covering: (1) organization and sector, (2) AI/security architecture in scope, (3) desired engagement track (A or B), (4) timeline constraints.</p>
+<div class="cta rv">
+<a href="mailto:advisory@deepanjansaha.com" class="btn primary">advisory@deepanjansaha.com</a>
+</div>
+<p class="rv" style="margin-top:16px;font-size:12px;color:var(--ink3)">No LinkedIn DM. No WhatsApp. No calendar booking links. Email only — the same channel the engagement scope arrives on. Response within 24 hours.</p>
+</div>
 </section>
 <footer>
-  <div class="wrap foot">
-    <div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect. Entity: cybersecurity/AI-security executive (Mizuho Global Services). Advisory scope independent of Mizuho employment.</div>
-    <div><a href="/citadel/">Primary</a> · <a href="/citadel/lab/">Lab</a> · <a href="/citadel/credentials/">Credentials</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
-  </div>
+<div class="wrap foot">
+<div>© 2025 Dr. Deepanjan Saha — Chief Cybersecurity Architect. Entity: cybersecurity/AI-security executive (Mizuho Global Services).</div>
+<div><a href="/citadel/">Primary</a> · <a href="/citadel/lab/">Lab</a> · <a href="/citadel/credentials/">Credentials</a> · <a href="mailto:advisory@deepanjansaha.com">advisory@deepanjansaha.com</a></div>
+</div>
 </footer>
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('pre').classList.add('done'),900)});
+window.addEventListener('scroll',()=>{const s=document.getElementById('prog'),h=document.documentElement.scrollHeight-window.innerHeight,p=window.scrollY/h*100;s.style.width=p+'%';document.querySelector('nav').classList.toggle('scrolled',window.scrollY>60)});
+document.addEventListener('mousemove',e=>{const g=document.getElementById('glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+const rv=document.querySelectorAll('.rv');const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const d=e.target.dataset.delay||0;setTimeout(()=>e.target.classList.add('in'),d*180);io.unobserve(e.target)}})},{threshold:.15});rv.forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
