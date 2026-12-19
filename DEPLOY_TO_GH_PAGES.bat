@@ -3,6 +3,9 @@ setlocal EnableExtensions EnableDelayedExpansion
 title APEX-AUTO v6.0 -- Deploy to GitHub Pages
 cd /d "%~dp0"
 
+:: Suppress LF/CRLF warnings
+git config core.autocrlf true >nul 2>&1
+
 :: ============================================================================
 :: CONFIGURATION
 :: ============================================================================
@@ -194,6 +197,21 @@ if /i not "%DEPLOY_MODE%"=="LIVE" (
 echo [OK] Target: %CHG_BRANCH%
 
 :: ============================================================================
+:: PRE-COMMIT CLEANUP: .gitignore must be written BEFORE git add -A
+:: ============================================================================
+echo [CLEAN] Updating .gitignore to exclude temp files ...
+powershell -NoProfile -Command ^
+ "$ig = '.gitignore';" ^
+ "$entries = @('_apex_l2.ps1', '_apex_sitemap.ps1', '_commit_msg.txt', '_site/', '__pycache__/', '*.pyc', '.apex_backups/', 'APEX_DR_BACKUPS/', 'CHG_*.bat', 'EMERGENCY_ROLLBACK.bat');" ^
+ "if (-not (Test-Path $ig)) { '# APEX Auto-Generated' | Out-File $ig };" ^
+ "$existing = Get-Content $ig -ErrorAction SilentlyContinue;" ^
+ "foreach ($e in $entries) { if ($existing -notcontains $e) { Add-Content $ig $e } };" ^
+ "Write-Host '[CLEAN] .gitignore updated.'"
+
+:: Remove previously-tracked temp files from index (ignore if not in index)
+powershell -NoProfile -Command "git rm --cached --ignore-unmatch _apex_l2.ps1 _apex_sitemap.ps1 _commit_msg.txt >nul 2>&1; Write-Host '[CLEAN] Temp files removed from index.'"
+
+:: ============================================================================
 :: COMMIT
 :: ============================================================================
 echo.
@@ -219,7 +237,7 @@ echo [OK] Committed.
 
 :: Update change log with commit hash
 for /f "delims=" %%h in ('git rev-parse --short HEAD') do set "COMMIT_HASH=%%h"
-powershell -NoProfile -Command "(Get-Content APEX_CHANGE_LOG.md) -replace 'in-progress', '%COMMIT_HASH%' | Set-Content APEX_CHANGE_LOG.md"
+powershell -NoProfile -Command "(Get-Content APEX_CHANGE_LOG.md -ErrorAction SilentlyContinue) -replace 'in-progress', '%COMMIT_HASH%' | Set-Content APEX_CHANGE_LOG.md" 2>nul
 git add APEX_CHANGE_LOG.md
 git commit -m "chore(apex): update change log %TS%" --quiet 2>nul || true
 
@@ -229,9 +247,9 @@ git commit -m "chore(apex): update change log %TS%" --quiet 2>nul || true
 echo.
 echo [DEPLOY] Pushing %CHG_BRANCH% to origin ...
 if /i "%DEPLOY_MODE%"=="LIVE" (
-    git push origin HEAD:%MAIN%
+    git push origin HEAD:%MAIN% >nul 2>&1
 ) else (
-    git push -u origin "%CHG_BRANCH%"
+    git push -u origin "%CHG_BRANCH%" >nul 2>&1
 )
 if errorlevel 1 (
     echo [FATAL] Push failed.
