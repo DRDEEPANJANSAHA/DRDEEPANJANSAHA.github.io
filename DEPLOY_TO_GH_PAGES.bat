@@ -29,7 +29,7 @@ if errorlevel 1 (
 )
 echo [OK] Git repository detected.
 
-for /f "delims=" %%r in ('git remote -v 2^>^&1 ^| findstr /i "fetch"') do set "REMOTE_LINE=%%r"
+for /f "delims=" %%r in ('git remote -v ^| findstr /i "fetch" 2^>^&1') do set "REMOTE_LINE=%%r"
 echo [INFO] Remote: %REMOTE_LINE%
 
 git show-ref --verify --quiet refs/heads/main
@@ -63,7 +63,7 @@ git tag "%DR_TAG%" HEAD 2>nul
 if errorlevel 1 (
     for /f %%r in ('powershell -NoProfile -Command "[guid]::NewGuid().ToString().Substring(0,8)"') do set "SUFFIX=%%r"
     set "DR_TAG=dr-before-%TS%-!SUFFIX!"
-    git tag "!DR_TAG%" HEAD
+    git tag "!DR_TAG!" HEAD
 )
 echo [DR] Tag: %DR_TAG%
 
@@ -90,19 +90,19 @@ powershell -NoProfile -Command ^
 echo [DR] Backup complete.
 
 :: ============================================================================
-:: PRE-COMMIT CLEANUP: .gitignore must be written BEFORE git add -A
+:: PRE-COMMIT CLEANUP: .gitignore BEFORE git add -A
 :: ============================================================================
 echo [CLEAN] Updating .gitignore to exclude temp files ...
 powershell -NoProfile -Command ^
  "$ig = '.gitignore';" ^
- "$entries = @('_apex_l2.ps1', '_apex_sitemap.ps1', '_commit_msg.txt', '_site/', '__pycache__/', '*.pyc', '.apex_backups/', 'APEX_DR_BACKUPS/', 'CHG_*.bat', 'EMERGENCY_ROLLBACK.bat');" ^
+ "$entries = @('_apex_l2.ps1', '_apex_sitemap.ps1', '_commit_msg.txt', '_apex_smoke.ps1', '_site/', '__pycache__/', '*.pyc', '.apex_backups/', 'APEX_DR_BACKUPS/', 'CHG_*.bat', 'EMERGENCY_ROLLBACK.bat');" ^
  "if (-not (Test-Path $ig)) { Set-Content -Path $ig -Value '# APEX Auto-Generated' };" ^
  "$existing = Get-Content $ig -ErrorAction SilentlyContinue;" ^
  "foreach ($e in $entries) { if ($existing -notcontains $e) { Add-Content $ig $e } };" ^
  "Write-Host '[CLEAN] .gitignore updated.'"
 
-:: Remove previously-tracked temp files from index (run as native cmd, not inside PowerShell)
-git rm --cached --ignore-unmatch _apex_l2.ps1 _apex_sitemap.ps1 _commit_msg.txt
+:: Remove previously-tracked temp files (native cmd, no redirection inside PowerShell)
+git rm --cached --ignore-unmatch _apex_l2.ps1 _apex_sitemap.ps1 _commit_msg.txt _apex_smoke.ps1 2>nul
 echo [CLEAN] Temp files removed from index.
 
 :: ============================================================================
@@ -235,7 +235,7 @@ echo [OK] Committed.
 
 :: Update change log with commit hash
 for /f "delims=" %%h in ('git rev-parse --short HEAD') do set "COMMIT_HASH=%%h"
-powershell -NoProfile -Command "(Get-Content APEX_CHANGE_LOG.md -ErrorAction SilentlyContinue) -replace 'in-progress', '%COMMIT_HASH%' | Set-Content APEX_CHANGE_LOG.md" 2>nul
+powershell -NoProfile -Command "(Get-Content APEX_CHANGE_LOG.md -ErrorAction SilentlyContinue) -replace 'in-progress', '%COMMIT_HASH%' | Set-Content APEX_CHANGE_LOG.md"
 git add APEX_CHANGE_LOG.md
 git commit -m "chore(apex): update change log %TS%" --quiet 2>nul || true
 
@@ -258,7 +258,7 @@ if errorlevel 1 (
 echo [OK] Pushed.
 
 :: ============================================================================
-:: LIVE SMOKE TEST (LIVE MODE ONLY)
+:: LIVE SMOKE TEST -- uses temp .ps1 file so ? wildcard never hits cmd.exe
 :: ============================================================================
 if /i "%DEPLOY_MODE%"=="LIVE" (
     echo.
@@ -279,7 +279,7 @@ if /i "%DEPLOY_MODE%"=="LIVE" (
     if errorlevel 1 (
         echo [SMOKE] Auto-rolling back ...
         git revert --no-edit HEAD 2>nul || git revert -m 1 --no-edit HEAD
-        git push origin %MAIN%
+        git push origin %MAIN% 2>nul
         echo [FATAL] Smoke test failed. Rolled back to previous version.
         echo [DR] Restore: git checkout %CURRENT_BRANCH% ^& git reset --hard %DR_TAG%
         pause
