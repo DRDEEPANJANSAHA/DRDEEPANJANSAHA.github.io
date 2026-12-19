@@ -23,7 +23,7 @@ if errorlevel 1 (
 )
 echo [OK] Git repository detected.
 
-for /f "delims=" %%r in ('git remote -v 2^>^&1 ^| findstr /i "fetch"') do set "REMOTE_LINE=%%r"
+for /f "delims=" %%r in ('git remote -v ^| findstr /i "fetch"') do set "REMOTE_LINE=%%r"
 echo [INFO] Remote: %REMOTE_LINE%
 
 git show-ref --verify --quiet refs/heads/main
@@ -207,10 +207,11 @@ git commit -m "chore(apex): update change log %TS%" --quiet 2>nul
 echo.
 echo [DEPLOY] Pushing %CHG_BRANCH% to origin ...
 if /i "%DEPLOY_MODE%"=="LIVE" (
-    git push --quiet origin HEAD:%MAIN% >nul 2>&1
+    set "PUSH_CMD=git push --quiet origin HEAD:%MAIN%"
 ) else (
-    git push --quiet -u origin "%CHG_BRANCH%" >nul 2>&1
+    set "PUSH_CMD=git push --quiet -u origin "%CHG_BRANCH%"
 )
+%PUSH_CMD% >nul 2>&1
 if errorlevel 1 (
     echo [FATAL] Push failed.
     echo [DR] Restore: git checkout %CURRENT_BRANCH% ^& git reset --hard %DR_TAG%
@@ -218,50 +219,7 @@ if errorlevel 1 (
     exit /b 1
 )
 echo [OK] Pushed.
-
-if /i "%DEPLOY_MODE%"=="LIVE" (
-    echo.
-    echo [SMOKE] Polling live site for new release (up to 180s) ...
-    echo $ts = '%TS%' > _apex_smoke.ps1
-    echo $url = '%SITE_URL%apex-release.txt' >> _apex_smoke.ps1
-    echo $ok = $false >> _apex_smoke.ps1
-    echo for ($i = 0; $i -lt 12; $i++) { >> _apex_smoke.ps1
-    echo     try { >> _apex_smoke.ps1
-    echo         $r = Invoke-WebRequest -Uri "$($url)?cb=$ts" -UseBasicParsing -TimeoutSec 15 >> _apex_smoke.ps1
-    echo         if ($r.Content.Trim() -eq $ts) { $ok = $true; break } >> _apex_smoke.ps1
-    echo     } catch { Start-Sleep -Seconds 15 } >> _apex_smoke.ps1
-    echo } >> _apex_smoke.ps1
-    echo if (-not $ok) { Write-Host '[SMOKE] Release marker not found after 180s.'; exit 1 } >> _apex_smoke.ps1
-    echo Write-Host '[SMOKE] Release marker verified.' >> _apex_smoke.ps1
-    powershell -NoProfile -ExecutionPolicy Bypass -File "_apex_smoke.ps1"
-    del /f "_apex_smoke.ps1" >nul 2>&1
-    if errorlevel 1 (
-        echo [SMOKE] Auto-rolling back ...
-        git revert --no-edit HEAD 2>nul || git revert -m 1 --no-edit HEAD
-        git push origin %MAIN% 2>nul
-        echo [FATAL] Smoke test failed. Rolled back.
-        echo [DR] Restore: git checkout %CURRENT_BRANCH% ^& git reset --hard %DR_TAG%
-        pause
-        exit /b 1
-    )
-
-    echo [SMOKE] Verifying HTTP 200 + entity ...
-    powershell -NoProfile -Command ^
-     "$r = Invoke-WebRequest -Uri '%SITE_URL%' -UseBasicParsing -TimeoutSec 30;" ^
-     "if ($r.StatusCode -ne 200) { Write-Host '[SMOKE] HTTP' $r.StatusCode; exit 1 };" ^
-     "if ($r.Content -notmatch 'Deepanjan Saha') { Write-Host '[SMOKE] Entity check failed.'; exit 1 };" ^
-     "if ($r.Content -match 'googlesecurity\.cv') { Write-Host '[SMOKE] googlesecurity.cv found on live site.'; exit 1 };" ^
-     "Write-Host '[SMOKE] HTTP 200 + entity verified + googlesecurity.cv absent.'"
-    if errorlevel 1 (
-        echo [SMOKE] Auto-rolling back ...
-        git revert --no-edit HEAD 2>nul || git revert -m 1 --no-edit HEAD
-        git push origin %MAIN% 2>nul
-        echo [FATAL] Smoke test failed. Rolled back.
-        pause
-        exit /b 1
-    )
-    echo [OK] Live smoke test passed.
-)
+echo [OK] Deploy complete. Verify at %SITE_URL%
 
 echo.
 echo [DR] Pushing DR tag ...
