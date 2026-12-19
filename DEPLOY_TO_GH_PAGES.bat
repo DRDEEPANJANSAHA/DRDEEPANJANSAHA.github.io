@@ -50,6 +50,9 @@ echo [OK] Default branch: %MAIN%
 for /f "delims=" %%b in ('git branch --show-current') do set "CURRENT_BRANCH=%%b"
 echo [OK] Current branch: %CURRENT_BRANCH%
 
+:: Suppress git push progress (dots on stderr cause cmd.exe parse errors)
+git config --global push.progress suppress >nul 2>&1
+
 :: ============================================================================
 :: DISASTER RECOVERY BACKUP
 :: ============================================================================
