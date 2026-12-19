@@ -3,17 +3,11 @@ setlocal EnableExtensions EnableDelayedExpansion
 title APEX-AUTO v6.0 -- Deploy to GitHub Pages
 cd /d "%~dp0"
 
-:: ============================================================================
-:: CONFIGURATION
-:: ============================================================================
 set REPO_MODE=SITE
 set DEPLOY_MODE=LIVE
 set SITE_URL=https://drdeepanjansaha.github.io/
 set USERPROFILE_ESC=%USERPROFILE%
 
-:: ============================================================================
-:: PRE-FLIGHT
-:: ============================================================================
 echo.
 echo ======================================================================
 echo  APEX-AUTO v6.0 -- DEPLOY TO GITHUB PAGES
@@ -50,10 +44,7 @@ echo [OK] Default branch: %MAIN%
 for /f "delims=" %%b in ('git branch --show-current') do set "CURRENT_BRANCH=%%b"
 echo [OK] Current branch: %CURRENT_BRANCH%
 
-:: ============================================================================
-:: DISASTER RECOVERY BACKUP
-:: ============================================================================
-for /f %%t in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd-HHmmss" 2^>nul') do set "TS=%%t"
+for /f %%t in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd-HHmmss"') do set "TS=%%t"
 set "DR_TAG=dr-before-%TS%"
 set "SCRIPT_NAME=%~n0%"
 set "BACKUP_DIR=%USERPROFILE_ESC%\APEX_DR_BACKUPS\%SCRIPT_NAME%\%TS%"
@@ -61,7 +52,7 @@ set "BACKUP_DIR=%USERPROFILE_ESC%\APEX_DR_BACKUPS\%SCRIPT_NAME%\%TS%"
 echo [DR] Creating pre-deploy snapshot ...
 git tag "%DR_TAG%" HEAD 2>nul
 if errorlevel 1 (
-    for /f %%r in ('powershell -NoProfile -Command "[guid]::NewGuid().ToString().Substring(0,8)" 2^>nul') do set "SUFFIX=%%r"
+    for /f %%r in ('powershell -NoProfile -Command "[guid]::NewGuid().ToString().Substring(0,8)"') do set "SUFFIX=%%r"
     set "DR_TAG=dr-before-%TS%-!SUFFIX!"
     git tag "!DR_TAG!" HEAD
 )
@@ -72,10 +63,8 @@ powershell -NoProfile -Command ^
  "$bd = '%BACKUP_DIR%';" ^
  "New-Item -ItemType Directory -Path $bd -Force | Out-Null;" ^
  "$bundle = Join-Path $bd 'repo_full.bundle';" ^
- "Write-Host '[DR] Creating bundle (timeout 30s)...';" ^
  "$p = Start-Process -FilePath 'git' -ArgumentList 'bundle','create',\"$bundle\",'--all' -NoNewWindow -Wait -PassThru -RedirectStandardError (Join-Path $bd 'bundle_err.log');" ^
- "if ($p.ExitCode -eq 0) { Write-Host \"[DR] Bundle: $bundle\" } else { Write-Host '[WARN] Bundle failed or timed out; tag-only backup.' };" ^
- "Write-Host '[DR] Creating working tree zip...';" ^
+ "if ($p.ExitCode -eq 0) { Write-Host \"[DR] Bundle: $bundle\" } else { Write-Host '[WARN] Bundle failed.' };" ^
  "$wt = Join-Path $bd 'working_tree.zip';" ^
  "if (Test-Path $wt) { Remove-Item $wt -Force };" ^
  "Add-Type -Assembly System.IO.Compression.FileSystem;" ^
@@ -89,9 +78,6 @@ powershell -NoProfile -Command ^
  "Write-Host \"[DR] Working tree zip: $wt\""
 echo [DR] Backup complete.
 
-:: ============================================================================
-:: PRE-COMMIT CLEANUP: .gitignore BEFORE git add -A
-:: ============================================================================
 echo [CLEAN] Updating .gitignore to exclude temp files ...
 powershell -NoProfile -Command ^
  "$ig = '.gitignore';" ^
@@ -101,13 +87,9 @@ powershell -NoProfile -Command ^
  "foreach ($e in $entries) { if ($existing -notcontains $e) { Add-Content $ig $e } };" ^
  "Write-Host '[CLEAN] .gitignore updated.'"
 
-:: Remove previously-tracked temp files (native cmd, no redirection inside PowerShell)
 git rm --cached --ignore-unmatch _apex_l2.ps1 _apex_sitemap.ps1 _commit_msg.txt _apex_smoke.ps1 2>nul
 echo [CLEAN] Temp files removed from index.
 
-:: ============================================================================
-:: L2 VALIDATION GATE -- only modified+untracked files, skip deploy script and .pdfs
-:: ============================================================================
 echo.
 echo [L2] Running fail-closed validation gate ...
 
@@ -116,8 +98,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
  "$errors = 0;" ^
  "$deployScript = '%SCRIPT_NAME%.bat';" ^
  "$checkFiles = @();" ^
- "$checkFiles += git -c core.quotepath=false diff --name-only --diff-filter=ACMR 2>$null;" ^
- "$checkFiles += git ls-files --others --exclude-standard 2>$null;" ^
+ "$checkFiles += git -c core.quotepath=false diff --name-only --diff-filter=ACMR;" ^
+ "$checkFiles += git ls-files --others --exclude-standard;" ^
  "$checkFiles = $checkFiles | Where-Object { $_ -and $_ -ne $deployScript -and $_ -ne '_apex_l2.ps1' -and $_ -notmatch '\\.pdf$' } | Sort-Object -Unique;" ^
  "foreach ($f in $checkFiles) {" ^
  "  if (-not (Test-Path $f)) { continue };" ^
@@ -140,17 +122,11 @@ if errorlevel 1 (
     exit /b 1
 )
 
-:: ============================================================================
-:: BUILD ARTIFACTS (SITE MODE)
-:: ============================================================================
 echo.
 echo [BUILD] Generating artifacts ...
-
-:: apex-release.txt
 echo %TS% > apex-release.txt
 echo [OK] apex-release.txt written.
 
-:: sitemap.xml (auto-regenerate from .html files)
 echo [BUILD] Regenerating sitemap.xml ...
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
  "$ts='%TS%';" ^
@@ -167,13 +143,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
  "[System.IO.File]::WriteAllText('sitemap.xml',$xml,[System.Text.UTF8Encoding]::new($false));" ^
  "Write-Host '[OK] sitemap.xml regenerated (' $htmls.Count 'pages)'"
 
-:: .nojekyll
 if not exist .nojekyll type nul > .nojekyll
 echo [OK] .nojekyll present.
 
-:: ============================================================================
-:: CHANGE LOG
-:: ============================================================================
 echo.
 echo [LOG] Updating APEX_CHANGE_LOG.md ...
 if not exist APEX_CHANGE_LOG.md (
@@ -185,9 +157,6 @@ if not exist APEX_CHANGE_LOG.md (
 echo ^| %TS% ^| %DEPLOY_MODE% ^| %CHG_BRANCH% ^| pending ^| in-progress ^| >> APEX_CHANGE_LOG.md
 echo [OK] APEX_CHANGE_LOG.md updated.
 
-:: ============================================================================
-:: CREATE CHANGE BRANCH (PREVIEW MODE) OR USE MAIN (LIVE MODE)
-:: ============================================================================
 set "CHG_BRANCH=chg/apex-v6-%TS%"
 if /i "%DEPLOY_MODE%"=="LIVE" (
     set "CHG_BRANCH=%MAIN%"
@@ -209,9 +178,6 @@ if /i not "%DEPLOY_MODE%"=="LIVE" (
 )
 echo [OK] Target: %CHG_BRANCH%
 
-:: ============================================================================
-:: COMMIT
-:: ============================================================================
 echo.
 echo [DEPLOY] Staging files ...
 git add -A 2>nul
@@ -233,15 +199,11 @@ if errorlevel 1 (
 del /f "_commit_msg.txt" >nul 2>&1
 echo [OK] Committed.
 
-:: Update change log with commit hash
 for /f "delims=" %%h in ('git rev-parse --short HEAD') do set "COMMIT_HASH=%%h"
-powershell -NoProfile -Command "(Get-Content APEX_CHANGE_LOG.md -ErrorAction SilentlyContinue) -replace 'in-progress', '%COMMIT_HASH%' | Set-Content APEX_CHANGE_LOG.md" 2^>nul
+powershell -NoProfile -Command "(Get-Content APEX_CHANGE_LOG.md -ErrorAction SilentlyContinue) -replace 'in-progress', '%COMMIT_HASH%' | Set-Content APEX_CHANGE_LOG.md"
 git add APEX_CHANGE_LOG.md
-git commit -m "chore(apex): update change log %TS%" --quiet 2>nul || true
+git commit -m "chore(apex): update change log %TS%" --quiet 2>nul
 
-:: ============================================================================
-:: PUSH
-:: ============================================================================
 echo.
 echo [DEPLOY] Pushing %CHG_BRANCH% to origin ...
 if /i "%DEPLOY_MODE%"=="LIVE" (
@@ -257,9 +219,6 @@ if errorlevel 1 (
 )
 echo [OK] Pushed.
 
-:: ============================================================================
-:: LIVE SMOKE TEST -- uses temp .ps1 file so ? wildcard never hits cmd.exe
-:: ============================================================================
 if /i "%DEPLOY_MODE%"=="LIVE" (
     echo.
     echo [SMOKE] Polling live site for new release (up to 180s) ...
@@ -280,7 +239,7 @@ if /i "%DEPLOY_MODE%"=="LIVE" (
         echo [SMOKE] Auto-rolling back ...
         git revert --no-edit HEAD 2>nul || git revert -m 1 --no-edit HEAD
         git push origin %MAIN% 2>nul
-        echo [FATAL] Smoke test failed. Rolled back to previous version.
+        echo [FATAL] Smoke test failed. Rolled back.
         echo [DR] Restore: git checkout %CURRENT_BRANCH% ^& git reset --hard %DR_TAG%
         pause
         exit /b 1
@@ -297,16 +256,13 @@ if /i "%DEPLOY_MODE%"=="LIVE" (
         echo [SMOKE] Auto-rolling back ...
         git revert --no-edit HEAD 2>nul || git revert -m 1 --no-edit HEAD
         git push origin %MAIN% 2>nul
-        echo [FATAL] Smoke test failed. Rolled back to previous version.
+        echo [FATAL] Smoke test failed. Rolled back.
         pause
         exit /b 1
     )
     echo [OK] Live smoke test passed.
 )
 
-:: ============================================================================
-:: PUSH DR TAG
-:: ============================================================================
 echo.
 echo [DR] Pushing DR tag ...
 git push origin "%DR_TAG%" 2>nul
@@ -316,9 +272,6 @@ if errorlevel 1 (
     echo [OK] DR tag pushed: %DR_TAG%
 )
 
-:: ============================================================================
-:: SUCCESS
-:: ============================================================================
 echo.
 echo ======================================================================
 echo  DEPLOY SUCCESSFUL
