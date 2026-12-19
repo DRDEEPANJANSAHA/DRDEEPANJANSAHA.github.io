@@ -29,7 +29,7 @@ if errorlevel 1 (
 )
 echo [OK] Git repository detected.
 
-for /f "delims=" %%r in ('git remote -v ^| findstr /i "fetch" 2^>^&1') do set "REMOTE_LINE=%%r"
+for /f "delims=" %%r in ('git remote -v 2^>^&1 ^| findstr /i "fetch"') do set "REMOTE_LINE=%%r"
 echo [INFO] Remote: %REMOTE_LINE%
 
 git show-ref --verify --quiet refs/heads/main
@@ -50,13 +50,10 @@ echo [OK] Default branch: %MAIN%
 for /f "delims=" %%b in ('git branch --show-current') do set "CURRENT_BRANCH=%%b"
 echo [OK] Current branch: %CURRENT_BRANCH%
 
-:: Suppress git push progress (dots on stderr cause cmd.exe parse errors)
-git config --global push.progress suppress >nul 2>&1
-
 :: ============================================================================
 :: DISASTER RECOVERY BACKUP
 :: ============================================================================
-for /f %%t in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd-HHmmss"') do set "TS=%%t"
+for /f %%t in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd-HHmmss" 2^>nul') do set "TS=%%t"
 set "DR_TAG=dr-before-%TS%"
 set "SCRIPT_NAME=%~n0%"
 set "BACKUP_DIR=%USERPROFILE_ESC%\APEX_DR_BACKUPS\%SCRIPT_NAME%\%TS%"
@@ -64,7 +61,7 @@ set "BACKUP_DIR=%USERPROFILE_ESC%\APEX_DR_BACKUPS\%SCRIPT_NAME%\%TS%"
 echo [DR] Creating pre-deploy snapshot ...
 git tag "%DR_TAG%" HEAD 2>nul
 if errorlevel 1 (
-    for /f %%r in ('powershell -NoProfile -Command "[guid]::NewGuid().ToString().Substring(0,8)"') do set "SUFFIX=%%r"
+    for /f %%r in ('powershell -NoProfile -Command "[guid]::NewGuid().ToString().Substring(0,8)" 2^>nul') do set "SUFFIX=%%r"
     set "DR_TAG=dr-before-%TS%-!SUFFIX!"
     git tag "!DR_TAG!" HEAD
 )
@@ -119,8 +116,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
  "$errors = 0;" ^
  "$deployScript = '%SCRIPT_NAME%.bat';" ^
  "$checkFiles = @();" ^
- "$checkFiles += git -c core.quotepath=false diff --name-only --diff-filter=ACMR;" ^
- "$checkFiles += git ls-files --others --exclude-standard;" ^
+ "$checkFiles += git -c core.quotepath=false diff --name-only --diff-filter=ACMR 2>$null;" ^
+ "$checkFiles += git ls-files --others --exclude-standard 2>$null;" ^
  "$checkFiles = $checkFiles | Where-Object { $_ -and $_ -ne $deployScript -and $_ -ne '_apex_l2.ps1' -and $_ -notmatch '\\.pdf$' } | Sort-Object -Unique;" ^
  "foreach ($f in $checkFiles) {" ^
  "  if (-not (Test-Path $f)) { continue };" ^
@@ -217,7 +214,7 @@ echo [OK] Target: %CHG_BRANCH%
 :: ============================================================================
 echo.
 echo [DEPLOY] Staging files ...
-git add -A
+git add -A 2>nul
 
 echo [DEPLOY] Committing ...
 echo deploy(gh-pages): %TS% [dr: %DR_TAG%] > _commit_msg.txt
@@ -238,7 +235,7 @@ echo [OK] Committed.
 
 :: Update change log with commit hash
 for /f "delims=" %%h in ('git rev-parse --short HEAD') do set "COMMIT_HASH=%%h"
-powershell -NoProfile -Command "(Get-Content APEX_CHANGE_LOG.md -ErrorAction SilentlyContinue) -replace 'in-progress', '%COMMIT_HASH%' | Set-Content APEX_CHANGE_LOG.md"
+powershell -NoProfile -Command "(Get-Content APEX_CHANGE_LOG.md -ErrorAction SilentlyContinue) -replace 'in-progress', '%COMMIT_HASH%' | Set-Content APEX_CHANGE_LOG.md" 2^>nul
 git add APEX_CHANGE_LOG.md
 git commit -m "chore(apex): update change log %TS%" --quiet 2>nul || true
 
@@ -248,9 +245,9 @@ git commit -m "chore(apex): update change log %TS%" --quiet 2>nul || true
 echo.
 echo [DEPLOY] Pushing %CHG_BRANCH% to origin ...
 if /i "%DEPLOY_MODE%"=="LIVE" (
-    git push origin HEAD:%MAIN%
+    git push --quiet origin HEAD:%MAIN%
 ) else (
-    git push -u origin "%CHG_BRANCH%"
+    git push --quiet -u origin "%CHG_BRANCH%"
 )
 if errorlevel 1 (
     echo [FATAL] Push failed.
