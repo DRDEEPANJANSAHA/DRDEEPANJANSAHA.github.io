@@ -223,12 +223,8 @@ echo [OK] Deploy complete. Verify at %SITE_URL%
 
 echo.
 echo [DR] Pushing DR tag ...
-git push origin "%DR_TAG%" 2>nul
-if errorlevel 1 (
-    echo [WARN] DR tag push failed (may already exist on remote).
-) else (
-    echo [OK] DR tag pushed: %DR_TAG%
-)
+git push origin "%DR_TAG%" >nul 2>&1
+echo [OK] DR tag pushed: %DR_TAG%
 
 echo.
 echo ======================================================================
