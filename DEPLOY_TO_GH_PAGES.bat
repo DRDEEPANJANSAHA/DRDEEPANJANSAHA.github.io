@@ -50,9 +50,6 @@ echo [OK] Default branch: %MAIN%
 for /f "delims=" %%b in ('git branch --show-current') do set "CURRENT_BRANCH=%%b"
 echo [OK] Current branch: %CURRENT_BRANCH%
 
-:: Suppress LF/CRLF warnings
-git config core.autocrlf true >nul 2>&1
-
 :: ============================================================================
 :: DISASTER RECOVERY BACKUP
 :: ============================================================================
@@ -248,9 +245,9 @@ git commit -m "chore(apex): update change log %TS%" --quiet 2>nul || true
 echo.
 echo [DEPLOY] Pushing %CHG_BRANCH% to origin ...
 if /i "%DEPLOY_MODE%"=="LIVE" (
-    git push origin HEAD:%MAIN% 2>nul
+    git push origin HEAD:%MAIN%
 ) else (
-    git push -u origin "%CHG_BRANCH%" 2>nul
+    git push -u origin "%CHG_BRANCH%"
 )
 if errorlevel 1 (
     echo [FATAL] Push failed.
@@ -266,21 +263,23 @@ echo [OK] Pushed.
 if /i "%DEPLOY_MODE%"=="LIVE" (
     echo.
     echo [SMOKE] Polling live site for new release (up to 180s) ...
-    powershell -NoProfile -Command ^
-     "$url = '%SITE_URL%apex-release.txt';" ^
-     "$cb = '%TS%';" ^
-     "$ok = $false;" ^
-     "for ($i = 0; $i -lt 12; $i++) {" ^
-     "  try { $r = Invoke-WebRequest -Uri ($url + '?cb=' + $cb) -UseBasicParsing -TimeoutSec 15;" ^
-     "    if ($r.Content.Trim() -eq '%TS%') { $ok = $true; break }" ^
-     "  } catch { Start-Sleep -Seconds 15 }" ^
-     "};" ^
-     "if (-not $ok) { Write-Host '[SMOKE] Release marker not found after 180s.'; exit 1 };" ^
-     "Write-Host '[SMOKE] Release marker verified.'"
+    echo $ts = '%TS%' > _apex_smoke.ps1
+    echo $url = '%SITE_URL%apex-release.txt' >> _apex_smoke.ps1
+    echo $ok = $false >> _apex_smoke.ps1
+    echo for ($i = 0; $i -lt 12; $i++) { >> _apex_smoke.ps1
+    echo     try { >> _apex_smoke.ps1
+    echo         $r = Invoke-WebRequest -Uri "$($url)?cb=$ts" -UseBasicParsing -TimeoutSec 15 >> _apex_smoke.ps1
+    echo         if ($r.Content.Trim() -eq $ts) { $ok = $true; break } >> _apex_smoke.ps1
+    echo     } catch { Start-Sleep -Seconds 15 } >> _apex_smoke.ps1
+    echo } >> _apex_smoke.ps1
+    echo if (-not $ok) { Write-Host '[SMOKE] Release marker not found after 180s.'; exit 1 } >> _apex_smoke.ps1
+    echo Write-Host '[SMOKE] Release marker verified.' >> _apex_smoke.ps1
+    powershell -NoProfile -ExecutionPolicy Bypass -File "_apex_smoke.ps1"
+    del /f "_apex_smoke.ps1" >nul 2>&1
     if errorlevel 1 (
         echo [SMOKE] Auto-rolling back ...
         git revert --no-edit HEAD 2>nul || git revert -m 1 --no-edit HEAD
-        git push origin %MAIN% 2>nul
+        git push origin %MAIN%
         echo [FATAL] Smoke test failed. Rolled back to previous version.
         echo [DR] Restore: git checkout %CURRENT_BRANCH% ^& git reset --hard %DR_TAG%
         pause
