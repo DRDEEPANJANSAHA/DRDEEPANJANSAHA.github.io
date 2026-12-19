@@ -203,7 +203,7 @@ echo [CLEAN] Updating .gitignore to exclude temp files ...
 powershell -NoProfile -Command ^
  "$ig = '.gitignore';" ^
  "$entries = @('_apex_l2.ps1', '_apex_sitemap.ps1', '_commit_msg.txt', '_site/', '__pycache__/', '*.pyc', '.apex_backups/', 'APEX_DR_BACKUPS/', 'CHG_*.bat', 'EMERGENCY_ROLLBACK.bat');" ^
- "if (-not (Test-Path $ig)) { '# APEX Auto-Generated' | Out-File $ig };" ^
+ "if (-not (Test-Path $ig)) { Set-Content -Path $ig -Value '# APEX Auto-Generated' };" ^
  "$existing = Get-Content $ig -ErrorAction SilentlyContinue;" ^
  "foreach ($e in $entries) { if ($existing -notcontains $e) { Add-Content $ig $e } };" ^
  "Write-Host '[CLEAN] .gitignore updated.'"
@@ -266,10 +266,11 @@ if /i "%DEPLOY_MODE%"=="LIVE" (
     echo.
     echo [SMOKE] Polling live site for new release (up to 180s) ...
     powershell -NoProfile -Command ^
-     "$url = '%SITE_URL%apex-release.txt?cb=%TS%';" ^
+     "$url = '%SITE_URL%apex-release.txt';" ^
+     "$cb = '%TS%';" ^
      "$ok = $false;" ^
      "for ($i = 0; $i -lt 12; $i++) {" ^
-     "  try { $r = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 15;" ^
+     "  try { $r = Invoke-WebRequest -Uri ($url + '?cb=' + $cb) -UseBasicParsing -TimeoutSec 15;" ^
      "    if ($r.Content.Trim() -eq '%TS%') { $ok = $true; break }" ^
      "  } catch { Start-Sleep -Seconds 15 }" ^
      "};" ^
