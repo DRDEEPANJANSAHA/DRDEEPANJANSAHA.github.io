@@ -1,0 +1,2 @@
+﻿# APEX-1 v5.3: Redirect root llms.txt to developer repo
+llms.txt /mcp-redteam-audit/llms.txt 301
