@@ -101,8 +101,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
  "$errors = 0;" ^
  "$deployScript = '%SCRIPT_NAME%.bat';" ^
  "$checkFiles = @();" ^
- "$checkFiles += git -c core.quotepath=false diff --name-only --diff-filter=ACMR;" ^
- "$checkFiles += git ls-files --others --exclude-standard;" ^
+ "$checkFiles += git -c core.quotepath=false diff --name-only --diff-filter=ACMR 2>$null;" ^
+ "$checkFiles += git ls-files --others --exclude-standard 2>$null;" ^
  "$checkFiles = $checkFiles | Where-Object { $_ -and $_ -ne $deployScript -and $_ -ne '_apex_l2.ps1' -and $_ -notmatch '\\.pdf$' } | Sort-Object -Unique;" ^
  "foreach ($f in $checkFiles) {" ^
  "  if (-not (Test-Path $f)) { continue };" ^
