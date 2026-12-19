@@ -207,9 +207,9 @@ git commit -m "chore(apex): update change log %TS%" --quiet 2>nul
 echo.
 echo [DEPLOY] Pushing %CHG_BRANCH% to origin ...
 if /i "%DEPLOY_MODE%"=="LIVE" (
-    git push --quiet origin HEAD:%MAIN%
+    git push --quiet origin HEAD:%MAIN% >nul 2>&1
 ) else (
-    git push --quiet -u origin "%CHG_BRANCH%"
+    git push --quiet -u origin "%CHG_BRANCH%" >nul 2>&1
 )
 if errorlevel 1 (
     echo [FATAL] Push failed.
