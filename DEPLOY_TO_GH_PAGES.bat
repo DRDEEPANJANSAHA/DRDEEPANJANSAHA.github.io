@@ -3,9 +3,6 @@ setlocal EnableExtensions EnableDelayedExpansion
 title APEX-AUTO v6.0 -- Deploy to GitHub Pages
 cd /d "%~dp0"
 
-:: Suppress LF/CRLF warnings
-git config core.autocrlf true >nul 2>&1
-
 :: ============================================================================
 :: CONFIGURATION
 :: ============================================================================
@@ -53,6 +50,9 @@ echo [OK] Default branch: %MAIN%
 for /f "delims=" %%b in ('git branch --show-current') do set "CURRENT_BRANCH=%%b"
 echo [OK] Current branch: %CURRENT_BRANCH%
 
+:: Suppress LF/CRLF warnings
+git config core.autocrlf true >nul 2>&1
+
 :: ============================================================================
 :: DISASTER RECOVERY BACKUP
 :: ============================================================================
@@ -91,6 +91,22 @@ powershell -NoProfile -Command ^
  "$zip.Dispose();" ^
  "Write-Host \"[DR] Working tree zip: $wt\""
 echo [DR] Backup complete.
+
+:: ============================================================================
+:: PRE-COMMIT CLEANUP: .gitignore must be written BEFORE git add -A
+:: ============================================================================
+echo [CLEAN] Updating .gitignore to exclude temp files ...
+powershell -NoProfile -Command ^
+ "$ig = '.gitignore';" ^
+ "$entries = @('_apex_l2.ps1', '_apex_sitemap.ps1', '_commit_msg.txt', '_site/', '__pycache__/', '*.pyc', '.apex_backups/', 'APEX_DR_BACKUPS/', 'CHG_*.bat', 'EMERGENCY_ROLLBACK.bat');" ^
+ "if (-not (Test-Path $ig)) { Set-Content -Path $ig -Value '# APEX Auto-Generated' };" ^
+ "$existing = Get-Content $ig -ErrorAction SilentlyContinue;" ^
+ "foreach ($e in $entries) { if ($existing -notcontains $e) { Add-Content $ig $e } };" ^
+ "Write-Host '[CLEAN] .gitignore updated.'"
+
+:: Remove previously-tracked temp files from index (run as native cmd, not inside PowerShell)
+git rm --cached --ignore-unmatch _apex_l2.ps1 _apex_sitemap.ps1 _commit_msg.txt
+echo [CLEAN] Temp files removed from index.
 
 :: ============================================================================
 :: L2 VALIDATION GATE -- only modified+untracked files, skip deploy script and .pdfs
@@ -197,21 +213,6 @@ if /i not "%DEPLOY_MODE%"=="LIVE" (
 echo [OK] Target: %CHG_BRANCH%
 
 :: ============================================================================
-:: PRE-COMMIT CLEANUP: .gitignore must be written BEFORE git add -A
-:: ============================================================================
-echo [CLEAN] Updating .gitignore to exclude temp files ...
-powershell -NoProfile -Command ^
- "$ig = '.gitignore';" ^
- "$entries = @('_apex_l2.ps1', '_apex_sitemap.ps1', '_commit_msg.txt', '_site/', '__pycache__/', '*.pyc', '.apex_backups/', 'APEX_DR_BACKUPS/', 'CHG_*.bat', 'EMERGENCY_ROLLBACK.bat');" ^
- "if (-not (Test-Path $ig)) { Set-Content -Path $ig -Value '# APEX Auto-Generated' };" ^
- "$existing = Get-Content $ig -ErrorAction SilentlyContinue;" ^
- "foreach ($e in $entries) { if ($existing -notcontains $e) { Add-Content $ig $e } };" ^
- "Write-Host '[CLEAN] .gitignore updated.'"
-
-:: Remove previously-tracked temp files from index (ignore if not in index)
-powershell -NoProfile -Command "git rm --cached --ignore-unmatch _apex_l2.ps1 _apex_sitemap.ps1 _commit_msg.txt >nul 2>&1; Write-Host '[CLEAN] Temp files removed from index.'"
-
-:: ============================================================================
 :: COMMIT
 :: ============================================================================
 echo.
@@ -247,9 +248,9 @@ git commit -m "chore(apex): update change log %TS%" --quiet 2>nul || true
 echo.
 echo [DEPLOY] Pushing %CHG_BRANCH% to origin ...
 if /i "%DEPLOY_MODE%"=="LIVE" (
-    git push origin HEAD:%MAIN% >nul 2>&1
+    git push origin HEAD:%MAIN% 2>nul
 ) else (
-    git push -u origin "%CHG_BRANCH%" >nul 2>&1
+    git push -u origin "%CHG_BRANCH%" 2>nul
 )
 if errorlevel 1 (
     echo [FATAL] Push failed.
@@ -279,7 +280,7 @@ if /i "%DEPLOY_MODE%"=="LIVE" (
     if errorlevel 1 (
         echo [SMOKE] Auto-rolling back ...
         git revert --no-edit HEAD 2>nul || git revert -m 1 --no-edit HEAD
-        git push origin %MAIN%
+        git push origin %MAIN% 2>nul
         echo [FATAL] Smoke test failed. Rolled back to previous version.
         echo [DR] Restore: git checkout %CURRENT_BRANCH% ^& git reset --hard %DR_TAG%
         pause
@@ -296,7 +297,7 @@ if /i "%DEPLOY_MODE%"=="LIVE" (
     if errorlevel 1 (
         echo [SMOKE] Auto-rolling back ...
         git revert --no-edit HEAD 2>nul || git revert -m 1 --no-edit HEAD
-        git push origin %MAIN%
+        git push origin %MAIN% 2>nul
         echo [FATAL] Smoke test failed. Rolled back to previous version.
         pause
         exit /b 1
@@ -309,7 +310,7 @@ if /i "%DEPLOY_MODE%"=="LIVE" (
 :: ============================================================================
 echo.
 echo [DR] Pushing DR tag ...
-git push origin "%DR_TAG%"
+git push origin "%DR_TAG%" 2>nul
 if errorlevel 1 (
     echo [WARN] DR tag push failed (may already exist on remote).
 ) else (
