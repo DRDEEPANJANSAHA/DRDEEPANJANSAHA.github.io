@@ -23,6 +23,9 @@ if errorlevel 1 (
 )
 echo [OK] Git repository detected.
 
+:: Suppress git LF/CRLF warnings (they leak into PowerShell stderr and break cmd.exe parsing)
+git config --global core.autocrlf false >nul 2>&1
+
 for /f "delims=" %%r in ('git remote -v ^| findstr /i "fetch"') do set "REMOTE_LINE=%%r"
 echo [INFO] Remote: %REMOTE_LINE%
 
