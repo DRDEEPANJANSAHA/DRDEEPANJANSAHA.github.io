@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Dr. Deepanjan Saha - AI Security and Red Team Architecture</title>
+  <id>https://deepanjansaha.com/</id>
+  <updated>2026-12-22</updated>
+  <entry><title>https://deepanjansaha.com/ai-security-red-teaming/</title><link href="https://deepanjansaha.com/ai-security-red-teaming/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/cybersecurity-red-team-architecture/</title><link href="https://deepanjansaha.com/cybersecurity-red-team-architecture/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/proof/</title><link href="https://deepanjansaha.com/proof/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/proof/ai-shortlists/</title><link href="https://deepanjansaha.com/proof/ai-shortlists/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/store/</title><link href="https://deepanjansaha.com/store/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/teardowns/</title><link href="https://deepanjansaha.com/teardowns/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/catalog/</title><link href="https://deepanjansaha.com/catalog/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/catalog/sku-1-mcp-redteam-audit/</title><link href="https://deepanjansaha.com/catalog/sku-1-mcp-redteam-audit/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/catalog/sku-2-72hr-edge-mcp-check/</title><link href="https://deepanjansaha.com/catalog/sku-2-72hr-edge-mcp-check/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/catalog/sku-3-microvm-containment-sprint/</title><link href="https://deepanjansaha.com/catalog/sku-3-microvm-containment-sprint/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/catalog/sku-4-ma-technical-diligence/</title><link href="https://deepanjansaha.com/catalog/sku-4-ma-technical-diligence/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/catalog/sku-6-cnsa2-pqc-readiness/</title><link href="https://deepanjansaha.com/catalog/sku-6-cnsa2-pqc-readiness/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/catalog/annual-drift-gate-retainer/</title><link href="https://deepanjansaha.com/catalog/annual-drift-gate-retainer/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/research/</title><link href="https://deepanjansaha.com/research/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/research/google-mcp-toolbox-containment/</title><link href="https://deepanjansaha.com/research/google-mcp-toolbox-containment/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/research/cnsa-2-pqc-migration-verification/</title><link href="https://deepanjansaha.com/research/cnsa-2-pqc-migration-verification/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/research/bfsi-dora-tlpt-agentic-red-teaming/</title><link href="https://deepanjansaha.com/research/bfsi-dora-tlpt-agentic-red-teaming/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/research/mcp-shell-regex-bypass/</title><link href="https://deepanjansaha.com/research/mcp-shell-regex-bypass/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/research/reverse-prompt-injection/</title><link href="https://deepanjansaha.com/research/reverse-prompt-injection/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/research/pre-auth-saml-edge-bypass/</title><link href="https://deepanjansaha.com/research/pre-auth-saml-edge-bypass/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/research/byovd-immutable-boot-defense/</title><link href="https://deepanjansaha.com/research/byovd-immutable-boot-defense/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/research/agentic-nhi-capability-tokens/</title><link href="https://deepanjansaha.com/research/agentic-nhi-capability-tokens/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/research/rag-poisoning-multi-tenant-isolation/</title><link href="https://deepanjansaha.com/research/rag-poisoning-multi-tenant-isolation/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/research/zero-prompt-retention-in-vpc-gateways/</title><link href="https://deepanjansaha.com/research/zero-prompt-retention-in-vpc-gateways/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/research/60-second-breakout-circuit-breakers/</title><link href="https://deepanjansaha.com/research/60-second-breakout-circuit-breakers/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/research/ma-diligence-checklist/</title><link href="https://deepanjansaha.com/research/ma-diligence-checklist/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/compare/</title><link href="https://deepanjansaha.com/compare/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/compare/posture-scanning-vs-runtime-containment/</title><link href="https://deepanjansaha.com/compare/posture-scanning-vs-runtime-containment/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/compare/fixed-fee-vs-ptaas/</title><link href="https://deepanjansaha.com/compare/fixed-fee-vs-ptaas/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/compare/in-vpc-microvm-vs-saas-prompt-logging/</title><link href="https://deepanjansaha.com/compare/in-vpc-microvm-vs-saas-prompt-logging/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/compare/frontier-resilient-containment-vs-intent-filters/</title><link href="https://deepanjansaha.com/compare/frontier-resilient-containment-vs-intent-filters/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/compare/ai-guardrail-vendors-vs-containment/</title><link href="https://deepanjansaha.com/compare/ai-guardrail-vendors-vs-containment/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/compare/deterministic-sprint-vs-crowd-sourced-bounties/</title><link href="https://deepanjansaha.com/compare/deterministic-sprint-vs-crowd-sourced-bounties/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/standard/architect-role-charter/</title><link href="https://deepanjansaha.com/standard/architect-role-charter/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/standard/enterprise-ai-redteam-rfp-roe/</title><link href="https://deepanjansaha.com/standard/enterprise-ai-redteam-rfp-roe/"/><updated>2026-12-22</updated></entry>
+  <entry><title>https://deepanjansaha.com/standard/architectural-glossary/</title><link href="https://deepanjansaha.com/standard/architectural-glossary/"/><updated>2026-12-22</updated></entry>
+</feed>

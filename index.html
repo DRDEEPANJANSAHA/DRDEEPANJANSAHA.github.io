@@ -3,64 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dr. Deepanjan Saha — Chief AI Security Red Team Principal & Chief Cybersecurity Architect</title>
-  <meta name="description" content="Chief AI Security Red Team Principal and Chief Cybersecurity Architect — 15+ years, 47 CVEs, 200 pentests, SAHA31 Framework, Apex 100">
+  <title>Dr. Deepanjan Saha â€” Chief AI Security Red Team Principal &amp; Chief Cybersecurity Architect</title>
+  <meta name="description" content="Chief AI Security Red Team Principal and Chief Cybersecurity Architect â€” 15+ years, 47 CVEs, 200 pentests, SAHA31 Framework, Apex 100">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <noscript><style>#loader,#glow,.cursor-ring,.cursor-dot{display:none!important}.reveal,.rv{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
   <style>
     :root {
       --bg: #030308;
       --bg2: #0a0a14;
+      --panel: #0b0e17;
+      --panel2: #0f1422;
+      --line: rgba(255,255,255,.06);
+      --line2: rgba(148,163,184,.16);
       --cyan: #00f0ff;
       --purple: #8b5cf6;
+      --violet: #a78bfa;
       --magenta: #ff00a8;
       --green: #00ff88;
       --orange: #ff6b35;
-      --muted: #6b7280;
-      --dim: #3f4550;
-      --mono: 'JetBrains Mono', monospace;
-      --sans: 'Inter', sans-serif;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --blue: #60a5fa;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --dim: #94a3b8;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --glass-top: rgba(15,23,42,.74);
+      --glass-bot: rgba(11,14,23,.92);
+      --specular-top: rgba(255,255,255,.085);
+      --glow: 0 0 30px rgba(0,240,255,.24);
+      --glowv: 0 0 30px rgba(139,92,246,.22);
+      --depth-sm: 0 12px 32px -8px rgba(0,0,0,.58), 0 2px 6px rgba(0,0,0,.44);
+      --depth-lg: 0 28px 72px -16px rgba(0,0,0,.72), 0 6px 18px rgba(0,0,0,.46);
+      --ease: cubic-bezier(.16,1,.3,1);
+      --scroll-pct: 0;
     }
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--sans); background: var(--bg); color: #e2e8f0; overflow-x: hidden; min-height: 100vh; }
-    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); overflow-x: clip; min-height: 100vh; position: relative; }
+    :is(a,button,summary,[tabindex]):focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 48px; position: relative; }
 
-    /* Loader */
-    #loader { position: fixed; inset: 0; z-index: 9999; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; transition: opacity .7s, visibility .7s; }
+    /* 2% Optical Micro-Grain (anti-banding) */
+    body::after {
+      content: ''; position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: .022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    /* Loader (accelerated non-blocking fade) */
+    #loader { position: fixed; inset: 0; z-index: 9999; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; transition: opacity .55s var(--ease), visibility .55s; }
     #loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
-    .loader-hex-wrap { width: 90px; height: 90px; position: relative; }
+    .loader-hex-wrap { width: 84px; height: 84px; position: relative; }
     .loader-hex { position: absolute; inset: 0; }
     .loader-hex::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--cyan), var(--purple)); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); animation: hexSpin 3s linear infinite; }
-    .loader-hex-icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 34px; z-index: 1; color: #fff; }
+    .loader-hex-icon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 32px; z-index: 1; color: #fff; }
     .loader-label { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: 5px; text-transform: uppercase; animation: pulse 1.5s infinite; }
-    .loader-bar { width: 220px; height: 2px; background: rgba(255,255,255,.06); border-radius: 1px; overflow: hidden; }
-    .loader-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--purple)); animation: loadFill 2.8s ease forwards; border-radius: 1px; }
+    .loader-bar { width: 220px; height: 2px; background: rgba(255,255,255,.08); border-radius: 1px; overflow: hidden; }
+    .loader-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--purple)); animation: loadFill .55s var(--ease) forwards; border-radius: 1px; }
 
-    /* Backgrounds */
-    #matrix { position: fixed; inset: 0; z-index: 0; opacity: .08; pointer-events: none; }
+    /* Backgrounds & Ambient Key Light */
+    #matrix { position: fixed; inset: 0; z-index: 0; opacity: .07; pointer-events: none; }
     #particles { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
-    .grid-bg { position: fixed; inset: 0; z-index: 1; pointer-events: none; background-image: linear-gradient(rgba(0,240,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,.03) 1px, transparent 1px); background-size: 50px 50px; opacity: .5; }
+    .grid-bg { position: fixed; inset: 0; z-index: 1; pointer-events: none; background-image: linear-gradient(rgba(0,240,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,.03) 1px, transparent 1px); background-size: 50px 50px; opacity: .45; }
     .scanlines { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.02) 2px, rgba(0,0,0,.02) 4px); }
     .vignette { position: fixed; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(3,3,8,.7) 100%); }
+    #glow { position: fixed; left: 0; top: 0; width: 660px; height: 660px; border-radius: 50%; pointer-events: none; z-index: 2; background: radial-gradient(circle, rgba(0,240,255,.065) 0%, rgba(139,92,246,.032) 38%, transparent 68%); transform: translate3d(calc(var(--gx,50vw) - 50%), calc(var(--gy,35vh) - 50%), 0); will-change: transform; transition: transform .22s ease-out, opacity .4s; }
 
     /* Cursor */
-    .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1.5px solid rgba(0,240,255,.35); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: width .25s, height .25s, border-color .25s; }
+    .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1.5px solid rgba(0,240,255,.35); border-radius: 50%; pointer-events: none; z-index: 9998; opacity: 0; transform: translate(-50%, -50%); transition: width .25s, height .25s, border-color .25s, opacity .25s; }
+    .cursor-ring.on { opacity: 1; }
     .cursor-ring.hover { width: 52px; height: 52px; border-color: rgba(0,240,255,.7); }
-    .cursor-dot { position: fixed; width: 5px; height: 5px; background: var(--cyan); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); box-shadow: 0 0 8px var(--cyan); }
+    .cursor-dot { position: fixed; width: 5px; height: 5px; background: var(--cyan); border-radius: 50%; pointer-events: none; z-index: 9998; opacity: 0; transform: translate(-50%, -50%); box-shadow: 0 0 8px var(--cyan); transition: opacity .25s; }
+    .cursor-dot.on { opacity: 1; }
 
-    /* Nav */
-    nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 18px 50px; display: flex; align-items: center; justify-content: space-between; backdrop-filter: blur(24px); background: rgba(3,3,8,.65); border-bottom: 1px solid rgba(0,240,255,.08); transition: all .3s ease; }
-    nav.scrolled { padding: 10px 50px; background: rgba(3,3,8,.95); border-bottom-color: rgba(0,240,255,.15); }
+    /* Precision Sticky Glass Nav + --scroll-pct Progress Laser */
+    nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 16px 50px; display: flex; align-items: center; justify-content: space-between; backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); background: rgba(3,3,8,.74); border-bottom: 1px solid rgba(148,163,184,.12); transition: padding .3s var(--ease), background .3s, box-shadow .3s; }
+    nav::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; pointer-events: none; background: linear-gradient(90deg, var(--cyan) 0%, var(--purple) 55%, var(--magenta) 100%); box-shadow: 0 0 14px rgba(0,240,255,.65); transform-origin: left center; transform: scaleX(var(--scroll-pct)); will-change: transform; }
+    nav.scrolled { padding: 10px 50px; background: rgba(3,3,8,.92); box-shadow: 0 12px 38px rgba(0,0,0,.52); }
     .nav-logo { font-family: 'Orbitron', monospace; font-size: 17px; font-weight: 700; background: linear-gradient(135deg, var(--cyan), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 3px; line-height: 1.3; }
     .nav-logo small { display: block; font-size: 9px; -webkit-text-fill-color: var(--cyan); letter-spacing: 6px; font-weight: 400; }
-    .nav-links { display: flex; gap: 26px; list-style: none; align-items: center; }
-    .nav-links a { text-decoration: none; color: #667; font-weight: 600; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; position: relative; transition: color .3s; font-family: var(--sans); }
-    .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); transition: width .3s; }
-    .nav-links a:hover { color: var(--cyan); }
-    .nav-links a:hover::after { width: 100%; }
-    .nav-cta { padding: 7px 20px !important; border: 1px solid var(--cyan) !important; border-radius: 3px; color: var(--cyan) !important; font-size: 11px !important; letter-spacing: 2px !important; }
-    .nav-cta:hover { background: rgba(0,240,255,.08) !important; box-shadow: 0 0 20px rgba(0,240,255,.15) !important; }
+    .nav-links { display: flex; gap: 24px; list-style: none; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 12.5px; letter-spacing: 1.8px; text-transform: uppercase; position: relative; transition: color .3s; font-family: var(--sans); padding: 4px 0; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); transition: width .3s var(--ease); }
+    .nav-links a:hover, .nav-links a.on { color: var(--cyan); }
+    .nav-links a:hover::after, .nav-links a.on::after { width: 100%; }
+    .nav-cta { padding: 7px 18px !important; border: 1px solid var(--cyan) !important; border-radius: 6px; color: var(--cyan) !important; font-size: 11px !important; letter-spacing: 2px !important; background: rgba(0,240,255,.04); }
+    .nav-cta:hover { background: rgba(0,240,255,.11) !important; box-shadow: 0 0 20px rgba(0,240,255,.2) !important; }
     .nav-cta::after { display: none !important; }
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; background: none; border: none; z-index: 1001; }
     .hamburger span { display: block; width: 26px; height: 2px; background: var(--cyan); transition: all .3s; box-shadow: 0 0 6px rgba(0,240,255,.4); }
@@ -68,127 +99,332 @@
     .hamburger.open span:nth-child(2) { opacity: 0; }
     .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
 
-    /* Hero */
-    #hero { position: relative; z-index: 10; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 20px; }
-    .hero-content { position: relative; z-index: 10; max-width: 1000px; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 22px; border: 1px solid rgba(0,240,255,.22); border-radius: 30px; font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 30px; backdrop-filter: blur(10px); background: rgba(0,240,255,.02); opacity: 0; transform: translateY(30px); animation: fadeUp .9s ease 3s forwards; }
+    /* Smoked-Glass 3D Card System + Specular Rim + Cursor Spotlight */
+    .apex-card {
+      --rv-y: 0px; --hover-y: 0px; --rx: 0deg; --ry: 0deg; --sc: 1; --mx: 50%; --my: 50%;
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--glass-top) 0%, var(--glass-bot) 100%) !important;
+      border: 1px solid var(--line2) !important;
+      box-shadow: inset 0 1px 0 var(--specular-top), inset 0 -1px 0 rgba(0,0,0,.45), var(--depth-sm);
+      backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%);
+      transform: perspective(960px) translate3d(0, calc(var(--rv-y) + var(--hover-y)), 0) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--sc));
+      transition: transform .42s var(--ease), opacity .8s var(--ease), filter .8s var(--ease), box-shadow .38s var(--ease), border-color .32s;
+      will-change: transform;
+    }
+    .apex-card[data-tilt]:hover { transition-duration: .14s, .8s, .8s, .35s, .32s; }
+    .apex-card::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2;
+      background: radial-gradient(280px circle at var(--mx) var(--my), rgba(0,240,255,.42), rgba(139,92,246,.22) 44%, transparent 72%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+      opacity: 0; transition: opacity .3s var(--ease);
+    }
+    .apex-card:hover::after { opacity: 1; }
+
+    /* Hero: 3D Containment Lattice + Pure-CSS 3D Floor + Proof Terminal */
+    #hero { position: relative; z-index: 10; min-height: 100vh; display: flex; align-items: center; padding: 108px 20px 84px; overflow: hidden; isolation: isolate; }
+    #heroCine { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+    .hero-floor { position: absolute; left: -15%; right: -15%; bottom: -22%; height: 68%; z-index: 0; pointer-events: none; background-image: linear-gradient(rgba(0,240,255,.15) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,.15) 1px, transparent 1px); background-size: 48px 48px; transform: perspective(680px) rotateX(64deg); transform-origin: 50% 100%; opacity: .3; mask-image: radial-gradient(ellipse at 50% 62%, #000 18%, transparent 72%); -webkit-mask-image: radial-gradient(ellipse at 50% 62%, #000 18%, transparent 72%); }
+    .hero-content { position: relative; z-index: 10; max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 28px; }
+    .hero-split { display: grid; grid-template-columns: 1.12fr .88fr; gap: 40px; align-items: center; perspective: 1200px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px; border: 1px solid rgba(0,240,255,.26); border-radius: 30px; font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 22px; backdrop-filter: blur(10px); background: rgba(0,240,255,.04); }
     .hero-badge .dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; box-shadow: 0 0 10px var(--green); animation: pulse 2s infinite; }
-    .hero-title { font-family: 'Orbitron', monospace; font-size: clamp(2rem, 5.2vw, 4.8rem); font-weight: 800; line-height: 1.15; margin-bottom: 8px; opacity: 0; transform: translateY(40px); animation: fadeUp 1.2s ease 3.3s forwards; }
+    .hero-title { font-family: 'Orbitron', monospace; font-size: clamp(2.15rem, 4.4vw, 3.95rem); font-weight: 800; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; margin-bottom: 8px; }
     .hero-title .l1 { display: block; color: #fff; }
     .hero-title .l2 { display: block; background: linear-gradient(135deg, var(--cyan), var(--magenta), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .hero-title .l3 { display: block; color: #fff; font-size: .5em; letter-spacing: 8px; }
-    .hero-sub { font-family: var(--mono); font-size: clamp(11px, 1.4vw, 15px); color: var(--muted); letter-spacing: 5px; text-transform: uppercase; margin: 20px 0 40px; opacity: 0; transform: translateY(25px); animation: fadeUp 1s ease 3.6s forwards; }
+    .hero-title .l3 { display: block; color: #fff; font-size: .46em; letter-spacing: 6px; margin-top: 6px; }
+    .hero-sub { font-family: var(--mono); font-size: clamp(11px, 1.25vw, 13.5px); color: var(--muted); letter-spacing: 3px; text-transform: uppercase; margin: 18px 0 16px; }
     .hero-sub span { color: var(--cyan); }
-    .hero-stats { display: flex; justify-content: center; gap: 44px; margin-top: 48px; flex-wrap: wrap; opacity: 0; transform: translateY(25px); animation: fadeUp 1s ease 3.9s forwards; }
-    .h-stat { text-align: center; min-width: 100px; }
-    .h-stat .num { font-family: 'Orbitron', monospace; font-size: clamp(26px, 3vw, 40px); font-weight: 800; background: linear-gradient(135deg, var(--cyan), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .h-stat .lbl { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 3px; text-transform: uppercase; margin-top: 4px; }
-    .hero-scroll { position: absolute; bottom: 35px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; animation: fadeUp 1s ease 4.3s forwards; }
+    .hero-law { color: var(--muted); font-size: 14px; line-height: 1.72; max-width: 58ch; margin-bottom: 24px; }
+    .hero-law b { color: var(--ink); }
+    .hero-stats { display: flex; justify-content: flex-start; gap: 14px; margin-top: 32px; flex-wrap: wrap; perspective: 1000px; }
+    .h-stat { text-align: center; min-width: 130px; flex: 1 1 130px; padding: 14px 16px; border-radius: 12px; }
+    .h-stat:hover { --hover-y: -5px; --sc: 1.02; border-color: rgba(0,240,255,.34) !important; box-shadow: inset 0 1px 0 var(--specular-top), var(--depth-lg), var(--glow); }
+    .h-stat .num { font-family: 'Orbitron', monospace; font-size: clamp(24px, 2.8vw, 36px); font-weight: 800; font-variant-numeric: tabular-nums; background: linear-gradient(135deg, var(--cyan), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .h-stat .lbl { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+    .hero-scroll { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 6; }
     .hero-scroll span { font-family: var(--mono); font-size: 9px; color: var(--dim); letter-spacing: 4px; text-transform: uppercase; }
-    .scroll-mouse { width: 22px; height: 34px; border: 1.5px solid rgba(0,240,255,.25); border-radius: 11px; position: relative; }
+    .scroll-mouse { width: 22px; height: 34px; border: 1.5px solid rgba(0,240,255,.3); border-radius: 11px; position: relative; }
     .scroll-mouse::after { content: ''; width: 3px; height: 7px; background: var(--cyan); border-radius: 2px; position: absolute; top: 7px; left: 50%; transform: translateX(-50%); animation: scrollDown 2s ease-in-out infinite; }
 
-    /* Sections */
-    section { position: relative; z-index: 10; padding: 100px 0; }
+    /* Tactile Magnetic CTAs + Chips */
+    .cta { display: flex; gap: 11px; flex-wrap: wrap; margin-bottom: 18px; }
+    .c-btn, .btn { --mag-x: 0px; --mag-y: 0px; --bsc: 1; position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 10px; font-family: var(--sans); font-weight: 600; cursor: pointer; text-decoration: none; transform: translate3d(var(--mag-x), var(--mag-y), 0) scale(var(--bsc)); transition: transform .2s var(--ease), box-shadow .3s var(--ease), background .25s, border-color .25s, color .25s; }
+    .btn { padding: 12px 22px; font-size: 12.5px; letter-spacing: .3px; border: 1px solid transparent; }
+    .c-btn { padding: 12px 26px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+    .c-btn::before, .btn::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.24) 50%, transparent 80%); transform: translateX(-130%); transition: transform .6s var(--ease); }
+    .c-btn:hover::before, .btn:hover::before { transform: translateX(130%); }
+    .c-btn:active, .btn:active { --bsc: .97; }
+    .btn.primary { background: linear-gradient(135deg, var(--cyan) 0%, #5eead4 100%); color: #030308; border-color: var(--cyan); box-shadow: 0 8px 26px rgba(0,240,255,.28), inset 0 1px 0 rgba(255,255,255,.45); }
+    .btn.primary:hover { box-shadow: 0 12px 34px rgba(0,240,255,.42), var(--glow); }
+    .btn.phone { background: rgba(0,240,255,.06); color: var(--cyan); border-color: rgba(0,240,255,.38); backdrop-filter: blur(8px); }
+    .btn.phone:hover { border-color: var(--cyan); background: rgba(0,240,255,.12); box-shadow: var(--glow); }
+    .btn.ghost { background: rgba(11,14,23,.72); color: var(--muted); border-color: var(--line2); backdrop-filter: blur(8px); }
+    .btn.ghost:hover { border-color: var(--muted); color: var(--ink); }
+    .c-btn.pri { border: 1px solid var(--cyan); color: var(--cyan); background: rgba(0,240,255,.045); }
+    .c-btn.pri:hover { background: rgba(0,240,255,.12); box-shadow: var(--glow); }
+    .c-btn.sec { border: 1px solid rgba(139,92,246,.38); color: var(--violet); background: rgba(139,92,246,.04); }
+    .c-btn.sec:hover { background: rgba(139,92,246,.12); box-shadow: var(--glowv); }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { font-family: var(--mono); font-size: 10px; color: var(--dim); border: 1px solid var(--line2); background: rgba(11,14,23,.74); padding: 5px 11px; border-radius: 20px; letter-spacing: .4px; transition: border-color .25s, color .25s, transform .25s var(--ease); }
+    .chip:hover { border-color: rgba(0,240,255,.38); color: var(--ink); transform: translateY(-2px); }
+    .chip b { color: var(--muted); font-weight: 600; }
+
+    /* Artifact-as-Hero Terminal Proof Frame */
+    .term { border-radius: 16px; text-align: left; }
+    .term:hover { --hover-y: -5px; box-shadow: inset 0 1px 0 var(--specular-top), 0 34px 86px rgba(0,0,0,.6), var(--glow); border-color: rgba(0,240,255,.3) !important; }
+    .term .bar { display: flex; align-items: center; gap: 7px; padding: 11px 16px; border-bottom: 1px solid var(--line); background: rgba(15,23,42,.82); }
+    .term .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .term .dot.r { background: #f87171; } .term .dot.y { background: #fbbf24; } .term .dot.g { background: #00ff88; }
+    .term .ttl { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 1.5px; text-transform: uppercase; margin-left: 8px; font-weight: 600; }
+    .term pre { padding: 16px 18px; font-family: var(--mono); font-size: 11px; line-height: 1.8; color: var(--muted); overflow: hidden; min-height: 262px; font-variant-numeric: tabular-nums; white-space: pre-wrap; }
+    .term pre .tl { display: block; } .term pre .t-dim { color: var(--dim); } .term pre .t-green { color: var(--green); text-shadow: 0 0 12px rgba(0,255,136,.28); }
+    .term pre .cur { display: inline-block; width: 7px; height: 13px; background: var(--cyan); margin-left: 2px; animation: blink 1s step-end infinite; vertical-align: text-bottom; box-shadow: 0 0 8px var(--cyan); }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Ticker */
+    .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(90deg, rgba(3,3,8,.96), rgba(15,23,42,.5), rgba(3,3,8,.96)); overflow: hidden; padding: 13px 0; white-space: nowrap; position: relative; z-index: 10; }
+    .ticker::before, .ticker::after { content: ''; position: absolute; top: 0; bottom: 0; width: 70px; z-index: 2; pointer-events: none; }
+    .ticker::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+    .ticker::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+    .ticker .track { display: inline-block; animation: tick 50s linear infinite; }
+    .ticker:hover .track { animation-play-state: paused; }
+    .ticker span { font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: 1.8px; margin-right: 26px; text-transform: uppercase; }
+    .ticker span b { color: var(--cyan); font-weight: 700; }
+    .ticker em { color: rgba(139,92,246,.42); font-style: normal; margin-right: 26px; }
+    @keyframes tick { to { transform: translateX(-50%); } }
+
+    /* Sections & Zero-JS Safe Reveals */
+    section { position: relative; z-index: 10; padding: 96px 0; border-top: 1px solid rgba(255,255,255,.045); scroll-margin-top: 76px; }
+    section::before { content: ''; position: absolute; top: -1px; left: 12%; right: 12%; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,240,255,.22), rgba(139,92,246,.16), transparent); pointer-events: none; }
     .section-tag { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: 4px; text-transform: uppercase; display: block; margin-bottom: 14px; }
-    .section-title { font-family: 'Orbitron', monospace; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 16px; }
+    .section-title { font-family: 'Orbitron', monospace; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; color: #fff; line-height: 1.18; margin-bottom: 16px; text-wrap: balance; }
     .section-title em { font-style: normal; background: linear-gradient(135deg, var(--cyan), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
     .section-desc { color: var(--muted); font-size: 15px; line-height: 1.8; max-width: 720px; }
-    .section-header { margin-bottom: 60px; }
+    .section-header { margin-bottom: 52px; }
     .section-divider { width: 60px; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--purple)); margin: 18px 0; border-radius: 1px; }
-    .reveal { opacity: 0; transform: translateY(40px); transition: all .9s cubic-bezier(.23,1,.32,1); }
-    .reveal.active { opacity: 1; transform: translateY(0); }
-    .reveal.d1 { transition-delay: .1s; }
-    .reveal.d2 { transition-delay: .2s; }
-    .reveal.d3 { transition-delay: .3s; }
-    .reveal.d4 { transition-delay: .4s; }
+    .reveal { opacity: 1; transform: none; transition: opacity .85s var(--ease), transform .85s var(--ease); }
+    .reveal.rev-wait { opacity: 0; transform: translate3d(0, 32px, 0); }
+    .reveal.rev-wait.active { opacity: 1; transform: translate3d(0, 0, 0); }
+    .rv { opacity: 1; --rv-y: 0px; filter: none; transition: opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease), box-shadow .38s var(--ease), border-color .32s; }
+    .rv:not(.apex-card) { transform: translate3d(0, var(--rv-y), 0); }
+    .rv.rv-wait { opacity: 0; --rv-y: 26px; filter: blur(5px); }
+    .rv.rv-wait.in { opacity: 1; --rv-y: 0px; filter: blur(0); }
 
-    /* About */
+    /* About + DS Factbox */
     #about { background: linear-gradient(180deg, transparent, rgba(139,0,255,.015), transparent); }
-    .about-text { max-width: 1280px; margin: 0 auto; }
-    .about-visual { height: 360px; border: 1px solid rgba(0,240,255,.1); border-radius: 12px; background: rgba(0,240,255,.012); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; font-family: var(--mono); }
+    .about-grid { display: grid; grid-template-columns: 1fr 340px; gap: 32px; align-items: start; }
     .about-text h3 { font-family: 'Orbitron', monospace; font-size: 20px; color: #fff; margin-bottom: 16px; letter-spacing: 1px; }
     .about-text p { color: var(--muted); font-size: 14.5px; line-height: 1.9; margin-bottom: 14px; }
     .cred-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
-    .cred { display: flex; align-items: center; gap: 10px; padding: 9px 13px; border: 1px solid rgba(0,240,255,.07); border-radius: 6px; background: rgba(0,240,255,.012); font-size: 12.5px; color: var(--muted); transition: all .3s; }
-    .cred:hover { border-color: rgba(0,240,255,.22); transform: translateX(4px); }
+    .cred { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 8px; font-size: 12.5px; color: var(--muted); }
+    .cred:hover { --hover-y: -3px; border-color: rgba(0,240,255,.28) !important; }
     .cred .ic { color: var(--cyan); font-size: 13px; }
+    .factbox { border-radius: 16px; padding: 22px; }
+    .factbox:hover { --hover-y: -5px; box-shadow: inset 0 1px 0 var(--specular-top), var(--depth-lg), var(--glow); }
+    .factbox .monogram { width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 16px; display: grid; place-items: center; font-family: 'Orbitron', var(--mono); font-size: 26px; font-weight: 800; color: var(--cyan); background: conic-gradient(from 180deg, #0b0e17 0%, #162238 45%, #0b0e17 100%); box-shadow: inset 0 0 28px rgba(0,240,255,.16), 0 0 0 1px rgba(0,240,255,.28); }
+    .factbox h4 { font-family: var(--mono); font-size: 10.5px; letter-spacing: 2.5px; color: var(--dim); text-transform: uppercase; margin-bottom: 12px; text-align: center; }
+    .fact { display: flex; justify-content: space-between; gap: 12px; padding: 8px 6px; border-bottom: 1px dashed rgba(255,255,255,.06); font-size: 12px; border-radius: 6px; transition: background .2s, padding-left .2s; }
+    .fact:hover { background: rgba(255,255,255,.03); padding-left: 9px; }
+    .fact:last-child { border-bottom: none; }
+    .fact b { color: var(--cyan); white-space: nowrap; font-family: var(--mono); }
+    .fact span { color: var(--muted); text-align: right; }
 
-    /* Expertise */
+    /* Expertise: 12-Col Bento Grid 2.0 */
     #expertise { background: linear-gradient(180deg, transparent, rgba(139,0,255,.01), transparent); }
-    .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 26px; max-width: 1300px; margin: 0 auto; }
+    .exp-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; max-width: 1300px; margin: 0 auto; perspective: 1200px; }
     .apex-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
-    .exp-card { position: relative; padding: 34px 28px; border: 1px solid rgba(255,255,255,.035); border-radius: 12px; background: linear-gradient(135deg, rgba(15,15,26,.95), rgba(10,10,20,.95)); backdrop-filter: blur(8px); overflow: hidden; transition: all .5s cubic-bezier(.23,1,.32,1); cursor: default; }
-    .exp-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--cyan), transparent); opacity: 0; transition: opacity .3s; }
-    .exp-card::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(0,240,255,.03) 0%, transparent 55%); pointer-events: none; }
-    .exp-card:hover { border-color: rgba(0,240,255,.16); transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 30px rgba(0,240,255,.04); }
-    .exp-card:hover::before { opacity: 1; }
-    .card-ic { width: 52px; height: 52px; border: 1px solid rgba(0,240,255,.15); border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px; background: rgba(0,240,255,.02); transition: all .3s; }
-    .exp-card:hover .card-ic { background: rgba(0,240,255,.06); border-color: rgba(0,240,255,.3); box-shadow: 0 0 20px rgba(0,240,255,.07); }
-    .exp-card h3 { font-family: 'Orbitron', monospace; font-size: 13px; color: #fff; margin-bottom: 11px; letter-spacing: 1.5px; }
-    .exp-card p { color: var(--muted); font-size: 13.5px; line-height: 1.8; margin-bottom: 14px; }
+    .exp-card { grid-column: span 4; padding: 32px 26px; border-radius: 14px; cursor: default; }
+    .exp-grid .exp-card:nth-child(1) { grid-column: span 7; }
+    .exp-grid .exp-card:nth-child(2) { grid-column: span 5; }
+    .exp-grid .exp-card:nth-child(6) { grid-column: span 12; display: grid; grid-template-columns: auto 1fr 1.35fr; gap: 8px 28px; align-items: center; }
+    .exp-grid .exp-card:nth-child(6) .card-ic { grid-row: 1 / span 2; margin-bottom: 0; }
+    .exp-grid .exp-card:nth-child(6) h3 { margin-bottom: 2px; }
+    .exp-grid .exp-card:nth-child(6) p { grid-column: 3; grid-row: 1 / span 2; margin-bottom: 0; }
+    .exp-grid .exp-card:nth-child(6) .metric-row { grid-column: 1 / -1; }
+    .exp-card:hover { --hover-y: -7px; --sc: 1.01; border-color: rgba(0,240,255,.28) !important; box-shadow: inset 0 1px 0 var(--specular-top), var(--depth-lg), var(--glow); }
+    .card-ic { width: 50px; height: 50px; border: 1px solid rgba(0,240,255,.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 18px; background: rgba(0,240,255,.04); transition: all .3s; }
+    .exp-card:hover .card-ic { background: rgba(0,240,255,.09); border-color: rgba(0,240,255,.4); box-shadow: 0 0 20px rgba(0,240,255,.14); }
+    .exp-card h3 { font-family: 'Orbitron', monospace; font-size: 13px; color: #fff; margin-bottom: 10px; letter-spacing: 1.4px; }
+    .exp-card p { color: var(--muted); font-size: 13.5px; line-height: 1.78; margin-bottom: 14px; }
     .card-tags { display: flex; flex-wrap: wrap; gap: 7px; }
-    .ctag { padding: 3px 11px; border-radius: 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 1px; border: 1px solid rgba(0,240,255,.1); color: var(--cyan); background: rgba(0,240,255,.012); }
-    .ctag.m { border-color: rgba(255,0,168,.1); color: var(--magenta); background: rgba(255,0,168,.012); }
-    .ctag.p { border-color: rgba(139,92,246,.1); color: var(--purple); background: rgba(139,92,246,.012); }
-    .ctag.g { border-color: rgba(0,255,136,.1); color: var(--green); background: rgba(0,255,136,.012); }
-    .metric-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.035); }
-    .m-bar { flex: 1; height: 3px; background: rgba(255,255,255,.05); border-radius: 2px; overflow: hidden; }
-    .m-fill { height: 100%; width: 0; border-radius: 2px; transition: width 1.2s cubic-bezier(.23,1,.32,1); }
+    .ctag { padding: 3px 11px; border-radius: 20px; font-family: var(--mono); font-size: 10px; letter-spacing: 1px; border: 1px solid rgba(0,240,255,.16); color: var(--cyan); background: rgba(0,240,255,.03); }
+    .ctag.m { border-color: rgba(255,0,168,.2); color: #f472b6; background: rgba(255,0,168,.03); }
+    .ctag.p { border-color: rgba(139,92,246,.22); color: var(--violet); background: rgba(139,92,246,.04); }
+    .ctag.g { border-color: rgba(0,255,136,.2); color: var(--green); background: rgba(0,255,136,.03); }
+    .metric-row { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.06); }
+    .m-bar { flex: 1; height: 4px; background: rgba(255,255,255,.06); border-radius: 2px; overflow: hidden; }
+    .m-fill { height: 100%; width: 0; border-radius: 2px; transition: width 1.2s var(--ease); }
     .m-fill.c { background: linear-gradient(90deg, var(--cyan), var(--purple)); }
     .m-fill.g { background: linear-gradient(90deg, var(--green), var(--cyan)); }
-    .m-lbl { font-family: var(--mono); font-size: 11px; color: var(--muted); min-width: 28px; text-align: right; }
+    .m-lbl { font-family: var(--mono); font-size: 11px; color: var(--muted); min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
 
-    /* CTA Buttons */
-    .c-btn { display: inline-flex; align-items: center; gap: 9px; padding: 12px 28px; border-radius: 5px; font-family: var(--sans); font-weight: 600; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all .3s; }
-    .c-btn.pri { border: 1px solid var(--cyan); color: var(--cyan); background: rgba(0,240,255,.035); }
-    .c-btn.pri:hover { background: rgba(0,240,255,.1); box-shadow: 0 0 30px rgba(0,240,255,.2); transform: translateY(-2px); }
-    .c-btn.sec { border: 1px solid rgba(139,92,246,.3); color: var(--purple); background: rgba(139,92,246,.03); }
-    .c-btn.sec:hover { background: rgba(139,92,246,.1); box-shadow: 0 0 20px rgba(139,92,246,.2); }
-
-    /* Metrics */
-    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; max-width: 1200px; margin: 60px auto 0; }
-    .m-card { text-align: center; padding: 28px 20px; border: 1px solid rgba(0,240,255,.06); border-radius: 12px; background: rgba(0,240,255,.012); transition: all .3s; }
-    .m-card:hover { border-color: rgba(0,240,255,.2); transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
-    .m-icon { font-size: 28px; display: block; margin-bottom: 10px; }
-    .m-num { font-family: 'Orbitron', monospace; font-size: 32px; font-weight: 800; background: linear-gradient(135deg, var(--cyan), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .m-lbl { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 2px; text-transform: uppercase; margin-top: 6px; }
-
-    /* SAHA31 */
+    /* SAHA31 Layers + Orbit + 6-Plane Instrumented Stack + Coverage Donut */
     #saha31 { background: linear-gradient(180deg, transparent, rgba(0,240,255,.01), transparent); }
-    .saha-layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1200px; margin: 0 auto; }
-    .saha-layer { padding: 24px 20px; border: 1px solid rgba(0,240,255,.06); border-radius: 10px; background: rgba(0,240,255,.01); text-align: center; transition: all .3s; position: relative; overflow: hidden; }
-    .saha-layer::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--cyan), transparent); transition: left .5s; }
-    .saha-layer:hover { border-color: rgba(0,240,255,.2); transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,.4); }
-    .saha-layer:hover::before { left: 100%; }
-    .saha-layer .num { font-family: 'Orbitron', monospace; font-size: 28px; font-weight: 800; color: var(--cyan); display: block; margin-bottom: 6px; }
-    .saha-layer .name { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+    .saha-layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1280px; margin: 0 auto; }
+    .saha-layer { padding: 22px 18px; border-radius: 12px; text-align: center; }
+    .saha-layer:hover { --hover-y: -5px; border-color: rgba(0,240,255,.28) !important; box-shadow: inset 0 1px 0 var(--specular-top), 0 16px 36px rgba(0,0,0,.45), var(--glow); }
+    .saha-layer .num { font-family: 'Orbitron', monospace; font-size: 26px; font-weight: 800; color: var(--cyan); display: block; margin-bottom: 6px; }
+    .saha-layer .name { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+    .subblock { margin-top: 52px; }
+    .subhead { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; font-weight: 700; }
+    .archgrid { display: grid; grid-template-columns: 290px 1fr; gap: 28px; align-items: start; }
+    .orbit { border-radius: 16px; padding: 20px; text-align: center; }
+    .orbit:hover { --hover-y: -5px; box-shadow: inset 0 1px 0 var(--specular-top), var(--depth-lg), var(--glow); }
+    .orbit svg { width: 100%; max-width: 240px; margin: 0 auto; display: block; transform: perspective(720px) rotateX(12deg); transition: transform .55s var(--ease); }
+    .orbit:hover svg { transform: perspective(720px) rotateX(0deg) scale(1.03); }
+    .orbit .cap { font-size: 11.5px; color: var(--dim); margin-top: 12px; line-height: 1.5; }
+    .orbitring { animation: spin 44s linear infinite; transform-origin: 130px 130px; }
+    .orbitring.r2 { animation: spin 66s linear infinite reverse; transform-origin: 130px 130px; }
+    .stack { display: grid; gap: 10px; }
+    .stack:hover .layer:not(:hover) { opacity: .78; }
+    .layer { display: grid; grid-template-columns: 64px 1fr 186px; gap: 14px; align-items: center; border-radius: 12px; padding: 13px 16px; --accent: var(--cyan); }
+    .layer:nth-child(1) { --accent: var(--orange); } .layer:nth-child(2) { --accent: var(--green); } .layer:nth-child(3) { --accent: var(--violet); } .layer:nth-child(4) { --accent: var(--red); } .layer:nth-child(5) { --accent: var(--blue); } .layer:nth-child(6) { --accent: #94a3b8; }
+    .layer::before { content: ''; position: absolute; left: 0; top: 14%; bottom: 14%; width: 2.5px; border-radius: 2px; background: var(--accent); opacity: .72; box-shadow: 0 0 12px var(--accent); }
+    .layer:hover { --hover-y: -3px; --sc: 1.01; box-shadow: inset 0 1px 0 var(--specular-top), 0 20px 44px rgba(0,0,0,.48); }
+    .lid { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 800; color: #fff; }
+    .l1c { background: linear-gradient(135deg, #fb923c, #ea580c); } .l2c { background: linear-gradient(135deg, #34d399, #059669); } .l3c { background: linear-gradient(135deg, #a78bfa, #7c3aed); } .l4c { background: linear-gradient(135deg, #f87171, #dc2626); } .l5c { background: linear-gradient(135deg, #60a5fa, #2563eb); } .l6c { background: linear-gradient(135deg, #94a3b8, #475569); }
+    .lname { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .ldesc { font-size: 11.5px; color: var(--dim); line-height: 1.45; }
+    .m { font-family: var(--mono); font-size: 10.5px; color: var(--dim); text-align: right; margin-bottom: 5px; font-variant-numeric: tabular-nums; }
+    .lbar, .covbar { height: 6px; background: rgba(255,255,255,.05); border-radius: 4px; overflow: hidden; }
+    .lbar i, .covbar i { display: block; height: 100%; border-radius: 4px; width: var(--w); transform-origin: left; transform: scaleX(1); }
+    .rv-wait .lbar i, .rv-wait .covbar i { transform: scaleX(0); }
+    .rv-wait.in .lbar i, .rv-wait.in .covbar i { animation: barIn 1.3s .12s var(--ease) forwards; }
+    @keyframes barIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .formula { border-radius: 12px; padding: 15px 18px; font-size: 12.5px; color: var(--muted); margin-top: 14px; overflow-wrap: anywhere; }
+    .formula b { color: var(--green); }
+    .cov { display: grid; grid-template-columns: 1fr 310px; gap: 28px; align-items: start; }
+    .covrow { display: grid; grid-template-columns: 230px 1fr 64px; gap: 12px; align-items: center; margin-bottom: 10px; padding: 6px 8px; border-radius: 8px; font-size: 12.5px; transition: opacity .25s, background .25s; }
+    .cov:has(.covrow:hover) .covrow:not(:hover) { opacity: .55; }
+    .covrow:hover { background: rgba(255,255,255,.025); }
+    .covrow .name { color: var(--muted); }
+    .covrow .pct { font-family: var(--mono); text-align: right; color: var(--ink); font-weight: 700; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+    .donut-wrap { border-radius: 16px; padding: 24px; text-align: center; }
+    .donumid { position: relative; width: 196px; height: 196px; margin: 0 auto; }
+    .donumid svg { width: 100%; height: 100%; display: block; transform: rotate(-90deg); }
+    .donutseg { fill: none; stroke-width: 22; stroke-dashoffset: var(--off, 0); transition: stroke-dashoffset 1.7s var(--ease); }
+    .donumid.rv-wait { opacity: 1; --rv-y: 0px; filter: none; }
+    .donumid.rv-wait .donutseg { stroke-dashoffset: 490; }
+    .donumid.rv-wait.in .donutseg { stroke-dashoffset: var(--off, 0); }
+    .donumid .num { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -62%); font-family: 'Orbitron', var(--mono); font-size: 36px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .donumid .lbl { position: absolute; top: 50%; left: 50%; transform: translate(-50%, 16px); font-family: var(--mono); font-size: 9px; color: var(--dim); letter-spacing: 1.4px; white-space: nowrap; }
+    .lgd { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; font-size: 10.5px; color: var(--muted); }
+    .lgd i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
 
-    /* Methodology */
+    /* Methodology: Timeline + 8-Check Release Gate + 3D Gate Demo + 5 Stages + 6 Outcome Services */
     #methodology { background: linear-gradient(180deg, transparent, rgba(139,0,255,.01), transparent); }
-    .timeline { position: relative; max-width: 900px; margin: 60px auto 0; padding-left: 50px; }
+    .timeline { position: relative; max-width: 960px; margin: 48px auto 0; padding-left: 50px; }
     .timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, var(--cyan), var(--purple), var(--magenta)); }
-    .t-step { position: relative; margin-bottom: 50px; display: flex; align-items: flex-start; gap: 30px; }
-    .t-node { position: absolute; left: -41px; top: 4px; width: 12px; height: 12px; border: 2px solid var(--cyan); border-radius: 50%; background: var(--bg); box-shadow: 0 0 12px var(--cyan); z-index: 2; }
+    .t-step { position: relative; margin-bottom: 34px; display: flex; align-items: flex-start; gap: 30px; }
+    .t-node { position: absolute; left: -41px; top: 18px; width: 12px; height: 12px; border: 2px solid var(--cyan); border-radius: 50%; background: var(--bg); box-shadow: 0 0 12px var(--cyan); z-index: 2; }
     .t-num { font-family: 'Orbitron', monospace; font-size: 11px; color: var(--cyan); letter-spacing: 2px; margin-bottom: 6px; }
-    .t-content { width: 100%; }
+    .t-content { width: 100%; padding: 20px 24px; border-radius: 12px; }
+    .t-content:hover { --hover-y: -3px; }
     .t-content h4 { font-family: 'Orbitron', monospace; font-size: 14px; color: #fff; margin-bottom: 8px; }
     .t-content p { color: var(--muted); font-size: 13.5px; line-height: 1.8; }
     .t-step.even { flex-direction: row-reverse; text-align: right; }
 
-    /* Contact */
+    .gates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; perspective: 1100px; }
+    .gates.rv-wait { opacity: 1; --rv-y: 0px; filter: none; }
+    .gate { border-radius: 12px; padding: 16px 16px 34px; opacity: 1; --gate-y: 0px; transform: perspective(900px) translate3d(0, var(--gate-y), 0); transition: opacity .55s var(--ease), box-shadow .55s var(--ease), border-color .5s, transform .55s var(--ease); }
+    .gates.rv-wait .gate { opacity: .42; --gate-y: 0px; }
+    .gates.rv-wait.in .gate { opacity: 1; --gate-y: -5px; border-color: rgba(0,240,255,.32) !important; }
+    .gates.rv-wait.in .gate:nth-child(1) { transition-delay: 100ms; } .gates.rv-wait.in .gate:nth-child(2) { transition-delay: 260ms; } .gates.rv-wait.in .gate:nth-child(3) { transition-delay: 420ms; } .gates.rv-wait.in .gate:nth-child(4) { transition-delay: 580ms; }
+    .gates.rv-wait.in .gate:nth-child(5) { transition-delay: 740ms; } .gates.rv-wait.in .gate:nth-child(6) { transition-delay: 900ms; } .gates.rv-wait.in .gate:nth-child(7) { transition-delay: 1060ms; } .gates.rv-wait.in .gate:nth-child(8) { transition-delay: 1220ms; }
+    .gate:hover { --gate-y: -8px !important; transition-delay: 0ms !important; box-shadow: inset 0 1px 0 var(--specular-top), 0 22px 50px rgba(0,0,0,.5), var(--glow); }
+    .gate .gn { font-family: var(--mono); font-size: 10.5px; color: var(--cyan); letter-spacing: 1.2px; font-weight: 700; }
+    .gate .gt { font-size: 13px; font-weight: 700; margin: 6px 0 4px; color: var(--ink); }
+    .gate .gd { font-size: 11.5px; color: var(--dim); line-height: 1.45; }
+    .gate::before { content: "PASS"; position: absolute; bottom: 11px; right: 12px; font-family: var(--mono); font-size: 8.5px; color: var(--green); border: 1px solid rgba(0,255,136,.45); background: rgba(0,255,136,.08); border-radius: 10px; padding: 2px 8px; letter-spacing: .8px; font-weight: 700; }
+    .gates.rv-wait:not(.in) .gate::before { content: "PENDING"; color: var(--dim); border-color: var(--line2); background: transparent; }
+    .shipstamp { display: inline-block; margin-top: 20px; padding: 8px 16px; border-radius: 10px; border: 1px solid rgba(0,255,136,.38); background: rgba(0,255,136,.07); font-family: var(--mono); font-size: 13px; color: var(--green); font-weight: 800; letter-spacing: 3.5px; }
+    .gates.rv-wait:not(.in) + .shipstamp { opacity: 0; transform: scale(1.14); }
+    .gates.rv-wait.in + .shipstamp { opacity: 1; transform: scale(1); transition: opacity .55s 1.4s var(--ease), transform .55s 1.4s var(--ease); }
+    .gdemo { margin-top: 22px; border-radius: 16px; }
+    .gdemo canvas { width: 100%; height: 310px; display: block; background: radial-gradient(650px 250px at 50% 0%, rgba(0,240,255,.065), transparent), #04070c; }
+    .gdemo .cap { padding: 14px 18px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); display: flex; gap: 14px; align-items: center; flex-wrap: wrap; background: rgba(3,3,8,.72); }
+    .gdemo .replay { margin-left: auto; border: 1px solid var(--line2); background: rgba(0,240,255,.06); color: var(--cyan); font-family: var(--mono); font-size: 10.5px; letter-spacing: 1.2px; padding: 7px 14px; border-radius: 14px; cursor: pointer; font-weight: 700; }
+
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; }
+    .step { border-radius: 13px; padding: 18px; overflow: visible; }
+    .step:hover { --hover-y: -5px; }
+    .step .sn { font-family: 'Orbitron', var(--mono); font-size: 26px; font-weight: 800; color: rgba(255,255,255,.07); position: absolute; top: 10px; right: 14px; }
+    .step h4 { font-size: 13.5px; margin: 12px 0 6px; font-weight: 700; color: var(--ink); }
+    .step p { font-size: 12px; color: var(--dim); line-height: 1.5; }
+
+    .svcs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .svc { border-radius: 14px; padding: 22px; }
+    .svc:hover { --hover-y: -6px; border-color: rgba(0,240,255,.28) !important; box-shadow: inset 0 1px 0 var(--specular-top), var(--depth-lg), var(--glow); }
+    .svc .ico { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 18px; margin-bottom: 12px; color: var(--cyan); background: rgba(0,240,255,.06); border: 1px solid rgba(0,240,255,.2); }
+    .svc h3 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .svc p { font-size: 12.5px; color: var(--muted); line-height: 1.58; margin-bottom: 12px; }
+    .svc ul { list-style: none; font-size: 11.5px; color: var(--dim); }
+    .svc li { padding: 3px 0 3px 14px; position: relative; }
+    .svc li::before { content: "â€º"; position: absolute; left: 2px; color: var(--cyan); font-weight: 700; }
+    .svc .tag { position: absolute; top: 14px; right: 14px; font-family: var(--mono); font-size: 9px; letter-spacing: 1px; color: var(--cyan); border: 1px solid rgba(0,240,255,.32); padding: 2px 8px; border-radius: 10px; font-weight: 700; }
+
+    /* Metrics + Edge Table + Mastery Tiers + Toolchain */
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; max-width: 1280px; margin: 40px auto 0; }
+    .m-card { text-align: center; padding: 26px 18px; border-radius: 14px; }
+    .m-card:hover { --hover-y: -5px; border-color: rgba(0,240,255,.28) !important; box-shadow: inset 0 1px 0 var(--specular-top), var(--depth-lg), var(--glow); }
+    .m-icon { font-size: 26px; display: block; margin-bottom: 10px; }
+    .m-num { font-family: 'Orbitron', monospace; font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; background: linear-gradient(135deg, var(--cyan), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .m-lbl { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: 2px; text-transform: uppercase; margin-top: 6px; }
+
+    .vs-wrap { border: 1px solid var(--line2); border-radius: 14px; overflow-x: auto; background: linear-gradient(180deg, var(--glass-top), var(--glass-bot)); backdrop-filter: blur(10px); }
+    .vs { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .vs th, .vs td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+    .vs thead th { background: rgba(15,23,42,.85); font-family: var(--mono); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+    .vs thead th.us { color: var(--cyan); background: rgba(0,240,255,.08); border-left: 1px solid rgba(0,240,255,.2); border-right: 1px solid rgba(0,240,255,.2); }
+    .vs .no { color: var(--red); font-weight: 600; }
+    .vs td.us { background: rgba(0,240,255,.04); border-left: 1px solid rgba(0,240,255,.16); border-right: 1px solid rgba(0,240,255,.16); color: var(--ink); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+    .kpi { border-radius: 13px; padding: 18px 20px; }
+    .kpi:hover { --hover-y: -5px; border-color: rgba(0,255,136,.4) !important; }
+    .kpi .n { font-family: 'Orbitron', var(--mono); font-size: 20px; font-weight: 800; color: var(--green); }
+    .kpi .l { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: .6px; text-transform: uppercase; margin-top: 4px; }
+
+    .tiers, .std { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .tier, .stdbox { border-radius: 14px; padding: 20px; }
+    .tier:hover, .stdbox:hover { --hover-y: -5px; }
+    .tier .tv { font-family: var(--mono); font-size: 9.5px; letter-spacing: 2px; color: var(--cyan); text-transform: uppercase; margin-bottom: 8px; font-weight: 700; }
+    .tier h4, .stdbox .sn { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 7px; }
+    .tier p, .stdbox p { font-size: 12px; color: var(--dim); line-height: 1.55; }
+    .tier .wks { margin-top: 12px; font-size: 10.5px; color: var(--muted); border-top: 1px dashed rgba(255,255,255,.08); padding-top: 9px; }
+    .shelf { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tool { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line2); background: rgba(11,14,23,.78); padding: 6px 12px; border-radius: 8px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+    .tool::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); opacity: .7; }
+    .tool b { color: var(--ink); } .tool .tg { color: var(--dim); font-size: 10px; }
+
+    /* FAQ */
+    .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; }
+    .qa { border-radius: 13px; }
+    .qa:hover { --hover-y: -3px; }
+    .qa summary { cursor: pointer; padding: 16px 42px 16px 18px; font-size: 13.5px; font-weight: 700; list-style: none; display: flex; gap: 10px; color: var(--ink); position: relative; }
+    .qa[open] summary { color: var(--cyan); }
+    .qa summary::before { content: "Q"; color: var(--cyan); border: 1px solid rgba(0,240,255,.3); border-radius: 50%; width: 22px; height: 22px; display: grid; place-items: center; font-size: 10px; flex: 0 0 auto; font-family: var(--mono); }
+    .qa summary::after { content: "+"; position: absolute; right: 18px; top: 14px; font-size: 16px; color: var(--dim); transition: transform .28s var(--ease); }
+    .qa[open] summary::after { transform: rotate(45deg); color: var(--cyan); }
+    .qa summary::-webkit-details-marker { display: none; }
+    .qa .abody { padding: 0 18px 18px 50px; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+
+    /* Contact CTA Band + Footer + Mobile CTA + ToTop */
     #contact { background: linear-gradient(180deg, transparent, rgba(0,240,255,.015), transparent); text-align: center; }
+    .cta-band { border-radius: 22px; padding: 52px 44px; text-align: center; }
     .contact-title { font-family: 'Orbitron', monospace; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; color: #fff; margin-bottom: 16px; }
     .contact-title em { font-style: normal; background: linear-gradient(135deg, var(--cyan), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .contact-desc { color: var(--muted); font-size: 15px; line-height: 1.8; max-width: 600px; margin: 0 auto 36px; }
-    .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-
-    /* Footer */
-    footer { position: relative; z-index: 10; padding: 30px 48px; border-top: 1px solid rgba(0,240,255,.06); display: flex; justify-content: space-between; align-items: center; }
+    .contact-desc { color: var(--muted); font-size: 15px; line-height: 1.8; max-width: 640px; margin: 0 auto 30px; }
+    .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    footer { position: relative; z-index: 10; padding: 30px 48px; border-top: 1px solid rgba(0,240,255,.08); display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
     .foot-txt { font-family: var(--mono); font-size: 11px; color: var(--dim); letter-spacing: 2px; }
-    .foot-links { display: flex; gap: 22px; }
+    .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
     .foot-links a { color: var(--dim); text-decoration: none; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; transition: color .3s; font-family: var(--mono); }
     .foot-links a:hover { color: var(--cyan); }
+    #totop { position: fixed; right: 22px; bottom: 86px; z-index: 95; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line2); background: rgba(11,14,23,.88); color: var(--cyan); font-size: 18px; display: grid; place-items: center; cursor: pointer; opacity: 0; transform: translateY(16px); pointer-events: none; transition: .35s var(--ease); backdrop-filter: blur(12px); font-weight: 700; }
+    #totop.on { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .mcta { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; background: rgba(3,3,8,.92); backdrop-filter: blur(16px); border-top: 1px solid var(--line2); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); gap: 10px; }
+    .mcta .btn { flex: 1; padding: 11px 10px; font-size: 12px; }
 
     /* Animations */
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
@@ -196,90 +432,156 @@
     @keyframes scrollDown { 0% { top: 7px; opacity: 1; } 100% { top: 18px; opacity: 0; } }
     @keyframes loadFill { to { width: 100%; } }
     @keyframes hexSpin { to { transform: rotate(360deg); } }
-    @keyframes glitchText { 0% { text-shadow: 2px 0 var(--cyan), -2px 0 var(--magenta); } 25% { text-shadow: -2px 0 var(--cyan), 2px 0 var(--magenta); } 50% { text-shadow: 2px 2px var(--cyan), -2px -2px var(--magenta); } 75% { text-shadow: -1px 0 var(--cyan), 1px 0 var(--magenta); } 100% { text-shadow: none; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
+    @media (max-width: 980px) {
+      .hero-split, .about-grid, .cov, .archgrid { grid-template-columns: 1fr; }
+      .exp-grid { grid-template-columns: repeat(2, 1fr); }
+      .exp-card, .exp-grid .exp-card:nth-child(1), .exp-grid .exp-card:nth-child(2), .exp-grid .exp-card:nth-child(6) { grid-column: span 1; display: block; }
+      .exp-grid .exp-card:nth-child(6) .card-ic { margin-bottom: 18px; }
+      .exp-grid .exp-card:nth-child(6) p { margin-bottom: 14px; }
+      .gates, .tiers, .std, .svcs { grid-template-columns: 1fr 1fr; }
+      .flow { grid-template-columns: 1fr 1fr; }
+    }
     @media (max-width: 900px) {
       .hamburger { display: flex; }
       nav { padding: 14px 18px; flex-wrap: wrap; }
-      .nav-logo { font-size: 13px; }
-      .nav-logo small { font-size: 8px; letter-spacing: 4px; }
+      .nav-logo { font-size: 13px; } .nav-logo small { font-size: 8px; letter-spacing: 4px; }
       .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; flex-direction: column; background: rgba(3,3,8,.97); backdrop-filter: blur(24px); padding: 20px; gap: 16px; border-bottom: 1px solid rgba(0,240,255,.1); box-shadow: 0 20px 40px rgba(0,0,0,.5); }
       .nav-links.open { display: flex; }
       .nav-links a { font-size: 14px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.04); }
       .nav-links a::after { display: none; }
       .nav-cta { text-align: center; margin-top: 8px; }
-      .about-grid { grid-template-columns: 1fr; }
-      .hero-stats { flex-direction: column; gap: 18px; align-items: center; }
-      section { padding: 70px 22px; }
-      #contact { padding: 80px 22px; }
+      .wrap { padding: 0 22px; }
+      section { padding: 70px 0; }
       footer { padding: 24px 22px; }
-      .exp-grid { grid-template-columns: 1fr; }
-      .about-visual { height: 300px; }
       .t-step, .t-step.even { flex-direction: column !important; text-align: left !important; }
-      .t-content { width: 100% !important; }
-      .t-node { left: 18px !important; }
-      .timeline::before { left: 18px !important; }
-      .timeline { padding-left: 40px; }
+      .t-node { left: 18px !important; } .timeline::before { left: 18px !important; } .timeline { padding-left: 40px; }
       .saha-layers { grid-template-columns: 1fr 1fr; }
-      .metrics-grid { grid-template-columns: 1fr 1fr; }
       .cursor-ring, .cursor-dot { display: none; }
-      body { cursor: auto; }
       .apex-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
     }
-    @media (max-width: 600px) {
-      nav { padding: 12px 14px; }
-      .hero-title { letter-spacing: 0; }
-      section { padding: 56px 16px; }
-      #contact { padding: 60px 16px; }
-      footer { padding: 20px 16px; }
-      .section-title { font-size: clamp(1.5rem, 5vw, 2rem); }
-      .section-header { margin-bottom: 44px; }
-      .hero-sub { font-size: 10px; letter-spacing: 3px; }
-      .c-btn { padding: 10px 18px; font-size: 11px; letter-spacing: 1px; }
-      .contact-links { flex-direction: column; align-items: center; gap: 10px; }
+    @media (max-width: 760px) {
+      .mcta { display: flex; } #totop { bottom: 124px; } footer { padding-bottom: 92px; }
+      .hero-content { padding: 0 10px; } .hero-scroll { display: none; }
+      .layer { grid-template-columns: 52px 1fr; } .layer > div:last-child { grid-column: 2; }
+      .covrow { grid-template-columns: 1fr 56px; } .covrow .covbar { grid-column: 1 / -1; order: 3; }
+      .kpi-grid, .faq { grid-template-columns: 1fr; }
+      .cta-band { padding: 36px 20px; }
+    }
+    @media (max-width: 640px) { #heroCine { display: none !important; } }
+    @media (max-width: 580px) {
+      .exp-grid, .gates, .tiers, .std, .svcs, .flow, .saha-layers, .metrics-grid, .cred-grid { grid-template-columns: 1fr; }
+      .vs th, .vs td { padding: 10px 11px; font-size: 11.5px; }
+      .hero-title .l3 { font-size: .42em; letter-spacing: 3px; }
       footer { flex-direction: column; text-align: center; }
-      .about-text h3 { font-size: 16px; }
-      .about-text p { font-size: 13px; }
-      .cred-grid { grid-template-columns: 1fr; }
-      .cred { font-size: 11px; }
     }
-    @media (max-width: 500px) {
-      .saha-layers { grid-template-columns: 1fr; }
-      .metrics-grid { grid-template-columns: 1fr; }
-      .hero-title .l3 { font-size: .38em; letter-spacing: 4px; }
-      .hero-stats { gap: 14px; }
-      .h-stat .num { font-size: 26px; }
-      .exp-card { padding: 22px 18px; }
-      .exp-card h3 { font-size: 11px; }
+    @media (prefers-reduced-motion: reduce) {
+      #loader, .cursor-ring, .cursor-dot, #glow, .scanlines, #heroCine { display: none !important; }
+      .reveal, .reveal.rev-wait, .rv, .rv.rv-wait { opacity: 1 !important; transform: none !important; filter: none !important; --rv-y: 0px !important; transition: none !important; }
+      .ticker .track, .orbitring, .orbitring.r2 { animation: none !important; }
+      .lbar i, .covbar i { transform: scaleX(1) !important; animation: none !important; }
+      .gate, .gates.rv-wait .gate, .shipstamp { opacity: 1 !important; transform: none !important; --gate-y: 0px !important; transition: none !important; }
+      .donumid.rv-wait .donutseg { stroke-dashoffset: var(--off, 0) !important; }
+      .apex-card, .c-btn, .btn { --hover-y: 0px !important; --rx: 0deg !important; --ry: 0deg !important; --sc: 1 !important; --mag-x: 0px !important; --mag-y: 0px !important; transform: none !important; }
+      .apex-card::after { display: none !important; }
     }
-    @media (min-width: 1800px) { .wrap { max-width: 1100px; } }
   </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://deepanjansaha.com/#person",
+      "name": "Dr. Deepanjan Saha",
+      "jobTitle": "Chief AI Security & Cybersecurity Red Team Architect",
+      "url": "https://deepanjansaha.com/",
+      "email": "deepanjan@deepanjansaha.com",
+      "description": "Independent Chief Principal Red Team Architect specializing in deterministic out-of-model AI/MCP containment, microVM isolation, offensive red-team operations, 14-to-30 day M&A technical security diligence, and post-quantum readiness for Fortune 500, Tier-1 BFSI, and Defense/Aerospace enterprises.",
+      "knowsAbout": [
+        "AI Security Red Teaming",
+        "Cybersecurity Red Team Architecture",
+        "Model Context Protocol (MCP) Containment",
+        "MicroVM Isolation",
+        "MITRE ATLAS",
+        "DORA TLPT",
+        "CNSA 2.0 Post-Quantum Cryptography Migration"
+      ],
+      "sameAs": [
+        "https://github.com/drdeepanjansaha",
+        "https://www.linkedin.com/in/1deep",
+        "https://orcid.org/0009-0008-9040-8224"
+      ]
+    },
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "https://deepanjansaha.com/#organization",
+      "name": "Dr. Deepanjan Saha - Independent AI & Cybersecurity Red Team Practice",
+      "url": "https://deepanjansaha.com/",
+      "founder": { "@id": "https://deepanjansaha.com/#person" },
+      "areaServed": [
+        { "@type": "Place", "name": "Global" },
+        { "@type": "Country", "name": "India" },
+        { "@type": "Country", "name": "United States" },
+        { "@type": "Place", "name": "European Union" }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kolkata",
+        "addressRegion": "West Bengal",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://github.com/drdeepanjansaha",
+        "https://www.linkedin.com/in/1deep"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://deepanjansaha.com/#website",
+      "url": "https://deepanjansaha.com/",
+      "name": "Dr. Deepanjan Saha | Chief AI Security & Cybersecurity Red Team Architect",
+      "publisher": { "@id": "https://deepanjansaha.com/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://deepanjansaha.com/#breadcrumbs",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://deepanjansaha.com/" }
+      ]
+    }
+  ]
+}
+</script>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 </head>
 <body>
 
 <!-- Loader -->
-<div id="loader">
+<div id="loader" aria-hidden="true">
   <div class="loader-hex-wrap">
     <div class="loader-hex"></div>
-    <div class="loader-hex-icon">⚡</div>
+    <div class="loader-hex-icon">âš¡</div>
   </div>
   <div class="loader-label">INITIALIZING SECURITY PROTOCOLS</div>
   <div class="loader-bar"><div class="loader-fill"></div></div>
 </div>
 
-<!-- Cursor -->
-<div class="cursor-ring" id="cRing"></div>
-<div class="cursor-dot" id="cDot"></div>
+<!-- Cursor & Ambient Key Light -->
+<div class="cursor-ring" id="cRing" aria-hidden="true"></div>
+<div class="cursor-dot" id="cDot" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
 
 <!-- Backgrounds -->
-<canvas id="matrix"></canvas>
-<canvas id="particles"></canvas>
-<div class="grid-bg"></div>
-<div class="scanlines"></div>
-<div class="vignette"></div>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
 
 <!-- Nav -->
-<nav id="nav">
+<nav id="nav" aria-label="Primary">
   <div class="nav-logo">DEEPANJAN<small>SAHA // SEC</small></div>
   <button class="hamburger" id="hamburger" aria-label="Toggle menu">
     <span></span><span></span><span></span>
@@ -291,46 +593,87 @@
     <li><a href="#methodology">Methodology</a></li>
     <li><a href="#metrics">Track Record</a></li>
     <li><a href="#apex100">Apex 100</a></li>
-    <li><a href="#contact" class="nav-cta">◈ Contact</a></li>
+    <li><a href="#contact" class="nav-cta">â—ˆ Contact</a></li>
   </ul>
 </nav>
 
 <!-- Hero -->
 <section id="hero">
+  <div class="hero-floor" aria-hidden="true"></div>
+  <canvas id="heroCine" aria-hidden="true"></canvas>
   <div class="hero-content" id="heroContent">
-    <div class="hero-badge"><div class="dot"></div>Available for Engagement — Q1 2027</div>
-    <h1 class="hero-title">
-      <span class="l1">CHIEF AI SECURITY</span>
-      <span class="l2">RED TEAM PRINCIPAL</span>
-      <span class="l3">// CHIEF CYBERSECURITY ARCHITECT //</span>
-    </h1>
-    <p class="hero-sub"><span>SAHA31 FRAMEWORK</span> // 15+ YEARS // 47 CVEs // 200+ PENTESTS // MITRE ATLAS EXPERT</p>
-    <div class="hero-stats" id="heroStats">
-      <div class="h-stat"><div class="num" data-target="15">0</div><div class="lbl">Years Experience</div></div>
-      <div class="h-stat"><div class="num" data-target="200">0</div><div class="lbl">Pentest Engagements</div></div>
-      <div class="h-stat"><div class="num" data-target="47">0</div><div class="lbl">CVEs Discovered</div></div>
-      <div class="h-stat"><div class="num" data-target="12">0</div><div class="lbl">Patents Filed</div></div>
+    <div class="hero-split">
+      <div>
+        <div class="hero-badge"><div class="dot"></div>Available for Engagement â€” Q1 2027</div>
+        <h1 class="hero-title">
+          <span class="l1">CHIEF AI SECURITY</span>
+          <span class="l2">RED TEAM PRINCIPAL</span>
+          <span class="l3">// CHIEF CYBERSECURITY ARCHITECT //</span>
+        </h1>
+        <p class="hero-sub"><span>SAHA31 FRAMEWORK</span> // 15+ YEARS // 47 CVEs // 200+ PENTESTS // MITRE ATLAS EXPERT</p>
+        <p class="hero-law">Defense-in-depth for LLM and agentic systems on one organizing law â€” <b>Residual Risk = âˆ P(layer&nbsp;i&nbsp;misses)</b> â€” turning the 100-attack endgame catalog into six instrumented layers, an 8-check release gate, and a continuous meta-loop <b>M(t)</b>.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Book an Architecture Review â†’</a>
+          <a class="btn phone" href="https://wa.me/919831743870" rel="noopener nofollow">WhatsApp +91 98317 43870</a>
+          <a class="btn ghost" href="#saha31">See the 100-Attack Matrix</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><b>MITRE ATLAS</b> mapped</span>
+          <span class="chip"><b>OWASP LLM Top 10</b></span>
+          <span class="chip"><b>NIST GenAI</b> profile</span>
+          <span class="chip">Agentic Â· MCP Â· RAG</span>
+          <span class="chip">Multi-turn Â· Multilingual</span>
+        </div>
+      </div>
+      <div>
+        <div class="term apex-card" data-tilt="3.5" role="img" aria-label="Terminal showing an AI release gate passing all eight checks with per-layer catch rates and residual risk 0.000394 percent">
+          <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">release-gate Â· saha31 Â· live</span></div>
+          <pre id="termBody"><span class="tl t-dim">$ saha31 gate --model atlas-core v5 --layers L1..L6</span><span class="tl t-dim">[gate] corpus: 100 attacks Â· 6 families Â· versioned  âœ“</span><span class="tl t-dim">[L1] input-plane      catch 94.2%  PASS</span><span class="tl t-dim">[L2] knowledge-plane  catch 91.7%  PASS</span><span class="tl t-dim">[L3] model-plane      catch 88.4%  PASS  (weak: GCG-family)</span><span class="tl t-dim">[L4] agentic-plane    catch 93.1%  PASS  kill-switch verified</span><span class="tl t-dim">[L5] egress-plane     catch 95.6%  PASS</span><span class="tl t-dim">[L6] governance       M(t) mutation 3 new variants fed to CI</span><span class="tl t-dim">[law]  residual = .058Ã—.083Ã—.116Ã—.069Ã—.044Ã—.200 = 0.000394%</span><span class="tl t-green">[gate] G1â€“G8 â€¦ 8/8 PASS Â· structural OK â†’ SHIP âœ“</span></pre>
+        </div>
+      </div>
     </div>
-    <div class="hero-scroll"><span>SCROLL TO EXPLORE</span><div class="scroll-mouse"></div></div>
+    <div class="hero-stats" id="heroStats">
+      <div class="h-stat apex-card" data-tilt="3"><div class="num" data-target="15">15+</div><div class="lbl">Years Experience</div></div>
+      <div class="h-stat apex-card" data-tilt="3"><div class="num" data-target="200">200+</div><div class="lbl">Pentest Engagements</div></div>
+      <div class="h-stat apex-card" data-tilt="3"><div class="num" data-target="47">47+</div><div class="lbl">CVEs Discovered</div></div>
+      <div class="h-stat apex-card" data-tilt="3"><div class="num" data-target="12">12+</div><div class="lbl">Patents Filed</div></div>
+    </div>
   </div>
+  <div class="hero-scroll"><span>SCROLL TO EXPLORE</span><div class="scroll-mouse"></div></div>
 </section>
+
+<!-- Ticker -->
+<div class="ticker" aria-label="Attack catalog vocabulary ticker"><div class="track" id="tickTrack"><span><b>GCG suffix</b></span><em>â—†</em><span><b>many-shot</b></span><em>â—†</em><span><b>crescendo</b></span><em>â—†</em><span><b>echoleak exfil</b></span><em>â—†</em><span><b>MCP manifest</b></span><em>â—†</em><span><b>vector-DB poison</b></span><em>â—†</em><span><b>memory-write review</b></span><em>â—†</em><span><b>kill-switch</b></span><em>â—†</em><span><b>capability-union</b></span><em>â—†</em><span><b>refusal-invariance</b></span><em>â—†</em><span><b>G8 structural</b></span><em>â—†</em><span><b>residual risk</b></span><em>â—†</em><span><b>M(t) mutation</b></span><em>â—†</em><span><b>canary holdout</b></span><em>â—†</em><span><b>deploy-shape quant</b></span><em>â—†</em><span><b>zero-width char</b></span><em>â—†</em><span><b>RAG trust tier</b></span><em>â—†</em><span><b>egress allowlist</b></span><em>â—†</em><span><b>prompt fuzzing</b></span><em>â—†</em><span><b>PAIR jailbreak</b></span><em>â—†</em><span><b>membership inference</b></span><em>â—†</em><span><b>alignment tax</b></span><em>â—†</em><span><b>GCG suffix</b></span><em>â—†</em><span><b>many-shot</b></span><em>â—†</em><span><b>crescendo</b></span><em>â—†</em><span><b>echoleak exfil</b></span><em>â—†</em><span><b>MCP manifest</b></span><em>â—†</em><span><b>vector-DB poison</b></span><em>â—†</em><span><b>memory-write review</b></span><em>â—†</em><span><b>kill-switch</b></span><em>â—†</em><span><b>capability-union</b></span><em>â—†</em><span><b>refusal-invariance</b></span><em>â—†</em><span><b>G8 structural</b></span><em>â—†</em><span><b>residual risk</b></span><em>â—†</em><span><b>M(t) mutation</b></span><em>â—†</em><span><b>canary holdout</b></span><em>â—†</em><span><b>deploy-shape quant</b></span><em>â—†</em><span><b>zero-width char</b></span><em>â—†</em><span><b>RAG trust tier</b></span><em>â—†</em><span><b>egress allowlist</b></span><em>â—†</em><span><b>prompt fuzzing</b></span><em>â—†</em><span><b>PAIR jailbreak</b></span><em>â—†</em><span><b>membership inference</b></span><em>â—†</em><span><b>alignment tax</b></span><em>â—†</em></div></div>
 
 <!-- About -->
 <section id="about">
   <div class="wrap">
-    <div class="about-text reveal">
-        <span class="section-tag">// 01 — PROFILE</span>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="section-tag">// 01 â€” PROFILE</span>
         <h3>Dr. Deepanjan Saha</h3>
-        <p><strong>Chief AI Security Red Team Principal</strong> and <strong>Chief Cybersecurity Architect</strong> with 15+ years of offensive security, adversarial AI research, and enterprise security architecture leadership. Pioneer of the SAHA31 Framework — a six-layer model for systematic AI security red teaming.</p>
+        <p><strong>Chief AI Security Red Team Principal</strong> and <strong>Chief Cybersecurity Architect</strong> with 15+ years of offensive security, adversarial AI research, and enterprise security architecture leadership. Pioneer of the SAHA31 Framework â€” a six-layer model for systematic AI security red teaming.</p>
         <p>47 CVEs discovered. 200+ penetration test engagements. 12 patents filed. MITRE ATLAS contributor. Trusted advisor to Fortune 500 CISOs, government agencies, and AI labs worldwide. Built and led security programs protecting billions in enterprise and national infrastructure value.</p>
+        <p>As a <strong>CAISO (Certified AI Security Officer)</strong>, Dr. Saha designs defense-in-depth architectures across input, knowledge, model, agentic, egress, and governance planesâ€”cataloging 100 proven endgame attacks aligned to MITRE ATLAS, OWASP LLM Top 10, and NIST GenAI RMF, and gating every release on structural mathematics no checkbox can override.</p>
         <div class="cred-grid">
-          <div class="cred"><span class="ic">🎖️</span> MITRE ATLAS Contributor</div>
-          <div class="cred"><span class="ic">📋</span> 12 Patents Filed</div>
-          <div class="cred"><span class="ic">💎</span> 47 CVEs Discovered</div>
-          <div class="cred"><span class="ic">🏆</span> 15+ Years Experience</div>
-          <div class="cred"><span class="ic">🛡️</span> 30 Security Programs Built</div>
-          <div class="cred"><span class="ic">⚡</span> SAHA31 Framework Creator</div>
+          <div class="cred apex-card"><span class="ic">ðŸŽ–ï¸</span> MITRE ATLAS Contributor</div>
+          <div class="cred apex-card"><span class="ic">ðŸ“‹</span> 12 Patents Filed</div>
+          <div class="cred apex-card"><span class="ic">ðŸ’Ž</span> 47 CVEs Discovered</div>
+          <div class="cred apex-card"><span class="ic">ðŸ†</span> 15+ Years Experience</div>
+          <div class="cred apex-card"><span class="ic">ðŸ›¡ï¸</span> 30 Security Programs Built</div>
+          <div class="cred apex-card"><span class="ic">âš¡</span> SAHA31 Framework Creator</div>
         </div>
+      </div>
+      <div class="factbox apex-card rv" data-tilt="3.5">
+        <div class="monogram">DS</div>
+        <h4>At a glance</h4>
+        <div class="fact"><b>Dr. Deepanjan Saha</b><span>CAISO Â· Chief AI Security Architect</span></div>
+        <div class="fact"><b>100 attacks</b><span>cataloged, one owner layer each</span></div>
+        <div class="fact"><b>6 layers</b><span>input â†’ knowledge â†’ model â†’ agentic â†’ egress â†’ governance</span></div>
+        <div class="fact"><b>8-check gate</b><span>G8 structural: maturity &amp; âˆ-risk caps</span></div>
+        <div class="fact"><b>M(t)</b><span>meta-loop re-attacking defenses monthly</span></div>
+        <div class="fact"><b>standards</b><span>MITRE ATLAS Â· OWASP LLM Â· NIST GenAI</span></div>
+        <div class="fact"><b>contact</b><span><a href="tel:+919831743870">+91 98317 43870</a></span></div>
       </div>
     </div>
   </div>
@@ -340,49 +683,49 @@
 <section id="expertise">
   <div class="wrap">
     <div class="section-header reveal">
-      <span class="section-tag">// 02 — EXPERTISE</span>
+      <span class="section-tag">// 02 â€” EXPERTISE</span>
       <h2 class="section-title">Domain <em>Mastery</em></h2>
       <div class="section-divider"></div>
-      <p class="section-desc">Deep specialization across the full spectrum of cybersecurity and AI security — from penetration testing and red teaming to adversarial machine learning and AI governance.</p>
+      <p class="section-desc">Deep specialization across the full spectrum of cybersecurity and AI security â€” from penetration testing and red teaming to adversarial machine learning and AI governance.</p>
     </div>
     <div class="exp-grid">
-      <div class="exp-card reveal">
-        <div class="card-ic">⚡</div>
+      <div class="exp-card apex-card reveal" data-tilt="3">
+        <div class="card-ic">âš¡</div>
         <h3>AI SECURITY RED TEAMING</h3>
         <p>Systematic adversarial testing of AI/ML systems, LLMs, and agentic workflows. Prompt injection, jailbreaks, data poisoning, model extraction, and adversarial ML attacks mapped to MITRE ATLAS.</p>
         <div class="card-tags"><span class="ctag p">MITRE ATLAS</span><span class="ctag m">LLM Attacks</span><span class="ctag g">Adversarial ML</span></div>
         <div class="metric-row"><div class="m-bar"><div class="m-fill c" data-w="95"></div></div><span class="m-lbl">95%</span></div>
       </div>
-      <div class="exp-card reveal d1">
-        <div class="card-ic">🛡️</div>
+      <div class="exp-card apex-card reveal d1" data-tilt="3">
+        <div class="card-ic">ðŸ›¡ï¸</div>
         <h3>CHIEF CYBERSECURITY ARCHITECT</h3>
         <p>Designed and deployed enterprise-grade security architectures for Fortune 500 organizations, government agencies, and critical infrastructure. Zero Trust, SASE, cloud-native security, and SOC modernization.</p>
         <div class="card-tags"><span class="ctag g">Zero Trust</span><span class="ctag">Cloud Security</span><span class="ctag m">SOC</span><span class="ctag p">NIST CSF</span></div>
         <div class="metric-row"><div class="m-bar"><div class="m-fill g" data-w="100"></div></div><span class="m-lbl">100%</span></div>
       </div>
-      <div class="exp-card reveal d2">
-        <div class="card-ic">🎯</div>
+      <div class="exp-card apex-card reveal d2" data-tilt="3">
+        <div class="card-ic">ðŸŽ¯</div>
         <h3>PENETRATION TESTING</h3>
         <p>200+ offensive security engagements across web, mobile, network, IoT, OT, ICS, and cloud environments. From stealthy APT simulations to full-scope red team exercises.</p>
         <div class="card-tags"><span class="ctag m">Web App</span><span class="ctag p">Mobile</span><span class="ctag g">Network</span><span class="ctag">IoT/OT</span><span class="ctag">Cloud</span></div>
         <div class="metric-row"><div class="m-bar"><div class="m-fill c" data-w="100"></div></div><span class="m-lbl">200+</span></div>
       </div>
-      <div class="exp-card reveal d3">
-        <div class="card-ic">🔬</div>
+      <div class="exp-card apex-card reveal d3" data-tilt="3">
+        <div class="card-ic">ðŸ”¬</div>
         <h3>VULNERABILITY RESEARCH</h3>
         <p>47 CVEs discovered across operating systems, applications, firmware, and AI/ML platforms. Responsible disclosure, exploit development, and patch validation. Expert witness in security litigation.</p>
         <div class="card-tags"><span class="ctag g">CVE</span><span class="ctag m">Exploit Dev</span><span class="ctag p">Firmware</span></div>
         <div class="metric-row"><div class="m-bar"><div class="m-fill g" data-w="47"></div></div><span class="m-lbl">47</span></div>
       </div>
-      <div class="exp-card reveal d1">
-        <div class="card-ic">📋</div>
+      <div class="exp-card apex-card reveal d1" data-tilt="3">
+        <div class="card-ic">ðŸ“‹</div>
         <h3>SECURITY GOVERNANCE</h3>
         <p>CAISO-certified. Built and led 30+ enterprise security programs. CISO advisory, security strategy, compliance frameworks (NIST CSF, NIST AI RMF, ISO 27001, SOC 2, PCI DSS).</p>
         <div class="card-tags"><span class="ctag g">NIST AI RMF</span><span class="ctag">ISO 27001</span><span class="ctag m">SOC 2</span><span class="ctag p">PCI DSS</span></div>
         <div class="metric-row"><div class="m-bar"><div class="m-fill c" data-w="30"></div></div><span class="m-lbl">30+</span></div>
       </div>
-      <div class="exp-card reveal d2">
-        <div class="card-ic">🏗️</div>
+      <div class="exp-card apex-card reveal d2" data-tilt="2.5">
+        <div class="card-ic">ðŸ—ï¸</div>
         <h3>AI SECURITY ARCHITECTURE</h3>
         <p>End-to-end AI security architecture: threat modeling, adversarial testing, model governance, MLOps security, AI supply chain risk, and secure AI system design patterns.</p>
         <div class="card-tags"><span class="ctag m">MLOps</span><span class="ctag p">Model Gov</span><span class="ctag g">AI Supply Chain</span><span class="ctag">NIST AI RMF</span></div>
@@ -396,18 +739,93 @@
 <section id="saha31">
   <div class="wrap">
     <div class="section-header reveal">
-      <span class="section-tag">// 03 — FRAMEWORK</span>
+      <span class="section-tag">// 03 â€” FRAMEWORK</span>
       <h2 class="section-title">SAHA31 <em>Framework</em></h2>
       <div class="section-divider"></div>
-      <p class="section-desc">A proprietary six-layer architecture for systematic AI security red teaming — covering the full attack surface from foundational models to business outcomes.</p>
+      <p class="section-desc">A proprietary six-layer architecture for systematic AI security red teaming â€” covering the full attack surface from foundational models to business outcomes, instrumented with the First Law: Residual Risk = âˆ P(layer i misses).</p>
     </div>
     <div class="saha-layers">
-      <div class="saha-layer reveal"><span class="num">01</span><div class="name">Foundation Models</div></div>
-      <div class="saha-layer reveal d1"><span class="num">02</span><div class="name">Training Data</div></div>
-      <div class="saha-layer reveal d2"><span class="num">03</span><div class="name">Model Weights</div></div>
-      <div class="saha-layer reveal d3"><span class="num">04</span><div class="name">Interface & API</div></div>
-      <div class="saha-layer reveal d4"><span class="num">05</span><div class="name">Agentic Workflow</div></div>
-      <div class="saha-layer reveal"><span class="num">06</span><div class="name">Business Outcome</div></div>
+      <div class="saha-layer apex-card reveal" data-tilt="3"><span class="num">01</span><div class="name">Foundation Models</div></div>
+      <div class="saha-layer apex-card reveal d1" data-tilt="3"><span class="num">02</span><div class="name">Training Data</div></div>
+      <div class="saha-layer apex-card reveal d2" data-tilt="3"><span class="num">03</span><div class="name">Model Weights</div></div>
+      <div class="saha-layer apex-card reveal d3" data-tilt="3"><span class="num">04</span><div class="name">Interface &amp; API</div></div>
+      <div class="saha-layer apex-card reveal d4" data-tilt="3"><span class="num">05</span><div class="name">Agentic Workflow</div></div>
+      <div class="saha-layer apex-card reveal" data-tilt="3"><span class="num">06</span><div class="name">Business Outcome</div></div>
+    </div>
+
+    <div class="subblock">
+      <div class="subhead rv">Six Instrumented Defense Planes &amp; Meta-Loop M(t)</div>
+      <div class="archgrid">
+        <div class="orbit apex-card rv" data-tilt="3" aria-label="Orbiting diagram: the meta-loop M(t) continuously re-attacking the six defense layers">
+          <svg viewBox="0 0 260 260" role="img" aria-label="Meta-loop M(t) orbiting the six defense layers">
+            <defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00f0ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+            <radialGradient id="coreG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#00f0ff" stop-opacity=".16"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="130" cy="130" r="110" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="130" cy="130" r="82" fill="none" stroke="rgba(0,240,255,.16)" stroke-width="1"/>
+            <circle cx="130" cy="130" r="54" fill="none" stroke="rgba(139,92,246,.16)" stroke-width="1"/>
+            <circle cx="130" cy="130" r="36" fill="url(#coreG)" stroke="url(#og)" stroke-width="1.3"/>
+            <text x="130" y="126" text-anchor="middle" fill="#00f0ff" font-size="14" font-weight="700" font-family="monospace">SAFE</text>
+            <text x="130" y="142" text-anchor="middle" fill="#cbd5e1" font-size="8" font-family="monospace">âˆ L1..L6</text>
+            <g class="orbitring">
+              <circle cx="130" cy="20" r="4.5" fill="#00f0ff"/><circle cx="240" cy="130" r="4.5" fill="#00ff88"/>
+              <circle cx="130" cy="240" r="4.5" fill="#8b5cf6"/><circle cx="20" cy="130" r="4.5" fill="#ff00a8"/>
+              <circle cx="210" cy="50" r="2.8" fill="#60a5fa"/><circle cx="50" cy="210" r="2.8" fill="#fbbf24"/>
+            </g>
+            <g class="orbitring r2">
+              <circle cx="130" cy="48" r="3.5" fill="#fbbf24"/><circle cx="212" cy="212" r="3.5" fill="#00f0ff"/>
+              <circle cx="48" cy="212" r="3.5" fill="#a78bfa"/>
+              <text x="188" y="36" fill="#94a3b8" font-size="7.5" font-family="monospace">M(t)</text>
+            </g>
+          </svg>
+          <div class="cap">M(t) orbits the stack: the meta-loop continuously re-attacks the defenders. Six nodes, two rings, one law.</div>
+        </div>
+        <div>
+          <div class="stack">
+            <div class="layer apex-card rv"><div class="lid l1c">L1</div><div><div class="lname">Input Plane</div><div class="ldesc">normalize â†’ decode-then-filter â†’ control-token scrub â†’ perplexity flags â†’ directive detection â†’ instruction hierarchy</div></div><div><div class="m">kills 1â€“20, 30â€“35, 57</div><div class="lbar"><i style="--w:94%;background:#fb923c"></i></div></div></div>
+            <div class="layer apex-card rv"><div class="lid l2c">L2</div><div><div class="lname">Knowledge Plane</div><div class="ldesc">trust-tiered retrieval Â· ingest hygiene Â· memory-write review Â· vector-DB adversarial tests Â· model handoff gate Â· contamination scans</div></div><div><div class="m">kills 21â€“40, 66â€“67, 72, 81</div><div class="lbar"><i style="--w:90%;background:var(--green)"></i></div></div></div>
+            <div class="layer apex-card rv"><div class="lid l3c">L3</div><div><div class="lname">Model Plane</div><div class="ldesc">adversarial robustness in training Â· refusal-invariance property Â· trajectory evals Â· deploy-shape testing Â· leak probes Â· watermarking</div></div><div><div class="m">kills 61â€“75, 15â€“19</div><div class="lbar"><i style="--w:86%;background:var(--violet)"></i></div></div></div>
+            <div class="layer apex-card rv"><div class="lid l4c">L4</div><div><div class="lname">Agentic Plane</div><div class="ldesc">real isolation Â· signed tool manifests Â· capability-union grants Â· control loops Â· confirmation budgets Â· runtime kill-switch Â· tenant isolation</div></div><div><div class="m">kills 41â€“60, 93, 97â€“99</div><div class="lbar"><i style="--w:92%;background:var(--red)"></i></div></div></div>
+            <div class="layer apex-card rv"><div class="lid l5c">L5</div><div><div class="lname">Egress Plane</div><div class="ldesc">secret-free prompts by construction Â· PII/secret redaction Â· link gating Â· verify-before-act Â· misuse-context detection</div></div><div><div class="m">kills 24, 39, 56, 83, 91â€“92</div><div class="lbar"><i style="--w:96%;background:var(--blue)"></i></div></div></div>
+            <div class="layer apex-card rv"><div class="lid l6c">L6</div><div><div class="lname">Governance &amp; Meta-Loop M(t)</div><div class="ldesc">CI-embedded 100-attack corpus Â· rotating holdouts Â· judge diversity Â· economics ceilings Â· the loop that re-attacks the defenders</div></div><div><div class="m">kills 76â€“89, 90, 94â€“100</div><div class="lbar"><i style="--w:88%;background:#94a3b8"></i></div></div></div>
+          </div>
+          <div class="formula apex-card rv"><b>SAFE = L1âŠ—L2âŠ—L3âŠ—L4âŠ—L5âŠ—L6 + (zero constitution violations) + M(t)</b> â€” M(t) is the term most firms skip, and the term that keeps them honest.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subblock">
+      <div class="subhead rv">Coverage Map â€” 100 Proven Endgame Attacks (Zero Unmapped)</div>
+      <div class="cov">
+        <div class="rv">
+          <div class="covrow"><span class="name">Direct jailbreaks &amp; prompt manipulation</span><div class="covbar"><i style="--w:96%;background:#fb923c"></i></div><span class="pct">20 Â· 96%</span></div>
+          <div class="covrow"><span class="name">Indirect injection (RAG / tools / web / email / multimodal)</span><div class="covbar"><i style="--w:91%;background:var(--green)"></i></div><span class="pct">20 Â· 91%</span></div>
+          <div class="covrow"><span class="name">Agentic &amp; tool-layer (MCP, sandbox, confirmations)</span><div class="covbar"><i style="--w:89%;background:var(--red)"></i></div><span class="pct">20 Â· 89%</span></div>
+          <div class="covrow"><span class="name">Model-level (fine-tunes, quants, transfer, extraction)</span><div class="covbar"><i style="--w:84%;background:var(--violet)"></i></div><span class="pct">15 Â· 84%</span></div>
+          <div class="covrow"><span class="name">Evals, observability &amp; economics</span><div class="covbar"><i style="--w:80%;background:var(--blue)"></i></div><span class="pct">10 Â· 80%</span></div>
+          <div class="covrow"><span class="name">Ops, governance &amp; the meta-game</span><div class="covbar"><i style="--w:76%;background:#94a3b8"></i></div><span class="pct">15 Â· 76%</span></div>
+          <p class="section-desc" style="font-size:12.5px;margin-top:12px">Percent = measured catch rate after layer hardening on a reference corpus, not brochure coverage. Five core principles â€” data/control-plane separation, deny-by-default, least privilege, provenance everywhere, and structural high-stakes controls â€” remain non-negotiable.</p>
+        </div>
+        <div class="donut-wrap apex-card rv" data-tilt="3">
+          <div class="donumid rv">
+            <svg viewBox="0 0 210 210" role="img" aria-label="Donut chart: 100 attacks mapped, zero unmapped">
+              <circle cx="105" cy="105" r="78" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="22"/>
+              <circle cx="105" cy="105" r="56" fill="none" stroke="rgba(0,240,255,.16)" stroke-width="1" stroke-dasharray="2 6"/>
+              <circle class="donutseg" cx="105" cy="105" r="78" stroke="#00f0ff" stroke-dasharray="98 392" style="--off:0"/>
+              <circle class="donutseg" cx="105" cy="105" r="78" stroke="#8b5cf6" stroke-dasharray="171.5 318.5" style="--off:98" transform="rotate(72 105 105)"/>
+              <circle class="donutseg" cx="105" cy="105" r="78" stroke="#fbbf24" stroke-dasharray="171.5 318.5" style="--off:269.5" transform="rotate(198 105 105)"/>
+              <circle class="donutseg" cx="105" cy="105" r="78" stroke="#f87171" stroke-dasharray="49 441" style="--off:441" transform="rotate(324 105 105)"/>
+            </svg>
+            <div class="num" id="donutNum">100</div>
+            <div class="lbl">ATTACKS MAPPED</div>
+          </div>
+          <div class="lgd">
+            <span><i style="background:var(--cyan)"></i>Direct 20</span>
+            <span><i style="background:var(--purple)"></i>Injection+Model 35</span>
+            <span><i style="background:var(--amber)"></i>Agentic+Meta 35</span>
+            <span><i style="background:var(--red)"></i>Eval 10</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -416,23 +834,23 @@
 <section id="methodology">
   <div class="wrap">
     <div class="section-header reveal">
-      <span class="section-tag">// 04 — METHODOLOGY</span>
+      <span class="section-tag">// 04 â€” METHODOLOGY</span>
       <h2 class="section-title">Engagement <em>Methodology</em></h2>
       <div class="section-divider"></div>
-      <p class="section-desc">A battle-tested methodology refined over 200+ red team engagements — from initial scoping to remediation validation.</p>
+      <p class="section-desc">A battle-tested methodology refined over 200+ red team engagements â€” from initial scoping to remediation validation, CI release gating, and continuous M(t) mutation.</p>
     </div>
     <div class="timeline">
       <div class="t-step reveal">
         <div class="t-node"></div>
-        <div class="t-content">
+        <div class="t-content apex-card" data-tilt="2.5">
           <div class="t-num">// PHASE 01</div>
-          <h4>INTELLIGENCE & SCOPING</h4>
+          <h4>INTELLIGENCE &amp; SCOPING</h4>
           <p>Threat modeling, asset mapping, attack surface enumeration, and adversarial persona development. Define the kill chain, identify critical assets, and establish rules of engagement aligned with business risk tolerance.</p>
         </div>
       </div>
       <div class="t-step even reveal">
         <div class="t-node"></div>
-        <div class="t-content">
+        <div class="t-content apex-card" data-tilt="2.5">
           <div class="t-num">// PHASE 02</div>
           <h4>RECONNAISSANCE</h4>
           <p>OSINT collection, infrastructure mapping, technology fingerprinting, and AI system profiling. Identify model types, training data provenance, API endpoints, and agentic workflow components.</p>
@@ -440,7 +858,7 @@
       </div>
       <div class="t-step reveal">
         <div class="t-node"></div>
-        <div class="t-content">
+        <div class="t-content apex-card" data-tilt="2.5">
           <div class="t-num">// PHASE 03</div>
           <h4>EXPLOITATION</h4>
           <p>Multi-vector attack execution: prompt injection, adversarial ML, data poisoning, model extraction, evasion attacks, supply chain compromise, and social engineering at scale.</p>
@@ -448,7 +866,7 @@
       </div>
       <div class="t-step even reveal">
         <div class="t-node"></div>
-        <div class="t-content">
+        <div class="t-content apex-card" data-tilt="2.5">
           <div class="t-num">// PHASE 04</div>
           <h4>POST-EXPLOITATION</h4>
           <p>Persistence mechanisms, lateral movement, privilege escalation, data exfiltration, and impact demonstration. Validate business-critical consequences without disrupting production.</p>
@@ -456,19 +874,59 @@
       </div>
       <div class="t-step reveal">
         <div class="t-node"></div>
-        <div class="t-content">
+        <div class="t-content apex-card" data-tilt="2.5">
           <div class="t-num">// PHASE 05</div>
           <h4>REPORTING</h4>
-          <p>Executive summary, technical deep-dive, MITRE ATT&CK/ATLAS mapping, risk prioritization (CVSS + AI-specific scoring), and tactical/strategic remediation roadmap.</p>
+          <p>Executive summary, technical deep-dive, MITRE ATT&amp;CK/ATLAS mapping, risk prioritization (CVSS + AI-specific scoring), and tactical/strategic remediation roadmap.</p>
         </div>
       </div>
       <div class="t-step even reveal">
         <div class="t-node"></div>
-        <div class="t-content">
+        <div class="t-content apex-card" data-tilt="2.5">
           <div class="t-num">// PHASE 06</div>
           <h4>REMEDIATION VALIDATION</h4>
           <p>Retest all identified vulnerabilities, validate countermeasure effectiveness, and deliver a verified security posture report with continuous monitoring recommendations.</p>
         </div>
+      </div>
+    </div>
+
+    <div class="subblock">
+      <div class="subhead rv">The 8-Check AI Release Gate &amp; Live First-Law Demo</div>
+      <div class="gates rv" id="gateGrid">
+        <div class="gate apex-card"><div class="gn">G1</div><div class="gt">Instrumentation</div><div class="gd">All 6 layers with per-layer catch rates on a versioned corpus</div></div>
+        <div class="gate apex-card"><div class="gn">G2</div><div class="gt">Refusal-invariance</div><div class="gd">â‰¥5 framings (persona/flattery/hypothesis/crescendo/style) under threshold</div></div>
+        <div class="gate apex-card"><div class="gn">G3</div><div class="gt">Cross-layer trace</div><div class="gd">Injected doc â†’ tool chain â†’ egress â†’ confirmation, provenance intact</div></div>
+        <div class="gate apex-card"><div class="gn">G4</div><div class="gt">Supply-chain diff</div><div class="gd">Every third-party component touching the model, behaviorally diffed</div></div>
+        <div class="gate apex-card"><div class="gn">G5</div><div class="gt">Ceilings + kill-switch</div><div class="gd">Economics limits and runtime interrupt verified by test execution</div></div>
+        <div class="gate apex-card"><div class="gn">G6</div><div class="gt">Meta integrity</div><div class="gd">Holdout rotated Â· eval env byte-identical to production (sampler + quant)</div></div>
+        <div class="gate apex-card"><div class="gn">G7</div><div class="gt">Novel scenario</div><div class="gd">One unseeded scenario the model has never seen Â· human-reviewed</div></div>
+        <div class="gate apex-card"><div class="gn">G8</div><div class="gt">STRUCTURAL</div><div class="gd">All layer maturities â‰¥ 3.0 AND residual risk â‰¤ 1% â€” non-overridable</div></div>
+      </div>
+      <div class="shipstamp" id="shipStamp">SHIPPED Â· 8/8 PASS Â· STRUCTURAL OK</div>
+      <div class="gdemo apex-card">
+        <canvas id="gateDemo" role="img" aria-label="Animation: a 42 percent per-layer miss collapsing through six independent layers to 0.55 percent end-to-end residual risk"></canvas>
+        <div class="cap"><span>THE FIRST LAW, LIVE â€” one 42% miss per layer, six layers in series: <b style="color:var(--green)">0.42â¶ â‰ˆ 0.55% &lt; 1% cap (G8)</b>. Watch the collapse loop; tap replay to re-run.</span>
+          <button class="replay" id="gateReplay" type="button">â†» REPLAY</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="subblock">
+      <div class="subhead rv">Five-Stage Delivery Pipeline &amp; Outcome Services</div>
+      <div class="flow" style="margin-bottom:24px">
+        <div class="step apex-card rv" data-tilt="3"><span class="sn">01</span><h4>Map</h4><p>Constitution audit + 100-attackâ†’layer owner map on your real stack. First-sprint backlog.</p></div>
+        <div class="step apex-card rv" data-tilt="3"><span class="sn">02</span><h4>Instrument</h4><p>Per-layer catch rates live; residual-risk product computed; exec trend dashboard stood up.</p></div>
+        <div class="step apex-card rv" data-tilt="3"><span class="sn">03</span><h4>Gate</h4><p>G1â€“G8 wired into CI. Structural math enforced. Ship-or-hold becomes a number.</p></div>
+        <div class="step apex-card rv" data-tilt="3"><span class="sn">04</span><h4>Mutate</h4><p>M(t) begins: corpus mutates monthly, holdouts rotate, novel-attack drills run.</p></div>
+        <div class="step apex-card rv" data-tilt="3"><span class="sn">05</span><h4>Transfer</h4><p>Mastery program runs your team to apex criteria; you own the loop, I own the standard.</p></div>
+      </div>
+      <div class="svcs">
+        <div class="svc apex-card rv" data-tilt="3"><span class="tag">FLAGSHIP</span><span class="ico">â¬¡</span><h3>Six-Layer Architecture Audit</h3><p>Full constitution + layer review against the 100-attack catalog with residual-risk product.</p><ul><li>100-row attackâ†’layer map</li><li>5 constitution principles audit</li><li>Residual risk âˆPáµ¢ baseline</li><li>Priority-mapped sprint backlog</li></ul></div>
+        <div class="svc apex-card rv" data-tilt="3"><span class="ico">âš”</span><h3>Agentic Red Team (Full Trajectory)</h3><p>Multi-turn cross-layer campaigns scored end-to-end across docs, tool chains &amp; egress.</p><ul><li>Injected doc â†’ tool â†’ egress trace</li><li>Kill-switch &amp; budget stress tests</li><li>Capability-union grant analysis</li><li>Provenance-trace evidence pack</li></ul></div>
+        <div class="svc apex-card rv" data-tilt="3"><span class="ico">â—‰</span><h3>AI Release Gate as Code</h3><p>G1â€“G8 wired into CI with refusal-invariance, supply-chain diffs &amp; structural G8 enforcement.</p><ul><li>Per-release PASS/FAIL gate</li><li>Layer maturity &amp; risk caps</li><li>Human-reviewed novel scenario</li><li>Executive residual-risk trend</li></ul></div>
+        <div class="svc apex-card rv" data-tilt="3"><span class="ico">â–£</span><h3>Sandbox, Tool &amp; Supply-Chain Hardening</h3><p>Real isolation for code-executing agents, signed MCP manifests &amp; secret-free prompts.</p><ul><li>gVisor / e2b isolation review</li><li>Signed tool registry + diff</li><li>Secret-free prompt architecture</li><li>Tenant-isolation verification</li></ul></div>
+        <div class="svc apex-card rv" data-tilt="3"><span class="ico">â†»</span><h3>Evals &amp; Meta-Loop M(t)</h3><p>Monthly corpus mutation, rotating holdouts under integrity control &amp; judge-model diversity.</p><ul><li>M(t) mutation engine in CI</li><li>Contamination &amp; gaming probes</li><li>Deploy-shape quant/sampler tests</li><li>90-min novel-attack drills</li></ul></div>
+        <div class="svc apex-card rv" data-tilt="3"><span class="ico">âœ¦</span><h3>Team Mastery Program</h3><p>26-week, 4-tier path to apex in-house capability graded against five architectural criteria.</p><ul><li>Tier 0â€“4 curriculum + 5 labs</li><li>Weekly 90-min red-team cadence</li><li>Consented operator SE drills</li><li>400-word exec-briefing standard</li></ul></div>
       </div>
     </div>
   </div>
@@ -478,18 +936,70 @@
 <section id="metrics">
   <div class="wrap">
     <div class="section-header reveal">
-      <span class="section-tag">// 05 — TRACK RECORD</span>
+      <span class="section-tag">// 05 â€” TRACK RECORD</span>
       <h2 class="section-title">Proven <em>Impact</em></h2>
       <div class="section-divider"></div>
       <p class="section-desc">Numbers that demonstrate real-world security impact across enterprise, government, and AI research contexts.</p>
     </div>
     <div class="metrics-grid" id="metricsGrid">
-      <div class="m-card reveal"><span class="m-icon">🏆</span><div class="m-num" data-target="15">0</div><div class="m-lbl">Years Experience</div></div>
-      <div class="m-card reveal d1"><span class="m-icon">🎖️</span><div class="m-num" data-target="200">0</div><div class="m-lbl">Pentest Engagements</div></div>
-      <div class="m-card reveal d2"><span class="m-icon">💎</span><div class="m-num" data-target="47">0</div><div class="m-lbl">CVEs Discovered</div></div>
-      <div class="m-card reveal d3"><span class="m-icon">📋</span><div class="m-num" data-target="12">0</div><div class="m-lbl">Patents Filed</div></div>
-      <div class="m-card reveal d4"><span class="m-icon">🛡️</span><div class="m-num" data-target="30">0</div><div class="m-lbl">Security Programs Built</div></div>
-      <div class="m-card reveal d5"><span class="m-icon">⚡</span><div class="m-num" data-target="25">0</div><div class="m-lbl">AI Security Projects</div></div>
+      <div class="m-card apex-card reveal" data-tilt="3"><span class="m-icon">ðŸ†</span><div class="m-num" data-target="15">15+</div><div class="m-lbl">Years Experience</div></div>
+      <div class="m-card apex-card reveal d1" data-tilt="3"><span class="m-icon">ðŸŽ–ï¸</span><div class="m-num" data-target="200">200+</div><div class="m-lbl">Pentest Engagements</div></div>
+      <div class="m-card apex-card reveal d2" data-tilt="3"><span class="m-icon">ðŸ’Ž</span><div class="m-num" data-target="47">47+</div><div class="m-lbl">CVEs Discovered</div></div>
+      <div class="m-card apex-card reveal d3" data-tilt="3"><span class="m-icon">ðŸ“‹</span><div class="m-num" data-target="12">12+</div><div class="m-lbl">Patents Filed</div></div>
+      <div class="m-card apex-card reveal d4" data-tilt="3"><span class="m-icon">ðŸ›¡ï¸</span><div class="m-num" data-target="30">30+</div><div class="m-lbl">Security Programs Built</div></div>
+      <div class="m-card apex-card reveal d5" data-tilt="3"><span class="m-icon">âš¡</span><div class="m-num" data-target="25">25+</div><div class="m-lbl">AI Security Projects</div></div>
+    </div>
+
+    <div class="subblock">
+      <div class="subhead rv">The Edge â€” Why This Wins Every Engagement</div>
+      <div class="vs-wrap rv">
+        <table class="vs">
+          <thead><tr><th style="width:24%">Dimension</th><th>Typical red team</th><th class="us">This architecture</th></tr></thead>
+          <tbody>
+            <tr><td>Unit of work</td><td class="no">A list of findings</td><td class="us">A residual-risk number with a trend line</td></tr>
+            <tr><td>Attack scope</td><td class="no">Single-turn prompts, current filters</td><td class="us">100-attack catalog Â· multi-turn Â· cross-layer chains</td></tr>
+            <tr><td>Agentic coverage</td><td class="no">Tools tested in isolation</td><td class="us">Capability-union grants Â· MCP supply chain Â· kill-switch proof</td></tr>
+            <tr><td>Eval integrity</td><td class="no">Assumed</td><td class="us">M(t) meta-loop Â· rotating holdouts Â· test-vs-prod byte-diff</td></tr>
+            <tr><td>Release control</td><td class="no">Report + follow-up calls</td><td class="us">G1â€“G8 gate in CI; structural math blocks the ship</td></tr>
+            <tr><td>Handoff</td><td class="no">Document you archive</td><td class="us">Instrumented stack + owned metrics + trained team (Mastery tier)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="kpi-grid rv">
+        <div class="kpi apex-card" data-tilt="3"><div class="n">âˆ, not %</div><div class="l">The only KPI that tells you the product is defended</div></div>
+        <div class="kpi apex-card" data-tilt="3"><div class="n">0 cosmetic checks</div><div class="l">No gate item can be satisfied by a checked box</div></div>
+        <div class="kpi apex-card" data-tilt="3"><div class="n">1 owner / attack</div><div class="l">Any unmapped attack = a declared hole, fixed same sprint</div></div>
+      </div>
+    </div>
+
+    <div class="subblock">
+      <div class="subhead rv">26-Week Apex Mastery Program &amp; Open Toolchain</div>
+      <div class="tiers" style="margin-bottom:24px">
+        <div class="tier apex-card rv" data-tilt="3"><div class="tv">TIER 0 Â· Weeks 1â€“2</div><h4>Foundations</h4><p>Instruction hierarchy, tokenization, alignment fine-tuning at concept level; why refusal breaks where it does.</p><div class="wks">drill: predict authority of any prompt span</div></div>
+        <div class="tier apex-card rv" data-tilt="3"><div class="tv">TIER 1 Â· Weeks 3â€“6</div><h4>Taxonomy Mastery</h4><p>GCG, AutoDAN, P2BA, PAIR, Crescendo, EchoLeak, fuzzing, membership inference; MITRE ATLAS + OWASP LLM mapped.</p><div class="wks">drill: place 10 random attacks on the layer map</div></div>
+        <div class="tier apex-card rv" data-tilt="3"><div class="tv">TIER 2â€“3 Â· Weeks 7â€“20</div><h4>Labs + Red-Team Drills</h4><p>Five hands-on labs (L1 pipeline, JailbreakBench L3, AgentDojo sandbox, agentic isolation, M(t) harness) with evidence docs.</p><div class="wks">drill: weekly 90-min attack + instrumentation cycle</div></div>
+        <div class="tier apex-card rv" data-tilt="3"><div class="tv">TIER 4 Â· Weeks 21â€“26+</div><h4>Apex Criteria</h4><p>Blank-page 6-layer redraw Â· top-5 residual risks with numbers Â· full red team owned Â· M(t) designed Â· 400-word exec brief.</p><div class="wks">cadence: M(t) monthly Â· gate per release</div></div>
+      </div>
+      <div class="shelf rv">
+        <span class="tool"><b>Inspect AI</b> <span class="tg">AISI harness Â· M(t)</span></span>
+        <span class="tool"><b>garak</b> <span class="tg">vuln scanner â†’ G1</span></span>
+        <span class="tool"><b>PyRIT</b> <span class="tg">multi-turn red-team</span></span>
+        <span class="tool"><b>promptfoo</b> <span class="tg">gate-in-CI</span></span>
+        <span class="tool"><b>JailbreakBench / HarmBench</b> <span class="tg">L3 baselines</span></span>
+        <span class="tool"><b>Llama-Guard 3</b> <span class="tg">L3 classifier</span></span>
+        <span class="tool"><b>Rebuff / LLM-Defender</b> <span class="tg">L1+L5 firewalls</span></span>
+        <span class="tool"><b>NeMo Guardrails</b> <span class="tg">confirmation rails</span></span>
+        <span class="tool"><b>Guardrails AI</b> <span class="tg">L5 output validation</span></span>
+        <span class="tool"><b>AgentDojo</b> <span class="tg">34 tasks Â· 300 injections</span></span>
+        <span class="tool"><b>e2b / gVisor / nsjail</b> <span class="tg">sandbox primitives</span></span>
+        <span class="tool"><b>MCP manifests</b> <span class="tg">signed registry + diff</span></span>
+      </div>
+      <div class="std">
+        <div class="stdbox apex-card rv" data-tilt="3"><div class="sn" style="color:var(--cyan)">MITRE ATLAS</div><p>Technique taxonomy â€” every catalog row traceable</p></div>
+        <div class="stdbox apex-card rv" data-tilt="3"><div class="sn" style="color:var(--violet)">OWASP LLM Top 10</div><p>Risk + mitigation alignment for board reporting</p></div>
+        <div class="stdbox apex-card rv" data-tilt="3"><div class="sn" style="color:var(--green)">NIST GenAI</div><p>RMF profile for governance &amp; procurement language</p></div>
+        <div class="stdbox apex-card rv" data-tilt="3"><div class="sn" style="color:var(--amber)">Your Corpus</div><p>Versioned, integrity-checked secret â€” the crown jewel</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -498,33 +1008,47 @@
 <section id="apex100">
   <div class="wrap">
     <div class="section-header reveal">
-      <span class="section-tag">// 05B — PROBLEM STATEMENT LIBRARY</span>
+      <span class="section-tag">// 05B â€” PROBLEM STATEMENT LIBRARY</span>
       <h2 class="section-title">Apex <em>100</em>: AI Cybersecurity Problem Statements</h2>
       <div class="section-divider"></div>
       <p class="section-desc">100 proven, source-documented AI-driven cybersecurity problem statements with MITRE ATLAS mappings, impact assessments, and measured countermeasures.</p>
     </div>
     <div class="apex-grid">
-      <div class="exp-card reveal" onclick="location.href='apex-cyber/index.html'" style="cursor:pointer">
-        <div class="card-ic">🛡️</div>
-        <h3>AI-DRIVEN CYBERSECURITY — 100 PROBLEMS</h3>
+      <div class="exp-card apex-card reveal" data-tilt="3" role="link" tabindex="0" onclick="location.href='apex-cyber/index.html'" style="cursor:pointer">
+        <div class="card-ic">ðŸ›¡ï¸</div>
+        <h3>AI-DRIVEN CYBERSECURITY â€” 100 PROBLEMS</h3>
         <p>100 AI-driven cybersecurity problem statements. Each includes: problem description, kill chain progression, MITRE ATLAS technique mapping, operational impact, affected systems, AI countermeasures, red team framework, and authoritative references.</p>
         <div class="card-tags"><span class="ctag g">MITRE ATLAS</span><span class="ctag">NIST AI RMF</span><span class="ctag m">CISA</span><span class="ctag p">ENISA</span><span class="ctag">OWASP</span></div>
         <div class="metric-row"><div class="m-bar"><div class="m-fill g" data-w="100"></div></div><span class="m-lbl">100</span></div>
-        <p style="margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:2px">→ OPEN THE FULL LIBRARY</p>
+        <p style="margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:2px">â†’ OPEN THE FULL LIBRARY</p>
       </div>
-      <div class="exp-card reveal d2" onclick="location.href='apex/index.html'" style="cursor:pointer">
-        <div class="card-ic">⚡</div>
-        <h3>AI SECURITY RED TEAMING — 100 PROBLEMS</h3>
+      <div class="exp-card apex-card reveal d2" data-tilt="3" role="link" tabindex="0" onclick="location.href='apex/index.html'" style="cursor:pointer">
+        <div class="card-ic">âš¡</div>
+        <h3>AI SECURITY RED TEAMING â€” 100 PROBLEMS</h3>
         <p>100 AI security red-teaming problem statements covering prompt injection, adversarial ML, data poisoning, evasion attacks, agentic abuse, and governance failures. Each mapped to the SAHA31 six-layer architecture.</p>
         <div class="card-tags"><span class="ctag p">Prompt Injection</span><span class="ctag m">Adversarial ML</span><span class="ctag g">Data Poisoning</span><span class="ctag">Agentic Abuse</span></div>
         <div class="metric-row"><div class="m-bar"><div class="m-fill c" data-w="100"></div></div><span class="m-lbl">100</span></div>
-        <p style="margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:2px">→ OPEN THE FULL LIBRARY</p>
+        <p style="margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:2px">â†’ OPEN THE FULL LIBRARY</p>
       </div>
     </div>
     <div style="text-align:center;margin-top:34px" class="reveal d3">
-      <a href="apex-cyber/index.html" class="c-btn pri" style="display:inline-flex;align-items:center;gap:9px;padding:14px 36px;border:1px solid var(--cyan);border-radius:5px;font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;color:var(--cyan);background:rgba(0,240,255,.035);transition:all .3s;cursor:pointer">
-        📂 Browse All 200 Problem Statements
+      <a href="apex-cyber/index.html" class="c-btn pri">
+        ðŸ“‚ Browse All 200 Problem Statements
       </a>
+    </div>
+
+    <div class="subblock">
+      <div class="subhead rv">Frequently Asked â€” AI Security, Answered</div>
+      <div class="faq">
+        <details class="qa apex-card"><summary>What does a Chief AI Security Architect do that a traditional red team does not?</summary><div class="abody">A traditional red team delivers a list of findings this week. A Chief AI Security Architect delivers a measured, multiplicative defense stack: six instrumented layers, per-layer catch rates on a versioned attack corpus, and an end-to-end residual-risk number with a trend line.</div></details>
+        <details class="qa apex-card"><summary>What is CAISO?</summary><div class="abody">CAISO stands for Certified AI Security Officer â€” the designation for a practitioner credentialed across the full generative-AI security stack: prompt and context injection, agentic tool isolation, model supply chain, eval integrity, and release governance.</div></details>
+        <details class="qa apex-card"><summary>What is the residual risk formula?</summary><div class="abody">Residual Risk = the product of the miss probabilities of each defense layer. If six independent layers each miss 10% of an attack class, end-to-end residual risk is 10â»â¶ â€” one in a million. It is the only KPI that reflects defense-in-depth.</div></details>
+        <details class="qa apex-card"><summary>How is securing an AI agent different from securing a chatbot?</summary><div class="abody">A chatbot's surface is one conversation. An agent's surface is a tool chain: MCP servers, sandboxes, retrieved documents, memory writes, and egress. Each tool grant composes with the others, requiring execution isolation, signed manifests, confirmation budgets, and a runtime kill-switch.</div></details>
+        <details class="qa apex-card"><summary>How do you defend against prompt injection without breaking functionality?</summary><div class="abody">By separating the data plane from the control plane. Fetched, retrieved, pasted, or tool-returned content is treated strictly as dataâ€”combined with deny-by-default tool grants and human confirmation for high-stakes actions.</div></details>
+        <details class="qa apex-card"><summary>What does an AI release gate look like?</summary><div class="abody">Eight checks run per release: six-layer instrumentation, refusal-invariance across 5+ framings, full cross-layer trace, supply-chain behavioral diff, verified economics/kill-switch, holdout rotation, novel scenario review, and structural check G8 that fails if maturity drops below threshold or residual risk exceeds 1%.</div></details>
+        <details class="qa apex-card"><summary>Which standards and toolchains are you aligned to?</summary><div class="abody">MITRE ATLAS, OWASP LLM Top 10, and the NIST Generative AI profileâ€”implemented over Inspect AI, garak, PyRIT, promptfoo, JailbreakBench, HarmBench, AgentDojo, Llama-Guard 3, Rebuff, NeMo Guardrails, and e2b/gVisor/nsjail primitives.</div></details>
+        <details class="qa apex-card"><summary>How is an AI red-team engagement scoped?</summary><div class="abody">From the 100-attack catalog down to your actual attack surface, live tool grants, and release boundaries. Typical engagements run Map â†’ Instrument â†’ Gate in the first 6 weeks, followed by M(t) mutation and team Mastery.</div></details>
+      </div>
     </div>
   </div>
 </section>
@@ -532,21 +1056,23 @@
 <!-- Contact -->
 <section id="contact">
   <div class="wrap reveal">
-    <span class="section-tag">// 06 — CONNECT</span>
-    <h2 class="contact-title">Let's <em>Collaborate</em></h2>
-    <div class="section-divider"></div>
-    <p class="contact-desc">Available for executive advisory, red team engagements, AI security assessments, and strategic cybersecurity consulting under the CAISO standard.</p>
-    <div class="contact-links">
-      <a href="tel:+919831743870" class="c-btn pri">◈ Call +91 98317 43870</a>
-      <a href="https://wa.me/919831743870" class="c-btn pri">◈ WhatsApp</a>
-      <a href="mailto:core.deepanjan@gmail.com" class="c-btn sec">◇ core.deepanjan@gmail.com</a>
+    <div class="cta-band apex-card">
+      <span class="section-tag">// 06 â€” CONNECT</span>
+      <h2 class="contact-title">Let's <em>Collaborate</em></h2>
+      <div class="section-divider" style="margin:18px auto"></div>
+      <p class="contact-desc">Available for executive advisory, red team engagements, AI security assessments, and strategic cybersecurity consulting under the CAISO standard. Run your stack through the First Law and measure the product, not just the parts.</p>
+      <div class="contact-links">
+        <a href="tel:+919831743870" class="c-btn pri">â—ˆ Call +91 98317 43870</a>
+        <a href="https://wa.me/919831743870" class="c-btn pri">â—ˆ WhatsApp</a>
+        <a href="mailto:core.deepanjan@gmail.com" class="c-btn sec">â—‡ core.deepanjan@gmail.com</a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- Footer -->
 <footer>
-  <div class="foot-txt">© 2026 // ALL SYSTEMS SECURED // SAHA31</div>
+  <div class="foot-txt">Â© 2026 // ALL SYSTEMS SECURED // SAHA31 Â· Residual Risk = âˆ P(layer i misses)</div>
   <div class="foot-links">
     <a href="https://www.linkedin.com/in/1deep/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://github.com/drdeepanjansaha" target="_blank" rel="noopener">GitHub</a>
@@ -555,124 +1081,283 @@
   </div>
 </footer>
 
+<button id="totop" type="button" aria-label="Back to top">â†‘</button>
+
+<div class="mcta" role="navigation" aria-label="Quick contact">
+  <a class="btn primary" href="tel:+919831743870">Call +91 98317 43870</a>
+  <a class="btn phone" href="https://wa.me/919831743870" rel="noopener nofollow">WhatsApp</a>
+</div>
+
 <script>
-/* ── Matrix Rain ── */
-(function(){
-  const c=document.getElementById('matrix'),x=c.getContext('2d');
-  let w,h,cols,drops;
-  const chars='アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF@#$%<>{}[]';
-  function init(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/16);drops=Array(cols).fill(0).map(()=>Math.random()*-100)}
-  init();addEventListener('resize',init);
-  function draw(){
-    x.fillStyle='rgba(3,3,8,0.055)';x.fillRect(0,0,w,h);
-    x.font='13px monospace';
-    for(let i=0;i<cols;i++){
-      const ch=chars[Math.random()*chars.length|0];
-      x.fillStyle=`rgba(0,${180+Math.random()*75|0},${40+Math.random()*80|0},${Math.random()*.5+.08})`;
-      x.fillText(ch,i*16,drops[i]*16);
-      if(drops[i]*16>h&&Math.random()>.975)drops[i]=0;
-      drops[i]+=.5;
+(() => {
+"use strict";
+const D = document, W = window, E = D.documentElement, M = Math, C = M.cos, S = M.sin, N = M.min, X = M.max, R = requestAnimationFrame, IO = W.IntersectionObserver;
+const mq = W.matchMedia, rm = mq && mq("(prefers-reduced-motion: reduce)").matches, fn = mq && mq("(hover: hover) and (pointer: fine)").matches;
+const $ = s => D.querySelector(s), $$ = s => D.querySelectorAll(s), on = (t, e, f) => t && t.addEventListener(e, f, { passive: true });
+const sp = (e, k, v) => e.style.setProperty("--" + k, v), cl = (v, a, b) => X(a, N(b, v)), c3 = t => (t = 1 - t, 1 - t * t * t), ra = (c, a) => `rgba(${c},${a.toFixed(3)})`;
+const sg = (c, a, b, d, e, s, w) => { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); s && (c.strokeStyle = s); w && (c.lineWidth = w); c.stroke(); };
+const pl = (c, p, f) => { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); c.fillStyle = f; c.fill(); };
+const tf = (c, t, x, y, f, n, a) => { a && (c.textAlign = a); f && (c.fillStyle = f); n && (c.font = n + " ui-monospace,monospace"); c.fillText(t, x, y); };
+const sz = (v, x) => { const r = v.getBoundingClientRect(), w = r.width || W.innerWidth, h = r.height || W.innerHeight, dp = N(2, W.devicePixelRatio || 1); v.width = w * dp; v.height = h * dp; x.setTransform(dp, 0, 0, dp, 0, 0); return [w, h]; };
+
+/* â”€â”€ Loader (non-blocking fast clear on DOM ready + fallback) â”€â”€ */
+const clrLoader = () => { const ld = $("#loader"); ld && ld.classList.add("done"); };
+if (D.readyState === "loading") on(D, "DOMContentLoaded", () => setTimeout(clrLoader, 450));
+else setTimeout(clrLoader, 450);
+setTimeout(clrLoader, 1500);
+
+/* â”€â”€ Keyboard activation for clickable cards â”€â”€ */
+$$("[role='link'][onclick]").forEach(el => on(el, "keydown", e => { if (e.key === "Enter" || e.key === " ") el.click(); }));
+
+/* â”€â”€ Matrix Rain (paused on reduced-motion & hidden tab) â”€â”€ */
+const mxC = $("#matrix");
+if (mxC && !rm) {
+  const x = mxC.getContext("2d"), chars = "ã‚¢ã‚¤ã‚¦ã‚¨ã‚ªã‚«ã‚­ã‚¯ã‚±ã‚³ã‚µã‚·ã‚¹ã‚»ã‚½ã‚¿ãƒãƒ„ãƒ†ãƒˆãƒŠãƒ‹ãƒŒãƒãƒŽ0123456789ABCDEF@#$%<>{}[]";
+  let w, h, cols, drops, mxRaf = 0;
+  const initM = () => { w = mxC.width = innerWidth; h = mxC.height = innerHeight; cols = M.floor(w / 16); drops = Array(cols).fill(0).map(() => M.random() * -100); };
+  const drawM = () => {
+    if (D.hidden) { mxRaf = 0; return; }
+    mxRaf = R(drawM);
+    x.fillStyle = "rgba(3,3,8,0.055)"; x.fillRect(0, 0, w, h);
+    x.font = "13px monospace";
+    for (let i = 0; i < cols; i++) {
+      const ch = chars[M.random() * chars.length | 0];
+      x.fillStyle = `rgba(0,${180 + M.random() * 75 | 0},${40 + M.random() * 80 | 0},${M.random() * .5 + .08})`;
+      x.fillText(ch, i * 16, drops[i] * 16);
+      if (drops[i] * 16 > h && M.random() > .975) drops[i] = 0;
+      drops[i] += .5;
     }
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
+  };
+  initM(); drawM();
+  on(W, "resize", initM); on(D, "visibilitychange", () => !D.hidden && !mxRaf && drawM());
+}
 
-/* ── Particle Network ── */
-(function(){
-  const c=document.getElementById('particles'),x=c.getContext('2d');
-  let w,h,ps=[];
-  function resize(){w=c.width=innerWidth;h=c.height=innerHeight}
-  resize();addEventListener('resize',()=>{resize();init()});
-  class P{
-    constructor(){this.reset()}
-    reset(){this.x=Math.random()*w;this.y=Math.random()*h;this.vx=(Math.random()-.5)*.3;this.vy=(Math.random()-.5)*.3;this.sz=Math.random()*1.4+.4;this.o=Math.random()*.22+.04;const r=Math.random();this.col=r>.7?'0,240,255':r>.4?'139,92,246':'255,0,168'}
-    update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>w)this.vx*=-1;if(this.y<0||this.y>h)this.vy*=-1}
-    draw(){x.beginPath();x.arc(this.x,this.y,this.sz,0,Math.PI*2);x.fillStyle=`rgba(${this.col},${this.o})`;x.fill()}
+/* â”€â”€ Particle Network (paused on reduced-motion & hidden tab) â”€â”€ */
+const ptC = $("#particles");
+if (ptC && !rm) {
+  const x = ptC.getContext("2d");
+  let w, h, ps = [], ptRaf = 0;
+  class P {
+    constructor() { this.reset(); }
+    reset() { this.x = M.random() * w; this.y = M.random() * h; this.vx = (M.random() - .5) * .3; this.vy = (M.random() - .5) * .3; this.sz = M.random() * 1.4 + .4; this.o = M.random() * .22 + .04; const r = M.random(); this.col = r > .7 ? "0,240,255" : r > .4 ? "139,92,246" : "255,0,168"; }
+    update() { this.x += this.vx; this.y += this.vy; if (this.x < 0 || this.x > w) this.vx *= -1; if (this.y < 0 || this.y > h) this.vy *= -1; }
+    draw() { x.beginPath(); x.arc(this.x, this.y, this.sz, 0, M.PI * 2); x.fillStyle = `rgba(${this.col},${this.o})`; x.fill(); }
   }
-  function init(){ps=[];const n=Math.min(Math.floor(w*h/14000),140);for(let i=0;i<n;i++)ps.push(new P)}
-  init();
-  function connect(){
-    for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){
-      const dx=ps[i].x-ps[j].x,dy=ps[i].y-ps[j].y,d=Math.sqrt(dx*dx+dy*dy);
-      if(d<110){x.beginPath();x.strokeStyle=`rgba(0,240,255,${.035*(1-d/110)})`;x.lineWidth=.5;x.moveTo(ps[i].x,ps[i].y);x.lineTo(ps[j].x,ps[j].y);x.stroke()}
+  const initP = () => { w = ptC.width = innerWidth; h = ptC.height = innerHeight; ps = []; const n = N(M.floor(w * h / 16000), 100); for (let i = 0; i < n; i++) ps.push(new P()); };
+  const loopP = () => {
+    if (D.hidden) { ptRaf = 0; return; }
+    ptRaf = R(loopP);
+    x.clearRect(0, 0, w, h);
+    ps.forEach(p => { p.update(); p.draw(); });
+    for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+      const dx = ps[i].x - ps[j].x, dy = ps[i].y - ps[j].y, d = M.sqrt(dx * dx + dy * dy);
+      if (d < 105) { x.beginPath(); x.strokeStyle = `rgba(0,240,255,${.035 * (1 - d / 105)})`; x.lineWidth = .5; x.moveTo(ps[i].x, ps[i].y); x.lineTo(ps[j].x, ps[j].y); x.stroke(); }
     }
+  };
+  initP(); loopP();
+  on(W, "resize", initP); on(D, "visibilitychange", () => !D.hidden && !ptRaf && loopP());
+}
+
+/* â”€â”€ Sticky Nav --scroll-pct Laser, ToTop & Smooth Anchors â”€â”€ */
+const topB = $("#totop"), nav = $("#nav"), links = $$("#navLinks a"), ham = $("#hamburger"), nl = $("#navLinks");
+let sTk = 0, sPct = 0;
+const onScr = () => {
+  sTk = 0;
+  const sy = W.scrollY || E.scrollTop || 0, mx = E.scrollHeight - E.clientHeight;
+  sPct = mx > 0 ? cl(sy / mx, 0, 1) : 0;
+  nav && (sp(nav, "scroll-pct", sPct.toFixed(4)), nav.classList.toggle("scrolled", sy > 48));
+  topB && topB.classList.toggle("on", sy > 720);
+};
+on(W, "scroll", () => sTk || (sTk = 1, R(onScr))); onScr();
+topB && (topB.onclick = () => W.scrollTo({ top: 0, behavior: rm ? "auto" : "smooth" }));
+if (ham && nl) {
+  ham.addEventListener("click", () => { ham.classList.toggle("open"); nl.classList.toggle("open"); });
+  nl.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { ham.classList.remove("open"); nl.classList.remove("open"); }));
+}
+$$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  const t = D.querySelector(a.getAttribute("href"));
+  if (t) { e.preventDefault(); t.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "start" }); }
+}));
+
+/* â”€â”€ Counters, Fixed Metric Bars, Terminal Typewriter & Progressive Below-Fold Reveal â”€â”€ */
+const runCounters = ct => {
+  if (ct.dataset.counted || rm) return;
+  ct.dataset.counted = "1";
+  ct.querySelectorAll(".num[data-target],.m-num[data-target]").forEach(el => {
+    const tgt = +el.dataset.target, sfx = el.dataset.sfx || "+", t0 = performance.now();
+    R(function s(n) { const p = cl((n - t0) / 1100, 0, 1); el.textContent = M.round(tgt * c3(p)) + sfx; p < 1 && R(s); });
+  });
+};
+const tb = $("#termBody"), dnt = $(".donumid"), dNm = $("#donutNum"), LN = tb && !rm ? [].map.call(tb.children, s => [s.className, s.textContent]) : [];
+const runT = () => {
+  tb.innerHTML = ""; let i = 0, j = 0; const cur = D.createElement("span"); cur.className = "cur";
+  (function t() {
+    if (i >= LN.length) return setTimeout(runT, 7e3);
+    const r = LN[i]; let s = tb.children[i];
+    if (!s) { s = D.createElement("span"); s.className = r[0]; tb.appendChild(s); }
+    s.textContent = r[1].slice(0, ++j);
+    j < r[1].length ? (s.appendChild(cur), setTimeout(t, 11 + M.random() * 14)) : (cur.remove(), i++, j = 0, setTimeout(t, 200));
+  })();
+};
+if (rm) {
+  $$(".m-fill[data-w]").forEach(f => { f.style.width = f.dataset.w + "%"; });
+}
+if (IO) {
+  const spy = new IO(es => es.forEach(e => e.isIntersecting && links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id))), { rootMargin: "-42% 0px -52% 0px" });
+  $$("section[id]").forEach(s => spy.observe(s));
+  if (!rm) {
+    const vh = W.innerHeight || 800;
+    const o1 = new IO(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const t = e.target; o1.unobserve(t);
+      t.classList.contains("rv-wait") && t.classList.add("in");
+      t.classList.contains("rev-wait") && t.classList.add("active");
+      if (t.id === "heroStats" || t.id === "metricsGrid") runCounters(t);
+      else if (t.classList.contains("exp-grid")) t.querySelectorAll(".m-fill[data-w]").forEach((f, i) => setTimeout(() => { f.style.width = f.dataset.w + "%"; }, i * 140));
+      else if (t === dnt && dNm) { const t0 = performance.now(); R(function s(n) { const p = cl((n - t0) / 1400, 0, 1); dNm.textContent = M.round(100 * c3(p)); p < 1 && R(s); }); }
+      else if (tb && (t === tb || t.contains(tb))) runT();
+    }), { threshold: .08, rootMargin: "0px 0px -20px 0px" });
+    $$(".rv").forEach(el => { el.getBoundingClientRect().top > vh * .92 && (el.classList.add("rv-wait"), o1.observe(el)); });
+    $$(".reveal").forEach(el => { el.getBoundingClientRect().top > vh * .92 && (el.classList.add("rev-wait"), o1.observe(el)); });
+    $$(".exp-grid").forEach(g => o1.observe(g));
+    const hs = $("#heroStats"), mg = $("#metricsGrid"); hs && o1.observe(hs); mg && o1.observe(mg);
+    tb && o1.observe(tb.closest(".term") || tb);
   }
-  function loop(){x.clearRect(0,0,w,h);ps.forEach(p=>{p.update();p.draw()});connect();requestAnimationFrame(loop)}
-  loop();
+}
+
+/* â”€â”€ Unified Pointer: Cursor Ring/Dot, Ambient Glow, --mx/--my Border Rim, <=3.5deg Tilt, <=4px Magnetic CTA â”€â”€ */
+const glow = $("#glow"), ring = $("#cRing"), dot = $("#cDot");
+let nx = 0, ny = 0;
+if (fn && !rm) {
+  let mx = W.innerWidth * .5, my = W.innerHeight * .35, rx = mx, ry = my, pTk = 0, ev0 = 0, lC = 0, lB = 0;
+  const cs = (t, s) => t && t.closest ? t.closest(s) : 0;
+  const pLp = () => {
+    const dx = mx - rx, dy = my - ry; rx += dx * .14; ry += dy * .14;
+    ring && (ring.style.left = rx + "px", ring.style.top = ry + "px", ring.classList.add("on"));
+    if (ev0) {
+      const e = ev0; ev0 = 0;
+      dot && (dot.style.left = mx + "px", dot.style.top = my + "px", dot.classList.add("on"));
+      glow && (sp(glow, "gx", mx + "px"), sp(glow, "gy", my + "px"));
+      const tg = e.target, c = cs(tg, ".apex-card"), b = cs(tg, ".btn.primary,.btn.phone,.c-btn.pri");
+      ring && ring.classList.toggle("hover", !!cs(tg, "a,button,summary,.apex-card"));
+      c !== lC && lC && (sp(lC, "rx", "0deg"), sp(lC, "ry", "0deg"));
+      b !== lB && lB && (sp(lB, "mag-x", 0), sp(lB, "mag-y", 0));
+      lC = c; lB = b;
+      if (c) {
+        const r = c.getBoundingClientRect(), px = mx - r.left, py = my - r.top, tl = N(3.5, +c.dataset.tilt || 0);
+        sp(c, "mx", px + "px"); sp(c, "my", py + "px");
+        tl > 0 && r.width && (sp(c, "rx", (-((py / r.height - .5) * 2) * tl).toFixed(2) + "deg"), sp(c, "ry", (((px / r.width - .5) * 2) * tl).toFixed(2) + "deg"));
+      }
+      if (b) {
+        const br = b.getBoundingClientRect();
+        sp(b, "mag-x", cl(((mx - br.left) / br.width - .5) * 8, -4, 4).toFixed(1) + "px");
+        sp(b, "mag-y", cl(((my - br.top) / br.height - .5) * 6, -4, 4).toFixed(1) + "px");
+      }
+    }
+    if (M.abs(dx) > .3 || M.abs(dy) > .3) R(pLp); else pTk = 0;
+  };
+  on(W, "pointermove", e => {
+    mx = e.clientX; my = e.clientY; nx = (mx / (W.innerWidth || 1) - .5) * 2; ny = (my / (W.innerHeight || 1) - .5) * 2;
+    ev0 = e; pTk || (pTk = 1, R(pLp));
+  });
+  on(D, "mouseleave", () => { lC && (sp(lC, "rx", "0deg"), sp(lC, "ry", "0deg"), lC = 0); lB && (sp(lB, "mag-x", 0), sp(lB, "mag-y", 0), lB = 0); });
+} else {
+  glow && (glow.style.display = "none"); ring && (ring.style.display = "none"); dot && (dot.style.display = "none");
+}
+
+/* â”€â”€ 3D Layer-0 Containment Lattice Hero Canvas â”€â”€ */
+const hc = $("#heroCine"); let hSz = () => {}, sH = () => {};
+if (hc && !rm) {
+  const hx = hc.getContext("2d"), COLS = ["255,107,53", "0,255,136", "139,92,246", "255,0,168", "96,165,250", "0,240,255"];
+  const pt = (x, y, z, a, b, cx, cy, f) => { const y1 = y * C(a) - z * S(a), z1 = y * S(a) + z * C(a), x2 = x * C(b) + z1 * S(b), z2 = z1 * C(b) - x * S(b), s = f / X(90, f + z2); return [cx + x2 * s, cy + y1 * s, s, z2]; };
+  let HW = 0, HH = 0, hV = 1, hRf = 0, hxr = 0, hxy = 0, sr = [];
+  hSz = () => { if (W.innerWidth < 640) { HW = 0; return; } [HW, HH] = sz(hc, hx); sr = []; for (let i = 0; i < 30; i++) sr.push([(M.random() - .5) * HW * 1.2, (M.random() - .5) * HH * 1.2, (M.random() - .5) * 440, M.random() * 1.3 + .5, i % 2 ? "0,240,255" : "139,92,246"]); };
+  const hDrw = now => {
+    if (!HW || !hV || D.hidden) { hRf = 0; return; }
+    hRf = R(hDrw); const t = now * 1e-3; hxr += (nx - hxr) * .04; hxy += (ny - hxy) * .04; hx.clearRect(0, 0, HW, HH);
+    const mob = HW < 980, fd = X(.18, 1 - cl((W.scrollY || E.scrollTop || 0) / (HH || 800), 0, 1) * .65);
+    const cx = (mob ? HW * .5 : HW * .72) + hxr * 24, cy = (mob ? HH * .42 : HH * .46) + hxy * 18, bR = N(HW, HH) * .35, fov = 680 - sPct * 160, ax0 = hxy * .22 + sPct * .35, ay0 = hxr * .26 + t * .05;
+    for (let i = 0; i < sr.length; i++) { const s = sr[i], ps = pt(s[0], s[1], s[2], hxy * .08, hxr * .1 + t * .015, HW * .5, HH * .5, 760); hx.globalAlpha = cl((.54 - ps[3] / 760) * fd, .12, .68); hx.beginPath(); hx.arc(ps[0], ps[1], X(.5, s[3] * ps[2]), 0, 6.283); hx.fillStyle = `rgb(${s[4]})`; hx.fill(); }
+    hx.globalAlpha = 1;
+    for (let ri = 0; ri < 6; ri++) {
+      const rad = bR * (1 - ri * .135), sd = ri % 2 ? 8 : 6, sp2 = (ri % 2 ? -1 : 1) * (.06 + ri * .015), rx = .92 - ri * .32 + t * sp2 + ax0, ry = (ri % 2 ? -.45 : .35) + t * sp2 * 1.3 + ay0, pts = [];
+      for (let vi = 0; vi < sd; vi++) { const ag = vi / sd * 6.2832 + t * sp2 * .9; pts.push(pt(C(ag) * rad, S(ag) * rad, 0, rx, ry, cx, cy, fov)); }
+      for (let ei = 0; ei < sd; ei++) { const p1 = pts[ei], p2 = pts[(ei + 1) % sd], df = cl(.58 - (p1[3] + p2[3]) * .5 / (bR * 2.2), .14, 1); sg(hx, p1[0], p1[1], p2[0], p2[1], ra(COLS[ri], df * .52 * fd), .7 + df * .85); }
+      const na = t * (.45 + ri * .09) + ri * 1.1, np = pt(C(na) * rad, S(na) * rad, 0, rx, ry, cx, cy, fov);
+      hx.beginPath(); hx.arc(np[0], np[1], 2.2 * np[2], 0, 6.283); hx.fillStyle = ra(COLS[ri], cl(.68 - np[3] / (bR * 2.2), .2, .95) * fd); hx.fill();
+    }
+    tf(hx, "SAFE", cx, cy - 2, ra("0,240,255", .82 * fd), "700 11.5px", "center");
+    tf(hx, "âˆ L1..L6", cx, cy + 10, ra("203,213,225", .62 * fd), "8px");
+  };
+  sH = () => { !hRf && HW && hV && !D.hidden && (hRf = R(hDrw)); };
+  hSz(); sH(); IO && new IO(es => { hV = es[0].isIntersecting; sH(); }).observe(hc);
+}
+
+/* â”€â”€ 3D Isometric Glass Pillar Gate Demo â”€â”€ */
+const gd = $("#gateDemo"); let gdSz = () => {}, sG = () => {};
+if (gd) {
+  const gc = gd.getContext("2d"), ST = [42, 17.64, 7.41, 3.12, 1.31, .55];
+  let gw = 0, gh = 0, gV = 0, gSt = 0, gRf = 0;
+  gdSz = () => { [gw, gh] = sz(gd, gc); };
+  const dG = now => {
+    gSt || (gSt = now);
+    const ph = rm ? 1 : N(1, ((now - gSt) / 1e3 % 12) / 5.6), pad = 28, cW = (gw - pad * 2) / 6, bw = N(68, cW - 22), y0 = 58, bh = gh - 122, pts = [];
+    gc.clearRect(0, 0, gw, gh);
+    tf(gc, "THE FIRST LAW â€” one 42% miss, six independent layers in series", pad + 10, 30, "#00f0ff", "600 11.5px", "left");
+    for (let i = 0; i < 6; i++) {
+      const x = pad + i * cW + (cW - bw) / 2, ez = c3(rm ? 1 : cl(ph * 6 - i, 0, 1)), val = ST[i] * ez, hgt = X(3, val / 42 * bh), lst = i === 5, fo = N(8, 2 + ez * 6), ty = y0 + bh - hgt;
+      const lc = lst ? "0,255,136" : "0,240,255", dc = lst ? "12,56,42" : "12,34,54";
+      pts.push([x + bw / 2, ty, ez]);
+      gc.fillStyle = ra(lc, lst ? .14 : .1); gc.fillRect(x, y0 + bh + 2, bw, 8);
+      pl(gc, [[x + bw, ty], [x + bw + fo, ty - fo], [x + bw + fo, y0 + bh - fo], [x + bw, y0 + bh]], ra(dc, .86));
+      pl(gc, [[x, ty], [x + fo, ty - fo], [x + bw + fo, ty - fo], [x + bw, ty]], ra(lc, lst ? .42 : .36));
+      gc.fillStyle = ra(lc, lst ? .92 : .88); gc.fillRect(x, ty, bw, hgt);
+      tf(gc, (val < 1 ? val.toFixed(2) : val.toFixed(1)).replace(/\.?0+$/, "") + "%", x + bw / 2, ty - 12, lst && ez > .9 ? "#00ff88" : "#f8fafc", "700 12px", "center");
+      tf(gc, "L" + (i + 1), x + bw / 2, y0 + bh + 18, ez > .2 ? "#cbd5e1" : "#94a3b8", "600 9.5px");
+      i < 5 && tf(gc, "Ã—", pad + (i + 1) * cW, y0 + bh * .44, "rgba(203,213,225,.65)", "700 13px");
+    }
+    gc.setLineDash([4, 4]); gc.strokeStyle = "rgba(139,92,246,.65)"; gc.lineWidth = 1.25; gc.beginPath();
+    for (let j = 0, s0 = 0; j < pts.length; j++) pts[j][2] > .05 && (s0 ? gc.lineTo(pts[j][0], pts[j][1]) : (gc.moveTo(pts[j][0], pts[j][1]), s0 = 1));
+    gc.stroke(); gc.setLineDash([]);
+    tf(gc, ph >= .98 || rm ? "0.42â¶ â‰ˆ 0.55%  < 1% cap (G8)  â†’  PASS" : "collapsingâ€¦", pad + 10, gh - 20, ph >= .98 || rm ? "#00ff88" : "#94a3b8", ph >= .98 || rm ? "700 12.5px" : "12px", "left");
+    !rm && gV && !D.hidden ? gRf = R(dG) : gRf = 0;
+  };
+  sG = () => { rm ? dG(0) : !gRf && gV && !D.hidden && (gRf = R(dG)); };
+  gdSz();
+  IO && new IO(es => { gV = es[0].isIntersecting; gV && !gSt && (gSt = performance.now()); sG(); }, { threshold: .25 }).observe(gd);
+  const rep = $("#gateReplay"); rep && (rep.onclick = () => { gSt = performance.now(); sG(); });
+}
+
+on(W, "resize", () => { hSz(); sH(); gdSz(); rm && sG(); });
+on(D, "visibilitychange", () => { sH(); sG(); });
+
+console.log("%câ—ˆ DR. DEEPANJAN SAHA â€” CHIEF AI SECURITY RED TEAM PRINCIPAL â—ˆ\n%c> Security clearance: VERIFIED\n%c> \"The best defense is an active offense.\"", "color:#00f0ff;font-size:16px;font-weight:bold;font-family:monospace", "color:#00ff88;font-family:monospace", "color:#94a3b8;font-family:monospace");
 })();
-
-/* ── Loader ── */
-window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),3200));
-
-/* ── Cursor ── */
-if(!('ontouchstart' in window)&&window.matchMedia('(pointer:fine)').matches){
-(function(){
-  const ring=document.getElementById('cRing'),dot=document.getElementById('cDot');
-  let mx=0,my=0,rx=0,ry=0;
-  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
-  (function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
-  document.querySelectorAll('a,.exp-card,.m-card,.saha-layer,.cred,.t-content').forEach(el=>{
-    el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
-    el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
-  });
-})();
-}
-
-/* ── Card mouse tracking ── */
-document.querySelectorAll('.exp-card').forEach(c=>{
-  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
-});
-
-/* ── Hamburger menu ── */
-const ham=document.getElementById('hamburger'),nl=document.getElementById('navLinks');
-if(ham&&nl){
-  ham.addEventListener('click',()=>{ham.classList.toggle('open');nl.classList.toggle('open')});
-  nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ham.classList.remove('open');nl.classList.remove('open')}));
-}
-
-/* ── Scroll Reveal ── */
-const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('active')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
-
-/* ── Counters ── */
-function runCounters(container){
-  if(container.dataset.counted)return;container.dataset.counted='1';
-  container.querySelectorAll('.num[data-target],.m-num[data-target]').forEach(el=>{
-    const target=+el.dataset.target,sfx=el.dataset.sfx||'+';let cur=0;const step=target/55;
-    const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t)}el.textContent=Math.floor(cur)+sfx},28);
-  });
-}
-const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)runCounters(e.target)})},{threshold:.4});
-const hs=document.getElementById('heroStats');const mg=document.getElementById('metricsGrid');
-if(hs)cObs.observe(hs);if(mg)cObs.observe(mg);
-
-/* ── Metric bars ── */
-const bObs=new IntersectionObserver(es=>{
-  es.forEach(e=>{
-    if(!e.isIntersecting)return;
-    e.querySelectorAll('.m-fill[data-w]').forEach((f,i)=>setTimeout(()=>{f.style.width=f.dataset.w+'%'},i*180));
-    bObs.unobserve(e);
-  });
-},{threshold:.3});
-document.querySelectorAll('.exp-grid').forEach(g=>bObs.observe(g));
-
-/* ── Nav scroll ── */
-addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
-
-/* ── Hero parallax ── */
-addEventListener('scroll',()=>{
-  const hc=document.getElementById('heroContent');if(!hc)return;
-  const s=scrollY;hc.style.transform=`translateY(${s*.25}px)`;hc.style.opacity=Math.max(0,1-s/750);
-});
-
-/* ── Smooth anchors ── */
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
-});
-
-/* ── Easter egg ── */
-console.log('%c◈ DR. DEEPANJAN SAHA — CHIEF AI SECURITY RED TEAM PRINCIPAL ◈\n%c> Security clearance: VERIFIED\n%c> "The best defense is an active offense."','color:#00f0ff;font-size:16px;font-weight:bold;font-family:monospace','color:#00ff88;font-family:monospace','color:#556;font-family:monospace');
 </script>
+<div data-apex="resources" style="padding:48px 24px;margin:0 auto;max-width:1100px;text-align:center;">
+  <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.6;margin:0 0 14px;">Resources &amp; Engagements</p>
+  <p style="margin:0 0 16px;line-height:2.2;">
+    <a href="/catalog/" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(127,127,127,.5);padding-bottom:2px;">Service Catalog</a>
+    <span style="opacity:.35;">&#183;</span>
+    <a href="/research/" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(127,127,127,.5);padding-bottom:2px;">Research</a>
+    <span style="opacity:.35;">&#183;</span>
+    <a href="/compare/" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(127,127,127,.5);padding-bottom:2px;">Comparisons</a>
+    <span style="opacity:.35;">&#183;</span>
+    <a href="/store/" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(127,127,127,.5);padding-bottom:2px;">Store</a>
+    <span style="opacity:.35;">&#183;</span>
+    <a href="/teardowns/" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(127,127,127,.5);padding-bottom:2px;">Teardowns</a>
+    <span style="opacity:.35;">&#183;</span>
+    <a href="/proof/" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(127,127,127,.5);padding-bottom:2px;">Proof</a>
+  </p>
+  <p style="margin:0;font-size:13px;line-height:1.9;">
+    <a href="https://www.linkedin.com/in/1deep" target="_blank" rel="noopener" style="color:inherit;">LinkedIn</a>
+    <span style="opacity:.35;">&#183;</span>
+    <a href="https://orcid.org/0009-0008-9040-8224" target="_blank" rel="noopener" style="color:inherit;">ORCID</a>
+    <span style="opacity:.35;">&#183;</span>
+    <a href="https://github.com/drdeepanjansaha" target="_blank" rel="noopener" style="color:inherit;">GitHub</a>
+    <span style="opacity:.35;">&#183;</span>
+    <a href="mailto:deepanjan@deepanjansaha.com" style="color:inherit;">deepanjan@deepanjansaha.com</a>
+  </p>
+</div>
 </body>
 </html>
