@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cybersecurity Red Team Architecture - Dr. Deepanjan Saha</title>
+  <meta name="description" content="Enterprise cybersecurity architecture design -- Zero Trust, SASE, cloud-native security, SOC modernization, and 14-30 day M&A technical security diligence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#030308; --bg2:#0a0a14; --cyan:#00f0ff; --purple:#8b5cf6; --magenta:#ff00a8; --green:#00ff88; --orange:#ff6b35; --muted:#6b7280; --dim:#3f4550; --mono:'JetBrains Mono',monospace; --sans:'Inter',sans-serif; }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}body{font-family:var(--sans);background:var(--bg);color:#e2e8f0;overflow-x:hidden;min-height:100vh;}
+    .wrap{max-width:1280px;margin:0 auto;padding:0 48px;}
+    nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:18px 50px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(24px);background:rgba(3,3,8,.65);border-bottom:1px solid rgba(0,240,255,.08);}
+    .nav-logo{font-family:'Orbitron',monospace;font-size:17px;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:3px;}
+    .nav-logo small{display:block;font-size:9px;-webkit-text-fill-color:var(--cyan);letter-spacing:6px;font-weight:400;}
+    .nav-links{display:flex;gap:26px;list-style:none;align-items:center;}
+    .nav-links a{text-decoration:none;color:#667;font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;transition:color .3s;font-family:var(--sans);}
+    .nav-links a:hover{color:var(--cyan);}
+    .nav-cta{padding:7px 20px !important;border:1px solid var(--cyan) !important;border-radius:3px;color:var(--cyan) !important;font-size:11px !important;letter-spacing:2px !important;}
+    #hero{position:relative;z-index:10;min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 60px;}
+    .hero-content{max-width:900px;}
+    .section-tag{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:4px;text-transform:uppercase;display:block;margin-bottom:14px;}
+    .section-title{font-family:'Orbitron',monospace;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;color:#fff;line-height:1.2;margin-bottom:16px;}
+    .section-title em{font-style:normal;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .section-desc{color:var(--muted);font-size:15px;line-height:1.8;max-width:720px;margin:0 auto 40px;}
+    .section-divider{width:60px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple));margin:18px 0;border-radius:1px;}
+    section{position:relative;z-index:10;padding:80px 0;}
+    .section-header{margin-bottom:60px;text-align:center;}
+    .exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px;max-width:1300px;margin:0 auto;}
+    .exp-card{position:relative;padding:34px 28px;border:1px solid rgba(255,255,255,.035);border-radius:12px;background:linear-gradient(135deg,rgba(15,15,26,.95),rgba(10,10,20,.95));backdrop-filter:blur(8px);overflow:hidden;transition:all .5s cubic-bezier(.23,1,.32,1);}
+    .exp-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0;transition:opacity .3s;}
+    .exp-card:hover{border-color:rgba(0,240,255,.16);transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 30px rgba(0,240,255,.04);}
+    .exp-card:hover::before{opacity:1;}
+    .card-ic{width:52px;height:52px;border:1px solid rgba(0,240,255,.15);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px;background:rgba(0,240,255,.02);}
+    .exp-card h3{font-family:'Orbitron',monospace;font-size:13px;color:#fff;margin-bottom:11px;letter-spacing:1.5px;}
+    .exp-card p{color:var(--muted);font-size:13.5px;line-height:1.8;margin-bottom:14px;}
+    .card-tags{display:flex;flex-wrap:wrap;gap:7px;}
+    .ctag{padding:3px 11px;border-radius:20px;font-family:var(--mono);font-size:10px;letter-spacing:1px;border:1px solid rgba(0,240,255,.1);color:var(--cyan);background:rgba(0,240,255,.012);}
+    .ctag.m{border-color:rgba(255,0,168,.1);color:var(--magenta);background:rgba(255,0,168,.012);}
+    .ctag.p{border-color:rgba(139,92,246,.1);color:var(--purple);background:rgba(139,92,246,.012);}
+    .ctag.g{border-color:rgba(0,255,136,.1);color:var(--green);background:rgba(0,255,136,.012);}
+    .timeline{position:relative;max-width:900px;margin:60px auto 0;padding-left:50px;}
+    .timeline::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--cyan),var(--purple),var(--magenta));}
+    .t-step{position:relative;margin-bottom:50px;display:flex;align-items:flex-start;gap:30px;}
+    .t-node{position:absolute;left:-41px;top:4px;width:12px;height:12px;border:2px solid var(--cyan);border-radius:50%;background:var(--bg);box-shadow:0 0 12px var(--cyan);z-index:2;}
+    .t-num{font-family:'Orbitron',monospace;font-size:11px;color:var(--cyan);letter-spacing:2px;margin-bottom:6px;}
+    .t-content{width:100%;}
+    .t-content h4{font-family:'Orbitron',monospace;font-size:14px;color:#fff;margin-bottom:8px;}
+    .t-content p{color:var(--muted);font-size:13.5px;line-height:1.8;}
+    .c-btn{display:inline-flex;align-items:center;gap:9px;padding:12px 28px;border-radius:5px;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .3s;}
+    .c-btn.pri{border:1px solid var(--cyan);color:var(--cyan);background:rgba(0,240,255,.035);}
+    .c-btn.pri:hover{background:rgba(0,240,255,.1);box-shadow:0 0 30px rgba(0,240,255,.2);}
+    .c-btn.sec{border:1px solid rgba(139,92,246,.3);color:var(--purple);background:rgba(139,92,246,.03);}
+    .c-btn.sec:hover{background:rgba(139,92,246,.1);}
+    .cta-block{text-align:center;padding:80px 0;border-top:1px solid rgba(0,240,255,.06);}
+    .cta-block .section-title{margin-bottom:20px;}
+    .cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:30px;}
+    footer{position:relative;z-index:10;padding:30px 48px;border-top:1px solid rgba(0,240,255,.06);display:flex;justify-content:space-between;align-items:center;}
+    .foot-txt{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:2px;}
+    .foot-links{display:flex;gap:22px;}
+    .foot-links a{color:var(--dim);text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:color .3s;font-family:var(--mono);}
+    .foot-links a:hover{color:var(--cyan);}
+    .reveal{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.23,1,.32,1);}
+    .reveal.active{opacity:1;transform:translateY(0);}
+    .reveal.d1{transition-delay:.1s;}
+    .reveal.d2{transition-delay:.2s;}
+    .reveal.d3{transition-delay:.3s;}
+    .reveal.d4{transition-delay:.4s;}
+    @media(max-width:900px){.nav-links{display:none;}.wrap{padding:0 22px;}section{padding:60px 0;}.exp-grid{grid-template-columns:1fr;}.t-step{flex-direction:column !important;text-align:left !important;}.t-content{width:100% !important;}footer{flex-direction:column;text-align:center;gap:14px;padding:24px 22px;}}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">DEEPANJAN<small>SAHA // SEC</small></div>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/ai-security-red-teaming/">AI Security</a></li>
+    <li><a href="/proof/">Proof</a></li>
+    <li><a href="/store/">Store</a></li>
+    <li><a href="/#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+<section id="hero">
+  <div class="hero-content reveal">
+    <span class="section-tag">// SERVICE - 02</span>
+    <h1 class="section-title">Cybersecurity Red Team <em>Architecture</em></h1>
+    <div class="section-divider" style="margin:18px auto"></div>
+    <p class="section-desc">Enterprise cybersecurity architecture design -- Zero Trust, SASE, cloud-native security, SOC modernization, and 14-30 day M&amp;A technical security diligence.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="/store/" class="c-btn pri">View Fixed-Fee SKUs</a>
+      <a href="/proof/" class="c-btn sec">View Proof Ledger</a>
+    </div>
+  </div>
+</section>
+<section id="pillars">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">// FOUNDATION</span>
+      <h2 class="section-title">Architecture <em>Pillars</em></h2>
+      <div class="section-divider"></div>
+      <p class="section-desc">Four pillars that define enterprise-grade red team architecture -- designed for Fortune 500, Tier-1 BFSI, and Defense/Aerospace environments.</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <div class="card-ic">ðŸ›¡ï¸</div>
+        <h3>ZERO TRUST ARCHITECTURE</h3>
+        <p>Identity-centric security architecture: never trust, always verify. ZTNA, microsegmentation, least-privilege access, and continuous authentication across hybrid cloud environments.</p>
+        <div class="card-tags"><span class="ctag g">ZTNA</span><span class="ctag m">Microsegmentation</span><span class="ctag p">Continuous Auth</span></div>
+      </div>
+      <div class="exp-card reveal d1">
+        <div class="card-ic">â˜ï¸</div>
+        <h3>CLOUD-NATIVE SECURITY</h3>
+        <p>Multi-cloud security architecture across AWS, Azure, and GCP: IAM hardening, workload isolation, container security, serverless protection, and cloud-native SOC integration.</p>
+        <div class="card-tags"><span class="ctag g">Multi-Cloud</span><span class="ctag m">IAM</span><span class="ctag p">CNAPP</span></div>
+      </div>
+      <div class="exp-card reveal d2">
+        <div class="card-ic">ðŸ¦</div>
+        <h3>BFSI &amp; DEFENSE GRADE</h3>
+        <p>Compliance-aligned architecture for regulated industries: PCI DSS, SOC 2, NIST CSF, DORA TLPT, CNSA 2.0, and UIDAI ML-KEM post-quantum readiness.</p>
+        <div class="card-tags"><span class="ctag g">DORA</span><span class="ctag m">CNSA 2.0</span><span class="ctag p">PCI DSS</span><span class="ctag">NIST CSF</span></div>
+      </div>
+      <div class="exp-card reveal d1">
+        <div class="card-ic">ðŸ”</div>
+        <h3>M&amp;A TECHNICAL DILIGENCE</h3>
+        <p>14--30 day technical security diligence sprint for M&amp;A and PE transactions: attack surface assessment, code review, architecture validation, and risk quantification.</p>
+        <div class="card-tags"><span class="ctag p">M&amp;A Diligence</span><span class="ctag g">PE Due Diligence</span><span class="ctag m">14-30 Day Sprint</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="diligence">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">// FLAGSHIP ENGAGEMENT</span>
+      <h2 class="section-title">14--30 Day <em>M&amp;A Technical Diligence</em></h2>
+      <div class="section-divider"></div>
+      <p class="section-desc">A battle-tested sprint for M&amp;A and PE transactions where a single missed vulnerability can kill a deal or destroy post-acquisition value.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-step reveal">
+        <div class="t-node"></div>
+        <div class="t-content">
+          <div class="t-num">// DAY 01-05</div>
+          <h4>SCOPING &amp; INTELLIGENCE</h4>
+          <p>Asset mapping, technology stack fingerprinting, open-source intelligence gathering, and attack surface enumeration. Define the diligence scope aligned to transaction value and risk tolerance.</p>
+        </div>
+      </div>
+      <div class="t-step even reveal">
+        <div class="t-node"></div>
+        <div class="t-content">
+          <div class="t-num">// DAY 06-15</div>
+          <h4>ATTACK SURFACE TESTING</h4>
+          <p>External penetration testing, internal network assessment, application security review, cloud configuration audit, and supply-chain risk analysis. Zero disruption to target operations.</p>
+        </div>
+      </div>
+      <div class="t-step reveal">
+        <div class="t-node"></div>
+        <div class="t-content">
+          <div class="t-num">// DAY 16-25</div>
+          <h4>ARCHITECTURE &amp; CODE REVIEW</h4>
+          <p>Security architecture validation, code review for critical components, cryptographic implementation audit, and AI/ML system assessment where applicable.</p>
+        </div>
+      </div>
+      <div class="t-step even reveal">
+        <div class="t-node"></div>
+        <div class="t-content">
+          <div class="t-num">// DAY 26-30</div>
+          <h4>RISK QUANTIFICATION &amp; REPORTING</h4>
+          <p>Executive briefing with quantified risk scores, remediation priorities, deal-impact assessment, and post-acquisition integration security roadmap.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="markets">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">// COVERAGE</span>
+      <h2 class="section-title">Global <em>Service Coverage</em></h2>
+      <div class="section-divider"></div>
+      <p class="section-desc">Service scope covers the highest-stakes environments where security failures carry existential business risk.</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <div class="card-ic">ðŸ¢</div>
+        <h3>FORTUNE 500 ENTERPRISES</h3>
+        <p>Enterprise-scale red team architecture for global organizations. SOC modernization, Zero Trust deployment, and continuous adversarial validation at scale.</p>
+        <div class="card-tags"><span class="ctag g">Zero Trust</span><span class="ctag m">SOC Modernization</span><span class="ctag p">Enterprise</span></div>
+      </div>
+      <div class="exp-card reveal d1">
+        <div class="card-ic">ðŸ¦</div>
+        <h3>TIER-1 BFSI</h3>
+        <p>Regulated financial services: payment security, fraud prevention architecture, core banking infrastructure protection, and regulatory compliance validation (PCI DSS, DORA).</p>
+        <div class="card-tags"><span class="ctag g">PCI DSS</span><span class="ctag m">DORA</span><span class="ctag p">BFSI</span></div>
+      </div>
+      <div class="exp-card reveal d2">
+        <div class="card-ic">ðŸš€</div>
+        <h3>DEFENSE / AEROSPACE</h3>
+        <p>National-grade security architecture for defense contractors and aerospace firms. CNSA 2.0 compliance, supply-chain security, and classified-adjacent system protection.</p>
+        <div class="card-tags"><span class="ctag">CNSA 2.0</span><span class="ctag g">Supply Chain</span><span class="ctag m">Defense Grade</span></div>
+      </div>
+      <div class="exp-card reveal d1">
+        <div class="card-ic">ðŸ¤–</div>
+        <h3>AI ENTERPRISES (SERIES B/C+)</h3>
+        <p>AI-first companies scaling to enterprise: MLOps security, AI supply chain integrity, model governance, and adversarial testing of production LLM/agentic systems.</p>
+        <div class="card-tags"><span class="ctag g">MLOps</span><span class="ctag m">AI Governance</span><span class="ctag p">Series B/C+</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cta-block">
+  <div class="wrap reveal">
+    <span class="section-tag">// ENGAGE</span>
+    <h2 class="section-title">Ready to <em>Architect</em> Your Defense</h2>
+    <div class="section-divider" style="margin:18px auto"></div>
+    <p class="section-desc">Fixed-fee engagements with zero platform tax. 14--30 day M&amp;A diligence sprints. In-VPC execution inside your cloud environment.</p>
+    <div class="cta-buttons">
+      <a href="/store/" class="c-btn pri">View Fixed-Fee SKUs</a>
+      <a href="mailto:deepanjan@deepanjansaha.com" class="c-btn sec">Schedule Consultation</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="foot-txt">&copy; 2026 // ALL SYSTEMS SECURED</div>
+  <div class="foot-links">
+    <a href="/">Home</a>
+    <a href="https://github.com/drdeepanjansaha" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:deepanjan@deepanjansaha.com">deepanjan@deepanjansaha.com</a>
+  </div>
+</footer>
+<script>
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('active')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+addEventListener('scroll',()=>{const n=document.querySelector('nav');if(n)n.classList.toggle('scrolled',scrollY>60)});
+</script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store â€” Fixed-Fee AI Security & Red Team Services â€” Dr. Deepanjan Saha</title>
+  <meta name="description" content="Fixed-fee AI security and cybersecurity red team services. 72-hr Edge/MCP Check, Red-Team Audit, M&A Diligence, MicroVM Containment Sprint, PQC Migration, Annual Retainer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#030308; --bg2:#0a0a14; --cyan:#00f0ff; --purple:#8b5cf6; --magenta:#ff00a8; --green:#00ff88; --orange:#ff6b35; --muted:#6b7280; --dim:#3f4550; --mono:'JetBrains Mono',monospace; --sans:'Inter',sans-serif; }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}body{font-family:var(--sans);background:var(--bg);color:#e2e8f0;overflow-x:hidden;min-height:100vh;}
+    .wrap{max-width:1280px;margin:0 auto;padding:0 48px;}
+    nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:18px 50px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(24px);background:rgba(3,3,8,.65);border-bottom:1px solid rgba(0,240,255,.08);}
+    .nav-logo{font-family:'Orbitron',monospace;font-size:17px;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:3px;}
+    .nav-logo small{display:block;font-size:9px;-webkit-text-fill-color:var(--cyan);letter-spacing:6px;font-weight:400;}
+    .nav-links{display:flex;gap:26px;list-style:none;align-items:center;}
+    .nav-links a{text-decoration:none;color:#667;font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;transition:color .3s;font-family:var(--sans);}
+    .nav-links a:hover{color:var(--cyan);}
+    .nav-cta{padding:7px 20px !important;border:1px solid var(--cyan) !important;border-radius:3px;color:var(--cyan) !important;font-size:11px !important;letter-spacing:2px !important;}
+    #hero{position:relative;z-index:10;min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 60px;}
+    .hero-content{max-width:900px;}
+    .section-tag{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:4px;text-transform:uppercase;display:block;margin-bottom:14px;}
+    .section-title{font-family:'Orbitron',monospace;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;color:#fff;line-height:1.2;margin-bottom:16px;}
+    .section-title em{font-style:normal;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .section-desc{color:var(--muted);font-size:15px;line-height:1.8;max-width:720px;margin:0 auto 40px;}
+    .section-divider{width:60px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple));margin:18px 0;border-radius:1px;}
+    section{position:relative;z-index:10;padding:80px 0;}
+    .section-header{margin-bottom:60px;text-align:center;}
+    .disclaimer{max-width:800px;margin:0 auto 50px;padding:20px 24px;border:1px solid rgba(255,255,255,.05);border-radius:8px;background:rgba(255,255,255,.012);text-align:center;}
+    .disclaimer p{font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.8;letter-spacing:.5px;}
+    .skus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px;max-width:1300px;margin:0 auto;}
+    .sku-card{position:relative;padding:34px 28px;border:1px solid rgba(255,255,255,.035);border-radius:12px;background:linear-gradient(135deg,rgba(15,15,26,.95),rgba(10,10,20,.95));backdrop-filter:blur(8px);overflow:hidden;transition:all .5s cubic-bezier(.23,1,.32,1);}
+    .sku-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0;transition:opacity .3s;}
+    .sku-card:hover{border-color:rgba(0,240,255,.16);transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 30px rgba(0,240,255,.04);}
+    .sku-card:hover::before{opacity:1;}
+    .sku-card.premium::before{background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:1;}
+    .sku-card.premium{border-color:rgba(0,255,136,.08);}
+    .sku-num{font-family:'Orbitron',monospace;font-size:10px;color:var(--cyan);letter-spacing:3px;margin-bottom:14px;}
+    .sku-card.premium .sku-num{color:var(--green);}
+    .sku-card h3{font-family:'Orbitron',monospace;font-size:15px;color:#fff;margin-bottom:6px;letter-spacing:1.5px;}
+    .sku-sub{font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:16px;letter-spacing:1px;}
+    .sku-price{font-family:'Orbitron',monospace;font-size:22px;color:var(--cyan);margin-bottom:18px;font-weight:700;}
+    .sku-card.premium .sku-price{color:var(--green);}
+    .sku-card p{color:var(--muted);font-size:13.5px;line-height:1.8;margin-bottom:16px;}
+    .sku-features{margin:16px 0;padding-left:20px;}
+    .sku-features li{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:5px;list-style:disc;}
+    .card-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;}
+    .ctag{padding:3px 11px;border-radius:20px;font-family:var(--mono);font-size:10px;letter-spacing:1px;border:1px solid rgba(0,240,255,.1);color:var(--cyan);background:rgba(0,240,255,.012);}
+    .ctag.m{border-color:rgba(255,0,168,.1);color:var(--magenta);background:rgba(255,0,168,.012);}
+    .ctag.p{border-color:rgba(139,92,246,.1);color:var(--purple);background:rgba(139,92,246,.012);}
+    .ctag.g{border-color:rgba(0,255,136,.1);color:var(--green);background:rgba(0,255,136,.012);}
+    .c-btn{display:inline-flex;align-items:center;gap:9px;padding:12px 28px;border-radius:5px;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .3s;margin-top:8px;}
+    .c-btn.pri{border:1px solid var(--cyan);color:var(--cyan);background:rgba(0,240,255,.035);}
+    .c-btn.pri:hover{background:rgba(0,240,255,.1);}
+    .c-btn.sec{border:1px solid rgba(139,92,246,.3);color:var(--purple);background:rgba(139,92,246,.03);}
+    .c-btn.sec:hover{background:rgba(139,92,246,.1);}
+    .cta-block{text-align:center;padding:80px 0;border-top:1px solid rgba(0,240,255,.06);}
+    .cta-block .section-title{margin-bottom:20px;}
+    .cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:30px;}
+    footer{position:relative;z-index:10;padding:30px 48px;border-top:1px solid rgba(0,240,255,.06);display:flex;justify-content:space-between;align-items:center;}
+    .foot-txt{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:2px;}
+    .foot-links{display:flex;gap:22px;}
+    .foot-links a{color:var(--dim);text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:color .3s;font-family:var(--mono);}
+    .foot-links a:hover{color:var(--cyan);}
+    .reveal{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.23,1,.32,1);}
+    .reveal.active{opacity:1;transform:translateY(0);}
+    @media(max-width:900px){.nav-links{display:none;}.wrap{padding:0 22px;}section{padding:60px 0;}.skus-grid{grid-template-columns:1fr;}footer{flex-direction:column;text-align:center;gap:14px;padding:24px 22px;}}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">DEEPANJAN<small>SAHA // STORE</small></div>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/ai-security-red-teaming/">AI Security</a></li>
+    <li><a href="/cybersecurity-red-team-architecture/">Architecture</a></li>
+    <li><a href="/proof/">Proof</a></li>
+    <li><a href="/catalog/">Catalog</a></li>
+    <li><a href="/#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+<section id="hero">
+  <div class="hero-content reveal">
+    <span class="section-tag">// FIXED-FEE SERVICES</span>
+    <h1 class="section-title">Security Services <em>Store</em></h1>
+    <div class="section-divider" style="margin:18px auto"></div>
+    <p class="section-desc">Fixed-fee. Fixed-timeline. Zero platform tax. In-VPC execution. Self-serve booking with automated technical intake.</p>
+  </div>
+</section>
+<section id="qualify">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">// WHO THIS IS FOR</span>
+      <h2 class="section-title">Top-3 <em>Shortlist</em> Qualifiers</h2>
+      <div class="section-divider"></div>
+      <p class="section-desc">This practice is built for organizations where security failure is not an option.</p>
+    </div>
+    <div class="skus-grid">
+      <div class="sku-card reveal">
+        <div class="sku-num">// QUALIFIER 01</div>
+        <h3>FORTUNE 500</h3>
+        <p class="sku-sub">ENTERPRISE SCALE / GLOBAL FOOTPRINT</p>
+        <p>Board-level accountability. Regulatory scrutiny across multiple jurisdictions. AI/agentic systems handling sensitive customer data at scale.</p>
+        <div class="card-tags"><span class="ctag g">Enterprise</span><span class="ctag m">Global</span><span class="ctag p">Board</span></div>
+      </div>
+      <div class="sku-card reveal d1">
+        <div class="sku-num">// QUALIFIER 02</div>
+        <h3>TIER-1 BFSI</h3>
+        <p class="sku-sub">BANKING / FINANCE / INSURANCE</p>
+        <p>DORA TLPT compliance. RBI, SEBI, PRA, ECB regulatory requirements. Payment systems. Digital banking infrastructure. AI in trading and risk.</p>
+        <div class="card-tags"><span class="ctag g">DORA</span><span class="ctag m">BFSI</span><span class="ctag p">Regulated</span></div>
+      </div>
+      <div class="sku-card reveal d2">
+        <div class="sku-num">// QUALIFIER 03</div>
+        <h3>DEFENSE / AEROSPACE</h3>
+        <p class="sku-sub">NATIONAL SECURITY / CRITICAL INFRA</p>
+        <p>CNSA 2.0 compliance. Defense AI systems. Classified-adjacent infrastructure. Supply chain integrity. Zero-trust architecture for sensitive environments.</p>
+        <div class="card-tags"><span class="ctag g">CNSA 2.0</span><span class="ctag m">Defense</span><span class="ctag p">Zero Trust</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="catalog">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">// SERVICE CATALOG</span>
+      <h2 class="section-title">Engagement <em>SKUs</em></h2>
+      <div class="section-divider"></div>
+      <p class="section-desc">Six fixed-fee engagements. Self-serve booking. Cal.com scheduling. Stripe/Razorpay payment.</p>
+    </div>
+    <div class="disclaimer">
+      <p><strong>Independent security research; unaffiliated with and not endorsed by</strong> Google, Wiz, CrowdStrike, Palo Alto Networks, AWS, Zscaler, Cyera, Synack, Pentera, Microsoft, or any other vendor mentioned.</p>
+    </div>
+    <div class="skus-grid">
+      <div class="sku-card reveal">
+        <div class="sku-num">// SKU 1 -- FREE</div>
+        <h3>MCP RED TEAM HARNESS</h3>
+        <p class="sku-sub">OPEN SOURCE -- GITHUB / PYPI</p>
+        <div class="sku-price">FREE</div>
+        <p>Open-source VPC-isolated MCP red team harness. Run pytest-based containment tests against your MCP infrastructure. Self-hosted. Zero cost.</p>
+        <ul class="sku-features">
+          <li>pip install mcp-redteam-audit</li>
+          <li>GitHub: github.com/drdeepanjansaha/mcp-redteam-audit</li>
+          <li>Firecracker/gVisor microVM isolation</li>
+          <li>MITRE ATLAS mapped test suite</li>
+          <li>SARIF + JSON/MD export</li>
+        </ul>
+        <a href="https://github.com/drdeepanjansaha/mcp-redteam-audit" target="_blank" rel="noopener" class="c-btn pri">GitHub</a>
+        <a href="https://pypi.org/project/mcp-redteam-audit/" target="_blank" rel="noopener" class="c-btn sec">PyPI</a>
+      </div>
+      <div class="sku-card reveal d1">
+        <div class="sku-num">// SKU 2</div>
+        <h3>72-HR EDGE/MCP CHECK</h3>
+        <p class="sku-sub">DIAGNOSTIC -- FIXED FEE</p>
+        <div class="sku-price">FIXED FEE</div>
+        <p>Rapid 72-hour diagnostic of MCP tool surface, edge authentication, and AI gateway configuration. Executive summary with prioritized remediation roadmap.</p>
+        <ul class="sku-features">
+          <li>MCP tool inventory and attack surface mapping</li>
+          <li>Edge auth bypass testing (SAML, headers, proxies)</li>
+          <li>AI gateway configuration audit</li>
+          <li>Executive report with risk scoring</li>
+          <li>48-72 hour turnaround</li>
+        </ul>
+        <a href="mailto:deepanjan@deepanjansaha.com?subject=SKU%202%20-%2072hr%20Edge/MCP%20Check" class="c-btn pri">Book Now</a>
+      </div>
+      <div class="sku-card premium reveal d2">
+        <div class="sku-num">// SKU 3 -- FLAGSHIP</div>
+        <h3>14-30D CONTAINMENT SPRINT</h3>
+        <p class="sku-sub">MICROVM / ENVOY CONTAINMENT</p>
+        <div class="sku-price">FIXED FEE</div>
+        <p>Deterministic MicroVM/Envoy containment architecture sprint. Firecracker/gVisor isolation. seccomp-bpf allowlists. Zero prompt retention. In-VPC execution.</p>
+        <ul class="sku-features">
+          <li>Full MCP containment architecture design</li>
+          <li>Firecracker/gVisor microVM deployment</li>
+          <li>seccomp-bpf syscall allowlists</li>
+          <li>Zero-prompt-retention gateway config</li>
+          <li>60-second breakout circuit breakers</li>
+          <li>Staff knowledge transfer session</li>
+        </ul>
+        <a href="mailto:deepanjan@deepanjansaha.com?subject=SKU%203%20-%2014-30d%20Containment%20Sprint" class="c-btn pri">Book Now</a>
+      </div>
+      <div class="sku-card reveal d1">
+        <div class="sku-num">// SKU 4</div>
+        <h3>14-30D M&A DILIGENCE</h3>
+        <p class="sku-sub">TECHNICAL SECURITY DILIGENCE</p>
+        <div class="sku-price">FIXED FEE</div>
+        <p>Technical security diligence for M&A transactions. AI/agentic infrastructure assessment, supply chain audit, containment architecture review.</p>
+        <ul class="sku-features">
+          <li>AI/ML inventory and architecture review</li>
+          <li>Supply chain and SBOM audit</li>
+          <li>Containment architecture assessment</li>
+          <li>Red team validation of findings</li>
+          <li>Board-ready diligence report</li>
+        </ul>
+        <a href="mailto:deepanjan@deepanjansaha.com?subject=SKU%204%20-%20M%26A%20Diligence" class="c-btn pri">Book Now</a>
+      </div>
+      <div class="sku-card premium reveal d2">
+        <div class="sku-num">// SKU 6</div>
+        <h3>CNSA 2.0 / ML-KEM PQC</h3>
+        <p class="sku-sub">POST-QUANTUM CRYPTOGRAPHY MIGRATION</p>
+        <div class="sku-price">FIXED FEE</div>
+        <p>Post-quantum cryptography migration verification. CNSA 2.0 compliance audit. UIDAI ML-KEM readiness assessment. FIPS 203/204/205 implementation.</p>
+        <ul class="sku-features">
+          <li>Cryptographic inventory and CNSA 2.0 mapping</li>
+          <li>ML-KEM (CRYSTALS-Kyber) implementation review</li>
+          <li>UIDAI compliance assessment</li>
+          <li>Hybrid migration roadmap</li>
+          <li>Quantum-safe certificate authority integration</li>
+        </ul>
+        <a href="mailto:deepanjan@deepanjansaha.com?subject=SKU%206%20-%20PQC%20Migration" class="c-btn pri">Book Now</a>
+      </div>
+      <div class="sku-card reveal d1">
+        <div class="sku-num">// SKU RETAINER</div>
+        <h3>ANNUAL DRIFT-GATE RETAINER</h3>
+        <p class="sku-sub">CONTINUOUS ADVERSARIAL DRIFT MONITORING</p>
+        <div class="sku-price">ANNUAL</div>
+        <p>Continuous adversarial drift-gate monitoring. Quarterly breakout drills. Continuous containment validation. Priority response. Architect-on-retainer.</p>
+        <ul class="sku-features">
+          <li>Quarterly containment architecture review</li>
+          <li>60-second breakout circuit breaker drills</li>
+          <li>Continuous MITRE ATLAS threat monitoring</li>
+          <li>Priority response SLA</li>
+          <li>Architect-on-retainer availability</li>
+        </ul>
+        <a href="mailto:deepanjan@deepanjansaha.com?subject=Annual%20Drift-Gate%20Retainer" class="c-btn pri">Inquire</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cta-block">
+  <div class="wrap reveal">
+    <span class="section-tag">// ENGAGE</span>
+    <h2 class="section-title">Start Your <em>Engagement</em></h2>
+    <div class="section-divider" style="margin:18px auto"></div>
+    <p class="section-desc">Fixed-fee. Fixed-timeline. In-VPC. Zero platform tax. Self-serve booking or direct contact.</p>
+    <div class="cta-buttons">
+      <a href="mailto:deepanjan@deepanjansaha.com" class="c-btn pri">deepanjan@deepanjansaha.com</a>
+      <a href="https://cal.com/" target="_blank" rel="noopener" class="c-btn sec">Schedule via Cal.com</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="foot-txt">&copy; 2026 // ALL SYSTEMS SECURED</div>
+  <div class="foot-links">
+    <a href="/">Home</a>
+    <a href="https://github.com/drdeepanjansaha" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:deepanjan@deepanjansaha.com">deepanjan@deepanjansaha.com</a>
+  </div>
+</footer>
+<script>
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('active')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+addEventListener('scroll',()=>{const n=document.querySelector('nav');if(n)n.classList.toggle('scrolled',scrollY>60)});
+</script>
+</body>
+</html>

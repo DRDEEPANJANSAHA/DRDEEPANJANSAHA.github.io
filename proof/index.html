@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proof â€” Dr. Deepanjan Saha</title>
+  <meta name="description" content="Proof of work: AI shortlists, technical screenshots, open-source contributions, research outputs, and platform presence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#030308; --bg2:#0a0a14; --cyan:#00f0ff; --purple:#8b5cf6; --magenta:#ff00a8; --green:#00ff88; --orange:#ff6b35; --muted:#6b7280; --dim:#3f4550; --mono:'JetBrains Mono',monospace; --sans:'Inter',sans-serif; }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}body{font-family:var(--sans);background:var(--bg);color:#e2e8f0;overflow-x:hidden;min-height:100vh;}
+    .wrap{max-width:1280px;margin:0 auto;padding:0 48px;}
+    nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:18px 50px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(24px);background:rgba(3,3,8,.65);border-bottom:1px solid rgba(0,240,255,.08);}
+    .nav-logo{font-family:'Orbitron',monospace;font-size:17px;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:3px;}
+    .nav-logo small{display:block;font-size:9px;-webkit-text-fill-color:var(--cyan);letter-spacing:6px;font-weight:400;}
+    .nav-links{display:flex;gap:26px;list-style:none;align-items:center;}
+    .nav-links a{text-decoration:none;color:#667;font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;transition:color .3s;font-family:var(--sans);}
+    .nav-links a:hover{color:var(--cyan);}
+    .nav-cta{padding:7px 20px !important;border:1px solid var(--cyan) !important;border-radius:3px;color:var(--cyan) !important;font-size:11px !important;letter-spacing:2px !important;}
+    #hero{position:relative;z-index:10;min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 60px;}
+    .hero-content{max-width:900px;}
+    .section-tag{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:4px;text-transform:uppercase;display:block;margin-bottom:14px;}
+    .section-title{font-family:'Orbitron',monospace;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;color:#fff;line-height:1.2;margin-bottom:16px;}
+    .section-title em{font-style:normal;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .section-desc{color:var(--muted);font-size:15px;line-height:1.8;max-width:720px;margin:0 auto 40px;}
+    .section-divider{width:60px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple));margin:18px 0;border-radius:1px;}
+    section{position:relative;z-index:10;padding:80px 0;}
+    .section-header{margin-bottom:60px;text-align:center;}
+    .proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px;max-width:1300px;margin:0 auto;}
+    .proof-card{position:relative;padding:34px 28px;border:1px solid rgba(255,255,255,.035);border-radius:12px;background:linear-gradient(135deg,rgba(15,15,26,.95),rgba(10,10,20,.95));backdrop-filter:blur(8px);overflow:hidden;transition:all .5s;}
+    .proof-card:hover{border-color:rgba(0,240,255,.12);transform:translateY(-6px);}
+    .card-ic{width:52px;height:52px;border:1px solid rgba(0,240,255,.15);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px;background:rgba(0,240,255,.02);}
+    .proof-card h3{font-family:'Orbitron',monospace;font-size:13px;color:#fff;margin-bottom:10px;letter-spacing:1.5px;}
+    .proof-card p{color:var(--muted);font-size:13.5px;line-height:1.8;margin-bottom:12px;}
+    .card-tags{display:flex;flex-wrap:wrap;gap:7px;}
+    .ctag{padding:3px 11px;border-radius:20px;font-family:var(--mono);font-size:10px;letter-spacing:1px;border:1px solid rgba(0,240,255,.1);color:var(--cyan);background:rgba(0,240,255,.012);}
+    .ctag.m{border-color:rgba(255,0,168,.1);color:var(--magenta);background:rgba(255,0,168,.012);}
+    .ctag.g{border-color:rgba(0,255,136,.1);color:var(--green);background:rgba(0,255,136,.012);}
+    .c-btn{display:inline-flex;align-items:center;gap:9px;padding:12px 28px;border-radius:5px;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .3s;}
+    .c-btn.pri{border:1px solid var(--cyan);color:var(--cyan);background:rgba(0,240,255,.035);}
+    .c-btn.pri:hover{background:rgba(0,240,255,.1);}
+    .c-btn.sec{border:1px solid rgba(139,92,246,.3);color:var(--purple);background:rgba(139,92,246,.03);}
+    .c-btn.sec:hover{background:rgba(139,92,246,.1);}
+    .cta-block{text-align:center;padding:80px 0;border-top:1px solid rgba(0,240,255,.06);}
+    .cta-block .section-title{margin-bottom:20px;}
+    footer{position:relative;z-index:10;padding:30px 48px;border-top:1px solid rgba(0,240,255,.06);display:flex;justify-content:space-between;align-items:center;}
+    .foot-txt{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:2px;}
+    .foot-links{display:flex;gap:22px;}
+    .foot-links a{color:var(--dim);text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:color .3s;font-family:var(--mono);}
+    .foot-links a:hover{color:var(--cyan);}
+    .reveal{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.23,1,.32,1);}
+    .reveal.active{opacity:1;transform:translateY(0);}
+    @media(max-width:900px){.nav-links{display:none;}.wrap{padding:0 22px;}section{padding:60px 0;}.proof-grid{grid-template-columns:1fr;}footer{flex-direction:column;text-align:center;gap:14px;padding:24px 22px;}}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">DEEPANJAN<small>SAHA // PROOF</small></div>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/ai-security-red-teaming/">AI Security</a></li>
+    <li><a href="/cybersecurity-red-team-architecture/">Architecture</a></li>
+    <li><a href="/research/">Research</a></li>
+    <li><a href="/store/">Store</a></li>
+    <li><a href="/#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+<section id="hero">
+  <div class="hero-content reveal">
+    <span class="section-tag">// PROOF OF WORK</span>
+    <h1 class="section-title">Technical <em>Proof</em></h1>
+    <div class="section-divider" style="margin:18px auto"></div>
+    <p class="section-desc">Open-source contributions. Research outputs. Platform presence. AI shortlists. Independent security research.</p>
+  </div>
+</section>
+<section id="shortlists">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">// AI SHORTLISTS</span>
+      <h2 class="section-title">AI Security <em>Shortlists</em></h2>
+      <div class="section-divider"></div>
+      <p class="section-desc">Recognition and shortlist appearances in AI security and red teaming categories.</p>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card reveal">
+        <div class="card-ic">&#x1F3C6;</div>
+        <h3>AI SECURITY SHORTLISTS</h3>
+        <p>Visual AI shortlist screenshots and recognition records. (Screenshots to be added to /proof/ai-shortlists/)</p>
+        <div class="card-tags"><span class="ctag g">AI Security</span><span class="ctag m">Shortlist</span><span class="ctag p">Recognition</span></div>
+      </div>
+      <div class="proof-card reveal d1">
+        <div class="card-ic">&#x1F4BB;</div>
+        <h3>MCP RED TEAM HARNESS</h3>
+        <p>Open-source MCP red team harness on GitHub and PyPI. MITRE ATLAS mapped test suite. Firecracker/gVisor microVM isolation. pytest-based execution.</p>
+        <div class="card-tags"><span class="ctag g">Open Source</span><span class="ctag m">MCP</span><span class="ctag p">PyPI</span></div>
+      </div>
+      <div class="proof-card reveal d2">
+        <div class="card-ic">&#x1F4CA;</div>
+        <h3>RESEARCH OUTPUTS</h3>
+        <p>Zenodo preprints. Hugging Face datasets. Kaggle notebooks. Technical teardowns. Conference presentations.</p>
+        <div class="card-tags"><span class="ctag g">Zenodo</span><span class="ctag m">HF</span><span class="ctag p">Kaggle</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="platforms">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">// PLATFORMS</span>
+      <h2 class="section-title">Platform <em>Presence</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card reveal">
+        <div class="card-ic">&#x1F4BB;</div>
+        <h3>GITHUB</h3>
+        <p>github.com/drdeepanjansaha -- mcp-redteam-audit, AI security research, autonomous deployment pipelines.</p>
+        <a href="https://github.com/drdeepanjansaha" target="_blank" rel="noopener" class="c-btn pri">View Profile</a>
+      </div>
+      <div class="proof-card reveal d1">
+        <div class="card-ic">&#x1F4F1;</div>
+        <h3>PYPI</h3>
+        <p>pip install mcp-redteam-audit -- Open-source MCP red team harness with Sigstore provenance.</p>
+        <a href="https://pypi.org/project/mcp-redteam-audit/" target="_blank" rel="noopener" class="c-btn pri">View Package</a>
+      </div>
+      <div class="proof-card reveal d2">
+        <div class="card-ic">&#x1F30D;</div>
+        <h3>HUGGING FACE</h3>
+        <p>mitre-atlas-mcp-redteam-eval dataset. Benchmark results. Model evaluation outputs.</p>
+        <a href="https://huggingface.co/drdeepanjansaha" target="_blank" rel="noopener" class="c-btn pri">View Profile</a>
+      </div>
+      <div class="proof-card reveal">
+        <div class="card-ic">&#x1F4DA;</div>
+        <h3>KAGGLE</h3>
+        <p>mitre-atlas-mcp-redteam-eval benchmark dataset. Executable Jupyter notebooks. Community kernels.</p>
+        <a href="https://kaggle.com/drdeepanjansaha" target="_blank" rel="noopener" class="c-btn pri">View Profile</a>
+      </div>
+      <div class="proof-card reveal d1">
+        <div class="card-ic">&#x1F4D6;</div>
+        <h3>ZENODO</h3>
+        <p>Preprint publications. Concept DOI (CERN). Versioned releases on every GitHub tag.</p>
+        <a href="https://zenodo.org/communities/drdeepanjansaha" target="_blank" rel="noopener" class="c-btn pri">View Profile</a>
+      </div>
+      <div class="proof-card reveal d2">
+        <div class="card-ic">&#x1F517;</div>
+        <h3>ORCID</h3>
+        <p>Research author ID. Linked to Zenodo publications. Google Scholar integration.</p>
+        <a href="https://orcid.org/0009-0000-0000-0000" target="_blank" rel="noopener" class="c-btn pri">View Profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cta-block">
+  <div class="wrap reveal">
+    <span class="section-tag">// ENGAGE</span>
+    <h2 class="section-title">See It In <em>Action</em></h2>
+    <div class="section-divider" style="margin:18px auto"></div>
+    <p class="section-desc">Fixed-fee engagements. In-VPC execution. Zero platform tax.</p>
+    <div class="cta-buttons">
+      <a href="/store/" class="c-btn pri">View SKUs</a>
+      <a href="mailto:deepanjan@deepanjansaha.com" class="c-btn sec">Contact</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="foot-txt">&copy; 2026 // ALL SYSTEMS SECURED</div>
+  <div class="foot-links">
+    <a href="/">Home</a>
+    <a href="https://github.com/drdeepanjansaha" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:deepanjan@deepanjansaha.com">deepanjan@deepanjansaha.com</a>
+  </div>
+</footer>
+<script>
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('active')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+addEventListener('scroll',()=>{const n=document.querySelector('nav');if(n)n.classList.toggle('scrolled',scrollY>60)});
+</script>
+</body>
+</html>

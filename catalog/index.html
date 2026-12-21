@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Catalog â€” Fixed-Fee AI Security & Red Team â€” Dr. Deepanjan Saha</title>
+  <meta name="description" content="Full service catalog: free MCP red team harness, 72-hour Edge/MCP check, 14-30 day containment sprint, M&A technical diligence, CNSA 2.0 / PQC readiness, annual drift-gate retainer. Fixed-fee. Fixed-timeline. In-VPC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#030308; --bg2:#0a0a14; --cyan:#00f0ff; --purple:#8b5cf6; --magenta:#ff00a8; --green:#00ff88; --orange:#ff6b35; --muted:#6b7280; --dim:#3f4550; --mono:'JetBrains Mono',monospace; --sans:'Inter',sans-serif; }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}body{font-family:var(--sans);background:var(--bg);color:#e2e8f0;overflow-x:hidden;min-height:100vh;}
+    .wrap{max-width:1280px;margin:0 auto;padding:0 48px;}
+    nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:18px 50px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(24px);background:rgba(3,3,8,.65);border-bottom:1px solid rgba(0,240,255,.08);}
+    .nav-logo{font-family:'Orbitron',monospace;font-size:17px;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:3px;}
+    .nav-logo small{display:block;font-size:9px;-webkit-text-fill-color:var(--cyan);letter-spacing:6px;font-weight:400;}
+    .nav-links{display:flex;gap:26px;list-style:none;align-items:center;}
+    .nav-links a{text-decoration:none;color:#667;font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;transition:color .3s;font-family:var(--sans);}
+    .nav-links a:hover{color:var(--cyan);}
+    .nav-cta{padding:7px 20px !important;border:1px solid var(--cyan) !important;border-radius:3px;color:var(--cyan) !important;font-size:11px !important;letter-spacing:2px !important;}
+    #hero{position:relative;z-index:10;min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 60px;}
+    .hero-content{max-width:900px;}
+    .section-tag{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:4px;text-transform:uppercase;display:block;margin-bottom:14px;}
+    .section-title{font-family:'Orbitron',monospace;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;color:#fff;line-height:1.2;margin-bottom:16px;}
+    .section-title em{font-style:normal;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .section-desc{color:var(--muted);font-size:15px;line-height:1.8;max-width:720px;margin:0 auto 40px;}
+    .section-divider{width:60px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple));margin:18px 0;border-radius:1px;}
+    section{position:relative;z-index:10;padding:80px 0;}
+    .section-header{margin-bottom:60px;text-align:center;}
+    .ladder{max-width:900px;margin:0 auto;position:relative;padding-left:40px;}
+    .ladder::before{content:'';position:absolute;left:14px;top:10px;bottom:10px;width:1px;background:linear-gradient(180deg,var(--cyan),var(--purple),var(--green));}
+    .ladder-step{position:relative;margin-bottom:44px;padding:28px 30px;border:1px solid rgba(255,255,255,.035);border-radius:12px;background:linear-gradient(135deg,rgba(15,15,26,.95),rgba(10,10,20,.95));backdrop-filter:blur(8px);transition:all .4s;}
+    .ladder-step:hover{border-color:rgba(0,240,255,.15);transform:translateX(6px);}
+    .ladder-step::before{content:'';position:absolute;left:-31px;top:36px;width:10px;height:10px;border:2px solid var(--cyan);border-radius:50%;background:var(--bg);}
+    .ladder-num{font-family:'Orbitron',monospace;font-size:10px;color:var(--cyan);letter-spacing:3px;margin-bottom:10px;}
+    .ladder-step h3{font-family:'Orbitron',monospace;font-size:15px;color:#fff;margin-bottom:8px;letter-spacing:1px;}
+    .ladder-step p{color:var(--muted);font-size:13.5px;line-height:1.8;margin-bottom:12px;}
+    .ladder-link{font-family:var(--mono);font-size:11px;color:var(--green);text-decoration:none;letter-spacing:1px;}
+    .ladder-link:hover{text-shadow:0 0 12px rgba(0,255,136,.5);}
+    .fair-use{background:rgba(0,240,255,.03);border:1px solid rgba(0,240,255,.08);border-radius:8px;padding:20px 28px;margin:40px auto;max-width:900px;font-size:12px;color:var(--muted);line-height:1.8;}
+    .fair-use strong{color:var(--cyan);font-weight:600;}
+    .c-btn{display:inline-flex;align-items:center;gap:9px;padding:12px 28px;border-radius:5px;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .3s;}
+    .c-btn.pri{border:1px solid var(--cyan);color:var(--cyan);background:rgba(0,240,255,.035);}
+    .c-btn.pri:hover{background:rgba(0,240,255,.1);box-shadow:0 0 30px rgba(0,240,255,.2);}
+    .c-btn.sec{border:1px solid rgba(139,92,246,.3);color:var(--purple);background:rgba(139,92,246,.03);}
+    .c-btn.sec:hover{background:rgba(139,92,246,.1);}
+    .cta-block{text-align:center;padding:80px 0;border-top:1px solid rgba(0,240,255,.06);}
+    .cta-block .section-title{margin-bottom:20px;}
+    .cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:30px;}
+    footer{position:relative;z-index:10;padding:30px 48px;border-top:1px solid rgba(0,240,255,.06);display:flex;justify-content:space-between;align-items:center;}
+    .foot-txt{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:2px;}
+    .foot-links{display:flex;gap:22px;}
+    .foot-links a{color:var(--dim);text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:color .3s;font-family:var(--mono);}
+    .foot-links a:hover{color:var(--cyan);}
+    .reveal{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.23,1,.32,1);}
+    .reveal.active{opacity:1;transform:translateY(0);}
+    @media(max-width:900px){.nav-links{display:none;}.wrap{padding:0 22px;}section{padding:60px 0;}footer{flex-direction:column;text-align:center;gap:14px;padding:24px 22px;}}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">DEEPANJAN<small>SAHA // CATALOG</small></div>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/ai-security-red-teaming/">AI Security</a></li>
+    <li><a href="/cybersecurity-red-team-architecture/">Architecture</a></li>
+    <li><a href="/proof/">Proof</a></li>
+    <li><a href="/store/">Store</a></li>
+    <li><a href="/#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+<section id="hero">
+  <div class="hero-content reveal">
+    <span class="section-tag">// SERVICE CATALOG</span>
+    <h1 class="section-title">The Complete <em>Engagement Ladder</em></h1>
+    <div class="section-divider" style="margin:18px auto"></div>
+    <p class="section-desc">Four stages. Fixed-fee. Fixed-timeline. Every stage is self-contained: start anywhere, upgrade as you go. No platform lock-in. No contact-sales maze.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="/store/" class="c-btn sec">Compare on Store</a>
+      <a href="mailto:deepanjan@deepanjansaha.com" class="c-btn pri">Talk to the Architect</a>
+    </div>
+  </div>
+</section>
+<section id="ladder">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">// 4 STAGES</span>
+      <h2 class="section-title">Free Entry to <em>Annual Retainer</em></h2>
+      <div class="section-divider"></div>
+      <p class="section-desc">Start at zero cost with the open-source harness. Each stage deepens: from diagnostics, to architecture, to continuous defense.</p>
+    </div>
+    <div class="ladder">
+      <div class="ladder-step reveal">
+        <div class="ladder-num">STAGE 1 // $0 â€” OPEN SOURCE WEDGE</div>
+        <h3>mcp-redteam-audit VPC Harness</h3>
+        <p>Drop-in pytest runner inside your VPC. Zero SaaS egress. Hash-pinning, reverse prompt-injection isolation gate, MITRE ATLAS-mapped probes. OSAIA SAFE v1.0 JSON/Markdown export.</p>
+        <a class="ladder-link" href="/catalog/sku-1-mcp-redteam-audit/">DETAILS + GITHUB + PYPI &rarr;</a>
+      </div>
+      <div class="ladder-step reveal d1">
+        <div class="ladder-num">STAGE 2 // FIXED FEE â€” 72 HOURS</div>
+        <h3>72-Hour Edge/MCP Exposure Check</h3>
+        <p>Rapid diagnostic: MCP tool inventory, edge authentication review, AI gateway configuration audit, prompt injection surface mapping. Executive summary + prioritized remediation in 72 hours.</p>
+        <a class="ladder-link" href="/catalog/sku-2-72hr-edge-mcp-check/">DETAILS + DELIVERABLES &rarr;</a>
+      </div>
+      <div class="ladder-step reveal d2">
+        <div class="ladder-num">STAGE 3 // FIXED FEE â€” 14 TO 30 DAYS</div>
+        <h3>MicroVM Containment Sprint (SKU 3)</h3>
+        <p>Flagship architecture sprint: Firecracker/gVisor isolation jails, out-of-process mTLS/OIDC proxies, seccomp-bpf execve allowlists, ZTNA-gated edges, ephemeral capability tokens, zero-prompt-retention, 60-second breakout circuit breakers.</p>
+        <a class="ladder-link" href="/catalog/sku-3-microvm-containment-sprint/">DETAILS + PHASES &rarr;</a>
+      </div>
+      <div class="ladder-step reveal d3">
+        <div class="ladder-num">STAGE 4 // ANNUAL</div>
+        <h3>Continuous Adversarial Drift-Gate Retainer</h3>
+        <p>Attached to every report: updated CI/CD regression gates for new CVEs and jailbreak classes, quarterly 60-second breakout drills, OSAIA SAFE v1.0 attestation sign-offs, priority response.</p>
+        <a class="ladder-link" href="/catalog/annual-drift-gate-retainer/">DETAILS + COVERAGE &rarr;</a>
+      </div>
+      <div class="ladder-step reveal">
+        <div class="ladder-num">ADJACENT // FIXED FEE</div>
+        <h3>M&amp; Technical Diligence (SKU 4) &amp; PQC Readiness (SKU 6)</h3>
+        <p>Two specialist fixed-fee engagements: 14-to-30 day M&amp;A / PE technical security diligence, and CNSA 2.0 / UIDAI ML-KEM post-quantum migration verification.</p>
+        <a class="ladder-link" href="/catalog/sku-4-ma-technical-diligence/">SKU 4 &rarr;</a>
+        &nbsp;&nbsp;
+        <a class="ladder-link" href="/catalog/sku-6-cnsa2-pqc-readiness/">SKU 6 &rarr;</a>
+      </div>
+    </div>
+    <div class="fair-use">
+      <div class="wrap"><strong>Nominative Fair-Use:</strong> Independent security research and commercial services; unaffiliated with and not endorsed by Google, OpenAI, Anthropic, Wiz, CrowdStrike, Palo Alto Networks, AWS, Zscaler, Cyera, Synack, Pentera, or Microsoft.</div>
+    </div>
+  </div>
+</section>
+<section class="cta-block">
+  <div class="wrap reveal">
+    <span class="section-tag">// ENGAGE</span>
+    <h2 class="section-title">Pick Your <em>Entry Point</em></h2>
+    <div class="section-divider" style="margin:18px auto"></div>
+    <p class="section-desc">Self-serve: open-source now, fixed-fee diagnostics next, architecture when you're ready. Every step is a standalone value unit.</p>
+    <div class="cta-buttons">
+      <a href="https://github.com/drdeepanjansaha/mcp-redteam-audit" target="_blank" rel="noopener" class="c-btn sec">GitHub</a>
+      <a href="mailto:deepanjan@deepanjansaha.com" class="c-btn pri">deepanjan@deepanjansaha.com</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="foot-txt">&copy; 2026 // ALL SYSTEMS SECURED</div>
+  <div class="foot-links">
+    <a href="/">Home</a>
+    <a href="https://github.com/drdeepanjansaha" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:deepanjan@deepanjansaha.com">deepanjan@deepanjansaha.com</a>
+  </div>
+</footer>
+<script>
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('active')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+addEventListener('scroll',()=>{const n=document.querySelector('nav');if(n)n.classList.toggle('scrolled',scrollY>60)});
+</script>
+</body>
+</html>

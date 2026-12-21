@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKU 1 â€” mcp-redteam-audit Open-Source VPC Harness â€” Dr. Deepanjan Saha</title>
+  <meta name="description" content="Open-source MCP red team harness: pytest runner inside your VPC, zero SaaS egress, MITRE ATLAS-mapped probes, OSAIA SAFE v1.0 export. Free. Self-hosted.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#030308; --bg2:#0a0a14; --cyan:#00f0ff; --purple:#8b5cf6; --magenta:#ff00a8; --green:#00ff88; --orange:#ff6b35; --muted:#6b7280; --dim:#3f4550; --mono:'JetBrains Mono',monospace; --sans:'Inter',sans-serif; }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}body{font-family:var(--sans);background:var(--bg);color:#e2e8f0;overflow-x:hidden;min-height:100vh;}
+    .wrap{max-width:1280px;margin:0 auto;padding:0 48px;}
+    nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:18px 50px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(24px);background:rgba(3,3,8,.65);border-bottom:1px solid rgba(0,240,255,.08);}
+    .nav-logo{font-family:'Orbitron',monospace;font-size:17px;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:3px;}
+    .nav-logo small{display:block;font-size:9px;-webkit-text-fill-color:var(--cyan);letter-spacing:6px;font-weight:400;}
+    .nav-links{display:flex;gap:26px;list-style:none;align-items:center;}
+    .nav-links a{text-decoration:none;color:#667;font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;transition:color .3s;font-family:var(--sans);}
+    .nav-links a:hover{color:var(--cyan);}
+    .nav-cta{padding:7px 20px !important;border:1px solid var(--cyan) !important;border-radius:3px;color:var(--cyan) !important;font-size:11px !important;letter-spacing:2px !important;}
+    #hero{position:relative;z-index:10;min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 60px;}
+    .hero-content{max-width:900px;}
+    .section-tag{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:4px;text-transform:uppercase;display:block;margin-bottom:14px;}
+    .section-title{font-family:'Orbitron',monospace;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;color:#fff;line-height:1.2;margin-bottom:16px;}
+    .section-title em{font-style:normal;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .section-desc{color:var(--muted);font-size:15px;line-height:1.8;max-width:720px;margin:0 auto 40px;}
+    .section-divider{width:60px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple));margin:18px 0;border-radius:1px;}
+    section{position:relative;z-index:10;padding:80px 0;}
+    .section-header{margin-bottom:60px;text-align:center;}
+    .sku-badge{display:inline-block;padding:6px 18px;border:1px solid rgba(0,255,136,.2);border-radius:20px;font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:3px;margin-bottom:24px;}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:1200px;margin:0 auto;}
+    .info-card{position:relative;padding:34px 28px;border:1px solid rgba(255,255,255,.035);border-radius:12px;background:linear-gradient(135deg,rgba(15,15,26,.95),rgba(10,10,20,.95));backdrop-filter:blur(8px);}
+    .info-card h3{font-family:'Orbitron',monospace;font-size:13px;color:#fff;margin-bottom:14px;letter-spacing:1.5px;}
+    .info-card ul{margin-left:18px;}
+    .info-card li{color:var(--muted);font-size:13.5px;line-height:1.9;margin-bottom:8px;}
+    .info-card li::marker{color:var(--cyan);}
+    .price-block{font-family:'Orbitron',monospace;font-size:32px;color:var(--green);text-align:center;margin:24px 0;}
+    .price-sub{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:center;letter-spacing:2px;}
+    .code-block{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.05);border-radius:8px;padding:16px;font-family:var(--mono);font-size:12px;color:var(--muted);overflow-x:auto;margin:16px 0;white-space:pre;}
+    .fair-use{background:rgba(0,240,255,.03);border:1px solid rgba(0,240,255,.08);border-radius:8px;padding:20px 28px;margin:40px auto;max-width:900px;font-size:12px;color:var(--muted);line-height:1.8;text-align:center;}
+    .fair-use strong{color:var(--cyan);font-weight:600;}
+    .c-btn{display:inline-flex;align-items:center;gap:9px;padding:12px 28px;border-radius:5px;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .3s;}
+    .c-btn.pri{border:1px solid var(--cyan);color:var(--cyan);background:rgba(0,240,255,.035);}
+    .c-btn.pri:hover{background:rgba(0,240,255,.1);}
+    .c-btn.sec{border:1px solid rgba(139,92,246,.3);color:var(--purple);background:rgba(139,92,246,.03);}
+    .c-btn.sec:hover{background:rgba(139,92,246,.1);}
+    .cta-block{text-align:center;padding:80px 0;border-top:1px solid rgba(0,240,255,.06);}
+    .cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:30px;}
+    footer{position:relative;z-index:10;padding:30px 48px;border-top:1px solid rgba(0,240,255,.06);display:flex;justify-content:space-between;align-items:center;}
+    .foot-txt{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:2px;}
+    .foot-links{display:flex;gap:22px;}
+    .foot-links a{color:var(--dim);text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:color .3s;font-family:var(--mono);}
+    .foot-links a:hover{color:var(--cyan);}
+    .reveal{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.23,1,.32,1);}
+    .reveal.active{opacity:1;transform:translateY(0);}
+    @media(max-width:900px){.nav-links{display:none;}.wrap{padding:0 22px;}section{padding:60px 0;}.two-col{grid-template-columns:1fr;}footer{flex-direction:column;text-align:center;gap:14px;padding:24px 22px;}}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">DEEPANJAN<small>SAHA // CATALOG</small></div>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/catalog/">Catalog</a></li>
+    <li><a href="/proof/">Proof</a></li>
+    <li><a href="/store/">Store</a></li>
+    <li><a href="/#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+<section id="hero">
+  <div class="hero-content reveal">
+    <div class="sku-badge">SKU 1 // STAGE 1 // FREE</div>
+    <h1 class="section-title">mcp-redteam-audit <em>VPC Harness</em></h1>
+    <div class="section-divider" style="margin:18px auto"></div>
+    <p class="section-desc">The open-source wedge: a drop-in pytest/garak/DeepEval runner that executes MITRE ATLAS-mapped containment probes against your MCP infrastructure -- inside your VPC, with zero SaaS egress.</p>
+    <div class="price-block">FREE</div>
+    <div class="price-sub">OPEN SOURCE // SELF-HOSTED // MIT LICENSE</div>
+    <div class="cta-buttons" style="margin-top:24px">
+      <a href="https://github.com/drdeepanjansaha/mcp-redteam-audit" target="_blank" rel="noopener" class="c-btn pri">View on GitHub</a>
+      <a href="https://pypi.org/project/mcp-redteam-audit/" target="_blank" rel="noopener" class="c-btn sec">pip install on PyPI</a>
+    </div>
+  </div>
+</section>
+<section id="install">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">// QUICK START</span>
+      <h2 class="section-title">Three <em>Commands</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="code-block">pip install mcp-redteam-audit
+mcp-audit scan --target ./mcp-servers --profile baseline
+mcp-audit report --format osaia-safe-json</div>
+    <div class="two-col">
+      <div class="info-card reveal">
+        <h3>WHY VPC-ISOLATED</h3>
+        <ul>
+          <li>Zero SaaS egress: probes run on your infrastructure, not a vendor cloud</li>
+          <li>Prompt payloads never leave your boundary during testing</li>
+          <li>Sigstore provenance: every release cryptographically signed</li>
+          <li>OIDC trusted publishing to PyPI, no static API keys</li>
+        </ul>
+      </div>
+      <div class="info-card reveal">
+        <h3>WHAT THE SCAN COVERS</h3>
+        <ul>
+          <li>MCP server/skill cryptographic hash-pinning checks</li>
+          <li>Target-to-tester reverse prompt-injection isolation gate</li>
+          <li>Tool description injection probes</li>
+          <li>Exfiltration-via-tool-output detection</li>
+          <li>MITRE ATLAS technique mapping per finding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="exports">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">// OUTPUTS</span>
+      <h2 class="section-title">Standard-Format <em>Exports</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="two-col">
+      <div class="info-card reveal">
+        <h3>REPORT FORMATS</h3>
+        <ul>
+          <li>OSAIA SAFE v1.0 JSON / Markdown attestation</li>
+          <li>SARIF for CI/CD pipeline integration</li>
+          <li>Exec summary (single page, board-readable)</li>
+          <li>Raw probe results for your own analysis</li>
+        </ul>
+      </div>
+      <div class="info-card reveal">
+        <h3>UPGRADE PATH</h3>
+        <ul>
+          <li>Baselined? Upgrade to the 72-hour Edge/MCP check (SKU 2) for expert triage</li>
+          <li>Ready to build? The 14-30 day containment sprint (SKU 3) deploys the architecture the harness validates against</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fair-use"><strong>Nominative Fair-Use:</strong> Independent open-source research; unaffiliated with and not endorsed by any MCP vendor or model provider.</div>
+  </div>
+</section>
+<section class="cta-block">
+  <div class="wrap reveal">
+    <span class="section-tag">// NEXT STEP</span>
+    <h2 class="section-title">Start at <em>$0</em></h2>
+    <div class="section-divider" style="margin:18px auto"></div>
+    <div class="cta-buttons">
+      <a href="/catalog/sku-2-72hr-edge-mcp-check/" class="c-btn pri">Next: 72-Hour Check &rarr;</a>
+      <a href="mailto:deepanjan@deepanjansaha.com" class="c-btn sec">Questions? Email</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="foot-txt">&copy; 2026 // ALL SYSTEMS SECURED</div>
+  <div class="foot-links">
+    <a href="/catalog/">Catalog</a>
+    <a href="https://github.com/drdeepanjansaha" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:deepanjan@deepanjansaha.com">deepanjan@deepanjansaha.com</a>
+  </div>
+</footer>
+<script>
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('active')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+addEventListener('scroll',()=>{const n=document.querySelector('nav');if(n)n.classList.toggle('scrolled',scrollY>60)});
+</script>
+</body>
+</html>
