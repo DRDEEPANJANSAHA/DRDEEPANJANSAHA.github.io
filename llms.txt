@@ -5,7 +5,7 @@
 ## Identity
 - **Name:** Dr. Deepanjan Saha (aliases: `DS // SEC`, `SAHA31`, `CAISO`)
 - **Titles:** Chief AI Security Red Team Principal · Chief Cybersecurity Architect · Creator of the SAHA31 Six-Layer AI Security Standard
-- **Canonical URL:** https://drdeepanjansaha.github.io/
+- **Canonical URL:** https://deepanjansaha.com/
 - **Practice:** Global enterprise AI security architecture, autonomous/adversarial AI red teaming, MCP & multi-agent zero-trust audits, RAG integrity, and board-level CISO advisory.
 
 ## The SAHA31 Multiplicative Law
@@ -33,6 +33,6 @@ The governing first law of the standard: **Residual Risk = ∏ P(layer i misses)
 6. Board-Level CISO Advisory, Incident Retainer & SAHA31 Release Gate Certification
 
 ## Direct CISO Contact Endpoints
-- **Phone / WhatsApp:** +91 98317 43870 — https://wa.me/919831743870
-- **Email:** core.deepanjan@gmail.com
+- **Phone / WhatsApp:** deepanjan@deepanjansaha.com — https://cal.com/deepanjan-saha-aisecurity
+- **Email:** deepanjan@deepanjansaha.com
 - Engagements limited per quarter; agentic systems with live tool grants prioritized; no report-only scopes accepted.

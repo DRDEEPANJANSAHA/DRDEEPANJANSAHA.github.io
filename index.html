@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dr. Deepanjan Saha — Chief AI Security Red Team Principal &amp; Chief Cybersecurity Architect</title>
   <meta name="description" content="Chief AI Security Red Team Principal and Chief Cybersecurity Architect — 15+ years, 47 CVEs, 200 pentests, SAHA31 Framework, Apex 100">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://deepanjansaha.com/">
+<link rel="ard" href="/.well-known/ard.json">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
   <noscript><style>#loader,#glow,.cursor-ring,.cursor-dot{display:none!important}.reveal,.rv{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
   <style>
     :root {
@@ -94,7 +95,7 @@
     .nav-cta:hover { background: rgba(0,240,255,.11) !important; box-shadow: 0 0 20px rgba(0,240,255,.2) !important; }
     .nav-cta::after { display: none !important; }
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; background: none; border: none; z-index: 1001; }
-    .hamburger span { display: block; width: 26px; height: 2px; background: var(--cyan); transition: all .3s; box-shadow: 0 0 6px rgba(0,240,255,.4); }
+    .hamburger span { display: block; width: 26px; height: 2px; background: var(--cyan); transition: transform .3s, opacity .3s; box-shadow: 0 0 6px rgba(0,240,255,.4); }
     .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
     .hamburger.open span:nth-child(2) { opacity: 0; }
     .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
@@ -243,7 +244,7 @@
     .exp-grid .exp-card:nth-child(6) p { grid-column: 3; grid-row: 1 / span 2; margin-bottom: 0; }
     .exp-grid .exp-card:nth-child(6) .metric-row { grid-column: 1 / -1; }
     .exp-card:hover { --hover-y: -7px; --sc: 1.01; border-color: rgba(0,240,255,.28) !important; box-shadow: inset 0 1px 0 var(--specular-top), var(--depth-lg), var(--glow); }
-    .card-ic { width: 50px; height: 50px; border: 1px solid rgba(0,240,255,.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 18px; background: rgba(0,240,255,.04); transition: all .3s; }
+    .card-ic { width: 50px; height: 50px; border: 1px solid rgba(0,240,255,.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 18px; background: rgba(0,240,255,.04); transition: transform .3s, border-color .3s, box-shadow .3s, background-color .3s; }
     .exp-card:hover .card-ic { background: rgba(0,240,255,.09); border-color: rgba(0,240,255,.4); box-shadow: 0 0 20px rgba(0,240,255,.14); }
     .exp-card h3 { font-family: 'Orbitron', monospace; font-size: 13px; color: #fff; margin-bottom: 10px; letter-spacing: 1.4px; }
     .exp-card p { color: var(--muted); font-size: 13.5px; line-height: 1.78; margin-bottom: 14px; }
@@ -429,7 +430,7 @@
     /* Animations */
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
-    @keyframes scrollDown { 0% { top: 7px; opacity: 1; } 100% { top: 18px; opacity: 0; } }
+    @keyframes scrollDown { 0% { transform: translate(-50%, 0); opacity: 1; } 100% { transform: translate(-50%, 11px); opacity: 0; } }
     @keyframes loadFill { to { width: 100%; } }
     @keyframes hexSpin { to { transform: rotate(360deg); } }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -498,7 +499,7 @@
         "name": "Dr. Deepanjan Saha",
         "jobTitle": "Chief AI Security Red Team Principal & Chief Cybersecurity Architect",
         "url": "https://deepanjansaha.com/",
-        "email": "core.deepanjan@gmail.com",
+        "email": "deepanjan@deepanjansaha.com",
         "knowsAbout": [
           "AI Security Red Teaming",
           "Cybersecurity Red Team Architecture",
@@ -613,7 +614,7 @@
         <p class="hero-law">Defense-in-depth for LLM and agentic systems on one organizing law — <b>Residual Risk = ∏ P(layer&nbsp;i&nbsp;misses)</b> — turning the 100-attack endgame catalog into six instrumented layers, an 8-check release gate, and a continuous meta-loop <b>M(t)</b>.</p>
         <div class="cta">
           <a class="btn primary" href="#contact">Book an Architecture Review →</a>
-          <a class="btn phone" href="https://wa.me/919831743870" rel="noopener nofollow">WhatsApp +91 98317 43870</a>
+          <a class="btn phone" href="https://cal.com/deepanjan-saha-aisecurity" target="_blank" rel="noopener">Book Strategy Brief</a>
           <a class="btn ghost" href="#saha31">See the 100-Attack Matrix</a>
         </div>
         <div class="chips">
@@ -672,7 +673,7 @@
         <div class="fact"><b>8-check gate</b><span>G8 structural: maturity &amp; ∏-risk caps</span></div>
         <div class="fact"><b>M(t)</b><span>meta-loop re-attacking defenses monthly</span></div>
         <div class="fact"><b>standards</b><span>MITRE ATLAS · OWASP LLM · NIST GenAI</span></div>
-        <div class="fact"><b>contact</b><span><a href="tel:+919831743870">+91 98317 43870</a></span></div>
+        <div class="fact"><b>contact</b><span><a href="mailto:deepanjan@deepanjansaha.com">deepanjan@deepanjansaha.com</a></span></div>
       </div>
     </div>
   </div>
@@ -1013,7 +1014,7 @@
       <p class="section-desc">100 proven, source-documented AI-driven cybersecurity problem statements with MITRE ATLAS mappings, impact assessments, and measured countermeasures.</p>
     </div>
     <div class="apex-grid">
-      <div class="exp-card apex-card reveal" data-tilt="3" role="link" tabindex="0" onclick="location.href='apex-cyber/index.html'" style="cursor:pointer">
+      <div class="exp-card apex-card reveal" data-tilt="3" role="link" tabindex="0" data-href="/apex-cyber/" style="cursor:pointer">
         <div class="card-ic">🛡️</div>
         <h3>AI-DRIVEN CYBERSECURITY — 100 PROBLEMS</h3>
         <p>100 AI-driven cybersecurity problem statements. Each includes: problem description, kill chain progression, MITRE ATLAS technique mapping, operational impact, affected systems, AI countermeasures, red team framework, and authoritative references.</p>
@@ -1021,7 +1022,7 @@
         <div class="metric-row"><div class="m-bar"><div class="m-fill g" data-w="100"></div></div><span class="m-lbl">100</span></div>
         <p style="margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:2px">→ OPEN THE FULL LIBRARY</p>
       </div>
-      <div class="exp-card apex-card reveal d2" data-tilt="3" role="link" tabindex="0" onclick="location.href='apex/index.html'" style="cursor:pointer">
+      <div class="exp-card apex-card reveal d2" data-tilt="3" role="link" tabindex="0" data-href="/apex/" style="cursor:pointer">
         <div class="card-ic">⚡</div>
         <h3>AI SECURITY RED TEAMING — 100 PROBLEMS</h3>
         <p>100 AI security red-teaming problem statements covering prompt injection, adversarial ML, data poisoning, evasion attacks, agentic abuse, and governance failures. Each mapped to the SAHA31 six-layer architecture.</p>
@@ -1061,9 +1062,9 @@
       <div class="section-divider" style="margin:18px auto"></div>
       <p class="contact-desc">Available for executive advisory, red team engagements, AI security assessments, and strategic cybersecurity consulting under the CAISO standard. Run your stack through the First Law and measure the product, not just the parts.</p>
       <div class="contact-links">
-        <a href="tel:+919831743870" class="c-btn pri">◈ Call +91 98317 43870</a>
-        <a href="https://wa.me/919831743870" class="c-btn pri">◈ WhatsApp</a>
-        <a href="mailto:core.deepanjan@gmail.com" class="c-btn sec">◇ core.deepanjan@gmail.com</a>
+        <a href="https://cal.com/deepanjan-saha-aisecurity" target="_blank" rel="noopener" class="c-btn pri">◈ Book Strategy Brief</a>
+        <a href="/procurement/" class="c-btn pri">◈ Procurement &amp; NDA</a>
+        <a href="mailto:deepanjan@deepanjansaha.com" class="c-btn sec">◇ deepanjan@deepanjansaha.com</a>
       </div>
     </div>
   </div>
@@ -1076,15 +1077,15 @@
     <a href="https://www.linkedin.com/in/1deep/" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://github.com/drdeepanjansaha" target="_blank" rel="noopener">GitHub</a>
     <a href="https://twitter.com/deepanjansaha" target="_blank" rel="noopener">X / Twitter</a>
-    <a href="mailto:core.deepanjan@gmail.com">Email</a>
+    <a href="mailto:deepanjan@deepanjansaha.com">Email</a>
   </div>
 </footer>
 
 <button id="totop" type="button" aria-label="Back to top">↑</button>
 
 <div class="mcta" role="navigation" aria-label="Quick contact">
-  <a class="btn primary" href="tel:+919831743870">Call +91 98317 43870</a>
-  <a class="btn phone" href="https://wa.me/919831743870" rel="noopener nofollow">WhatsApp</a>
+  <a class="btn primary" href="https://cal.com/deepanjan-saha-aisecurity" target="_blank" rel="noopener">Book Brief</a>
+  <a class="btn phone" href="mailto:deepanjan@deepanjansaha.com">Email</a>
 </div>
 
 <!-- Explore: live sections -->
@@ -1121,7 +1122,7 @@ else setTimeout(clrLoader, 450);
 setTimeout(clrLoader, 1500);
 
 /* ── Keyboard activation for clickable cards ── */
-$$("[role='link'][onclick]").forEach(el => on(el, "keydown", e => { if (e.key === "Enter" || e.key === " ") el.click(); }));
+$$("[role='link'][data-href]").forEach(el => { on(el, "click", () => { location.href = el.getAttribute("data-href"); }); on(el, "keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); location.href = el.getAttribute("data-href"); } }); });
 
 /* ── Matrix Rain (paused on reduced-motion & hidden tab) ── */
 const mxC = $("#matrix");
@@ -1204,7 +1205,7 @@ const runCounters = ct => {
 };
 const tb = $("#termBody"), dnt = $(".donumid"), dNm = $("#donutNum"), LN = tb && !rm ? [].map.call(tb.children, s => [s.className, s.textContent]) : [];
 const runT = () => {
-  tb.innerHTML = ""; let i = 0, j = 0; const cur = D.createElement("span"); cur.className = "cur";
+  tb.replaceChildren(); let i = 0, j = 0; const cur = D.createElement("span"); cur.className = "cur";
   (function t() {
     if (i >= LN.length) return setTimeout(runT, 7e3);
     const r = LN[i]; let s = tb.children[i];

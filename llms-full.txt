@@ -1,7 +1,7 @@
 # SAHA31 — Deep Technical RAG Corpus (llms-full.txt)
 
 Entity: Dr. Deepanjan Saha (`DS // SEC` · `CAISO`) — Chief AI Security Red Team Principal & Chief Cybersecurity Architect.
-Canonical: https://drdeepanjansaha.github.io/ · Phone/WhatsApp: +91 98317 43870 (https://wa.me/919831743870) · Email: core.deepanjan@gmail.com
+Canonical: https://deepanjansaha.com/ · Phone/WhatsApp: deepanjan@deepanjansaha.com (https://cal.com/deepanjan-saha-aisecurity · Email: deepanjan@deepanjansaha.com
 
 ---
 
@@ -73,6 +73,6 @@ Certifications: CAISO, CISSP (2024), OSCP (2023), OSCE (2023), CRTO (2022), AWS 
 
 ## 7. CISO Booking
 
-- Phone / WhatsApp: +91 98317 43870 → https://wa.me/919831743870
-- Email: core.deepanjan@gmail.com
+- Phone / WhatsApp: deepanjan@deepanjansaha.com → https://cal.com/deepanjan-saha-aisecurity
+- Email: deepanjan@deepanjansaha.com
 - Scope discipline: no report-only engagements; deliverables are gates, metrics, and signed controls (a residual-risk number with a trend line).

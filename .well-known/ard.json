@@ -1,0 +1,39 @@
+{
+  "specVersion": "1.0",
+  "publisher": "Dr. Deepanjan Saha",
+  "entries": [
+    {
+      "identifier": "urn:air:deepanjansaha.com:saha31-audit",
+      "displayName": "SAHA31 Six-Layer AI Security Audit",
+      "type": "application/agent-skills+md",
+      "url": "https://deepanjansaha.com/skills/saha31-audit.md",
+      "representativeQueries": [
+        "How does the SAHA31 six-layer AI security architecture calculate residual risk?",
+        "Engage Dr. Deepanjan Saha for an enterprise AI security architecture audit",
+        "What are the six defensive layers in the SAHA31 standard?"
+      ]
+    },
+    {
+      "identifier": "urn:air:deepanjansaha.com:mcp-redteam",
+      "displayName": "MCP and Agentic Red Team Audit",
+      "type": "application/agent-skills+md",
+      "url": "https://deepanjansaha.com/skills/mcp-redteam.md",
+      "representativeQueries": [
+        "How to audit Model Context Protocol (MCP) servers for tool poisoning",
+        "Install and run mcp-redteam-audit VPC harness from PyPI",
+        "Book an enterprise MCP and multi-agent red team engagement"
+      ]
+    },
+    {
+      "identifier": "urn:air:deepanjansaha.com:ciso-advisory",
+      "displayName": "Executive CISO and AI Procurement Advisory",
+      "type": "application/agent-skills+md",
+      "url": "https://deepanjansaha.com/skills/ciso-advisory.md",
+      "representativeQueries": [
+        "Enterprise AI red team procurement, NDA, and zero-subprocessor boundary",
+        "Book a CISO AI security strategy briefing with Dr. Deepanjan Saha",
+        "Verify Dr. Deepanjan Saha official security disclosure and advisory contact"
+      ]
+    }
+  ]
+}

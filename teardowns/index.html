@@ -4,7 +4,7 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teardowns â€” Video Transcript Archive â€” Dr. Deepanjan Saha</title>
+  <title>Teardowns — Video Transcript Archive — Dr. Deepanjan Saha</title>
   <meta name="description" content="Video transcript archive: technical teardowns of Google MCP Toolbox, Wiz, CrowdStrike, Palo Alto, AWS, Zscaler, and AI security platforms.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -55,6 +55,7 @@
     .reveal.active{opacity:1;transform:translateY(0);}
     @media(max-width:900px){.nav-links{display:none;}.wrap{padding:0 22px;}section{padding:60px 0;}.teardown-grid{grid-template-columns:1fr;}footer{flex-direction:column;text-align:center;gap:14px;padding:24px 22px;}}
   </style>
+  <link rel="canonical" href="https://deepanjansaha.com/teardowns/">
 </head>
 <body>
 <nav>
@@ -128,6 +129,62 @@
     </div>
   </div>
 </section>
+
+<!-- SAHA31-SVG-SCHEMATIC -->
+<section id="saha31-schematic" style="max-width:1040px;margin:40px auto;padding:28px;border:1px solid rgba(0,255,136,.28);border-radius:14px;background:rgba(7,11,20,.92);">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;color:#00ff88;margin-bottom:10px;">ARCHITECTURE SCHEMATIC // SAHA31 MULTIPLICATIVE CONTAINMENT</div>
+  <h2 style="font-family:'Orbitron',sans-serif;font-size:1.35rem;color:#fff;margin:0 0 14px;">Six-Layer Deterministic Kill-Chain Boundary</h2>
+  <svg viewBox="0 0 960 220" width="100%" role="img" aria-label="SAHA31 Six-Layer Multiplicative AI Security Containment Architecture" style="display:block;height:auto;border-radius:10px;background:#05070d;">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#00ff88"/>
+      </linearGradient>
+    </defs>
+    <rect x="14" y="24" width="142" height="126" rx="10" fill="#0b1220" stroke="#00f0ff" stroke-width="1.5"/>
+    <text x="85" y="54" fill="#00f0ff" font-family="monospace" font-size="12" text-anchor="middle">L1 PERIMETER</text>
+    <text x="85" y="80" fill="#d7e3f4" font-family="sans-serif" font-size="11" text-anchor="middle">Decode &amp; Scrub</text>
+    <text x="85" y="100" fill="#8ea4c0" font-family="monospace" font-size="10" text-anchor="middle">Control Tokens</text>
+    <text x="85" y="128" fill="#00ff88" font-family="monospace" font-size="10" text-anchor="middle">P(miss) &le; 0.42</text>
+
+    <rect x="172" y="24" width="142" height="126" rx="10" fill="#0b1220" stroke="#00f0ff" stroke-width="1.5"/>
+    <text x="243" y="54" fill="#00f0ff" font-family="monospace" font-size="12" text-anchor="middle">L2 MODEL</text>
+    <text x="243" y="80" fill="#d7e3f4" font-family="sans-serif" font-size="11" text-anchor="middle">Instruction Lock</text>
+    <text x="243" y="100" fill="#8ea4c0" font-family="monospace" font-size="10" text-anchor="middle">Jailbreak Gate</text>
+    <text x="243" y="128" fill="#00ff88" font-family="monospace" font-size="10" text-anchor="middle">AML.T0051</text>
+
+    <rect x="330" y="24" width="142" height="126" rx="10" fill="#0b1220" stroke="#ff00a8" stroke-width="1.5"/>
+    <text x="401" y="54" fill="#ff00a8" font-family="monospace" font-size="12" text-anchor="middle">L3 MCP/TOOLS</text>
+    <text x="401" y="80" fill="#d7e3f4" font-family="sans-serif" font-size="11" text-anchor="middle">Signed Manifests</text>
+    <text x="401" y="100" fill="#8ea4c0" font-family="monospace" font-size="10" text-anchor="middle">MicroVM Sandbox</text>
+    <text x="401" y="128" fill="#00ff88" font-family="monospace" font-size="10" text-anchor="middle">Capability Token</text>
+
+    <rect x="488" y="24" width="142" height="126" rx="10" fill="#0b1220" stroke="#00f0ff" stroke-width="1.5"/>
+    <text x="559" y="54" fill="#00f0ff" font-family="monospace" font-size="12" text-anchor="middle">L4 RAG/MEMORY</text>
+    <text x="559" y="80" fill="#d7e3f4" font-family="sans-serif" font-size="11" text-anchor="middle">Provenance ACL</text>
+    <text x="559" y="100" fill="#8ea4c0" font-family="monospace" font-size="10" text-anchor="middle">Poisoning Guard</text>
+    <text x="559" y="128" fill="#00ff88" font-family="monospace" font-size="10" text-anchor="middle">AML.T0020</text>
+
+    <rect x="646" y="24" width="142" height="126" rx="10" fill="#0b1220" stroke="#00f0ff" stroke-width="1.5"/>
+    <text x="717" y="54" fill="#00f0ff" font-family="monospace" font-size="12" text-anchor="middle">L5 EGRESS</text>
+    <text x="717" y="80" fill="#d7e3f4" font-family="sans-serif" font-size="11" text-anchor="middle">Deny-by-Default</text>
+    <text x="717" y="100" fill="#8ea4c0" font-family="monospace" font-size="10" text-anchor="middle">DLP &amp; VPC Wall</text>
+    <text x="717" y="128" fill="#00ff88" font-family="monospace" font-size="10" text-anchor="middle">AML.T0025</text>
+
+    <rect x="804" y="24" width="142" height="126" rx="10" fill="#0b1220" stroke="#00ff88" stroke-width="1.8"/>
+    <text x="875" y="54" fill="#00ff88" font-family="monospace" font-size="12" text-anchor="middle">L6 KILL-SWITCH</text>
+    <text x="875" y="80" fill="#d7e3f4" font-family="sans-serif" font-size="11" text-anchor="middle">60s Circuit Break</text>
+    <text x="875" y="100" fill="#8ea4c0" font-family="monospace" font-size="10" text-anchor="middle">Release Gate G8</text>
+    <text x="875" y="128" fill="#00ff88" font-family="monospace" font-size="10" text-anchor="middle">Risk &le; 1.0%</text>
+
+    <line x1="156" y1="87" x2="172" y2="87" stroke="url(#g1)" stroke-width="2"/>
+    <line x1="314" y1="87" x2="330" y2="87" stroke="url(#g1)" stroke-width="2"/>
+    <line x1="472" y1="87" x2="488" y2="87" stroke="url(#g1)" stroke-width="2"/>
+    <line x1="630" y1="87" x2="646" y2="87" stroke="url(#g1)" stroke-width="2"/>
+    <line x1="788" y1="87" x2="804" y2="87" stroke="url(#g1)" stroke-width="2"/>
+    <text x="480" y="192" fill="#9fb2c9" font-family="monospace" font-size="12" text-anchor="middle">RESIDUAL RISK = &prod; P(layer_i misses)  |  0.42^6 &asymp; 0.55% END-TO-END  |  VERIFIED IN-VPC</text>
+  </svg>
+</section>
+
 <footer>
   <div class="foot-txt">&copy; 2026 // ALL SYSTEMS SECURED</div>
   <div class="foot-links">

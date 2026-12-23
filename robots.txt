@@ -1,5 +1,5 @@
 # ============================================================
-# drdeepanjansaha.github.io — robots.txt (Champion, Phase 2)
+# deepanjansaha.com — robots.txt (Champion, Phase 2)
 # Allows all traditional search engines AND all major AI
 # retrieval / search crawlers. Single-page site: everything
 # under / is served by index.html; llms.txt + llms-full.txt
@@ -67,5 +67,6 @@ User-agent: *
 Allow: /
 
 # --- Point crawlers at the sitemaps / RAG index ---
-Sitemap: https://drdeepanjansaha.github.io/sitemap.xml
-# LLMs-Txt: https://drdeepanjansaha.github.io/llms.txt
+Sitemap: https://deepanjansaha.com/sitemap.xml
+# LLMs-Txt: https://deepanjansaha.com/llms.txt
+Agentmap: https://deepanjansaha.com/.well-known/ard.json

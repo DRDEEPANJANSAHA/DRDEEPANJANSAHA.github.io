@@ -10,7 +10,7 @@
         "MITRE ATLAS", "OSAIA SAFE v1.0", "DORA TLPT",
         "CNSA 2.0 Post-Quantum Cryptography Migration", "M^&A Technical Security Diligence" ],
       "sameAs": [ "https://github.com/drdeepanjansaha",
-        "https://drdeepanjansaha.github.io/",
+        "https://deepanjansaha.com/",
         "https://www.linkedin.com/in/[TODO_REPLACE_HANDLE]" ]
     },
     { "@type": @("Organization","ProfessionalService"), "@id": "https://deepanjansaha.com/#organization",
