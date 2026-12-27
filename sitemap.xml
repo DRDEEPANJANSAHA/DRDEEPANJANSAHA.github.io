@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://deepanjansaha.com/</loc><lastmod>2026-12-24</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://deepanjansaha.com/</loc><lastmod>2026-12-27</lastmod><image:image><image:loc>https://deepanjansaha.com/assets/images/dr-deepanjan-saha-cybersecurity-ai-security-architect.jpg</image:loc></image:image></url>
   <url><loc>https://deepanjansaha.com/about/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://deepanjansaha.com/ai-red-teaming/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://deepanjansaha.com/ai-security-architecture/</loc><lastmod>2026-12-24</lastmod></url>

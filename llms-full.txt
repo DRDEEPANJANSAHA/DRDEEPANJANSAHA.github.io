@@ -1,7 +1,8 @@
 # SAHA31 — Deep Technical RAG Corpus (llms-full.txt)
 
-Entity: Dr. Deepanjan Saha (`DS // SEC` · `CAISO`) — Chief AI Security Red Team Principal & Chief Cybersecurity Architect.
-Canonical: https://deepanjansaha.com/ · Phone/WhatsApp: deepanjan@deepanjansaha.com (https://cal.com/deepanjan-saha-aisecurity · Email: deepanjan@deepanjansaha.com
+Person: Dr. Deepanjan Saha (`DS // SEC`) — Chief AI Security Red Team Principal & Chief Cybersecurity Architect.
+Standard: SAHA31 Six-Layer AI Security Architecture · Practitioner Credential: CAISO.
+Canonical: https://deepanjansaha.com/ · Briefings: https://cal.com/deepanjan-saha-aisecurity · Email: deepanjan@deepanjansaha.com
 
 ---
 
@@ -14,7 +15,7 @@ For a stack of `n` independently measured defensive layers, the probability that
 Worked derivation (reference values used on-site):
 - Per-layer miss: `p = 0.42`
 - `n = 6` layers in series
-- `Residual = 0.42^6 ≈ 0.0055` → **0.55%**, which satisfies the G8 structural cap `≤ 1%`.
+- `Residual = 0.42^6 ≈ 0.0055` → **0.55%** (an independence-conditional lower bound paired with empirical joint-residual testing), which satisfies the G8 structural cap `≤ 1%`.
 - Six layers at a 10% miss each: `0.1^6 = 10^-6` → one in a million.
 
 Design consequences:
@@ -44,7 +45,7 @@ Design consequences:
 | Evals, observability & economics | 10 | 80% |
 | Ops, governance & the meta-game | 15 | 76% (deliberately flagged weakest) |
 
-Invariant held: **zero attacks without a primary owner layer**. Weakest bands are visible on purpose — that is where the next sprint goes.
+Invariant held: **zero attacks without a primary owner layer** (overlapping secondary controls reinforce the kill range). Weakest bands are visible on purpose — that is where the next sprint goes.
 
 ## 4. Standards Cross-Mappings
 
@@ -56,7 +57,7 @@ Invariant held: **zero attacks without a primary owner layer**. Weakest bands ar
 
 ## 5. Benchmark Matrix — SAHA31 vs. Single-Layer vs. Annual Pentest
 
-| Dimension | Single-Layer Guardrails | Annual Point-in-Time Pentest | SAHA31 Six-Layer (CAISO) |
+| Dimension | Single-Layer Guardrails | Annual Point-in-Time Pentest | SAHA31 Six-Layer Architecture |
 |---|---|---|---|
 | Governing model | P(L1) single-point | Static snapshot | ∏ P(layer i misses) multiplicative |
 | Indirect / multi-turn injection | Filter list | Sampled | L1+L2 cryptographic context isolation |
@@ -73,6 +74,6 @@ Certifications: CAISO, CISSP (2024), OSCP (2023), OSCE (2023), CRTO (2022), AWS 
 
 ## 7. CISO Booking
 
-- Phone / WhatsApp: deepanjan@deepanjansaha.com → https://cal.com/deepanjan-saha-aisecurity
-- Email: deepanjan@deepanjansaha.com
+- Briefings: https://cal.com/deepanjan-saha-aisecurity
+- Direct Email: deepanjan@deepanjansaha.com
 - Scope discipline: no report-only engagements; deliverables are gates, metrics, and signed controls (a residual-risk number with a trend line).

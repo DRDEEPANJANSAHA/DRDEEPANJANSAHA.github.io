@@ -18,11 +18,7 @@
 {"@context":"https://schema.org","@type":"Article","headline":"SAHA31 Six-Layer AI Security Architecture: Multiplicative Defense-in-Depth for Enterprise AI","author":{"@type":"Person","name":"Dr. Deepanjan Saha","url":"https://deepanjansaha.com/"},"dateModified":"2026-11-18","about":["MITRE ATLAS","OWASP LLM Top 10","NIST AI 600-1"],"mainEntityOfPage":"https://deepanjansaha.com/standard/"}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What is the SAHA31 six-layer AI security architecture?","acceptedAnswer":{"@type":"Answer","text":"SAHA31 is a multiplicative defense-in-depth standard with six independently measured layers: L1 Perimeter Defense, L2 Context & System Prompt Isolation, L3 MCP & Agentic Tool-Call Authorization, L4 RAG Vector & Memory Integrity, L5 Output Guardrails & Action Gating, and L6 Self-Attacking Adversarial Meta-Loop with an 8-check release gate."}},
-{"@type":"Question","name":"How is residual risk calculated in SAHA31?","acceptedAnswer":{"@type":"Answer","text":"Residual Risk = the product of each layer's miss probability. Six layers at a 42% miss give 0.42 to the sixth power, about 0.55% end-to-end; the structural gate check G8 caps residual risk at one percent."}},
-{"@type":"Question","name":"What standards is SAHA31 mapped to?","acceptedAnswer":{"@type":"Answer","text":"MITRE ATLAS for technique taxonomy, OWASP LLM Top 10 (LLM01 to LLM10) for board reporting, NIST AI RMF and Generative AI Profile 600-1 for governance, ISO/IEC 42001 for the AI management system, and EU AI Act Article 15 for adversarial-robustness documentation."}}
-]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the SAHA31 six-layer AI security architecture?", "acceptedAnswer": {"@type": "Answer", "text": "SAHA31 is a multiplicative defense-in-depth standard with six independently measured layers: L1 Perimeter Defense, L2 Context & System Prompt Isolation, L3 MCP & Agentic Tool-Call Authorization, L4 RAG Vector & Memory Integrity, L5 Output Guardrails & Action Gating, and L6 Self-Attacking Adversarial Meta-Loop with an 8-check release gate."}}, {"@type": "Question", "name": "How is residual risk calculated in SAHA31?", "acceptedAnswer": {"@type": "Answer", "text": "Residual Risk = the product of each layer's miss probability. Six layers at a 42% miss give 0.42 to the sixth power, about 0.55% end-to-end — an independence-conditional lower bound paired with empirical joint-residual testing; the structural gate check G8 caps residual risk at one percent."}}, {"@type": "Question", "name": "What standards is SAHA31 mapped to?", "acceptedAnswer": {"@type": "Answer", "text": "MITRE ATLAS for technique taxonomy, OWASP LLM Top 10 (LLM01 to LLM10) for board reporting, NIST AI RMF and Generative AI Profile 600-1 for governance, ISO/IEC 42001 for the AI management system, and EU AI Act Article 15 for adversarial-robustness documentation."}}]}
 </script>
 <style>
 :root{--cyan:#00f0ff;--magenta:#ff00a8;--green:#00ff88;--bg:#030308;--text:#e0e0e8;--mono:'Courier New',ui-monospace,monospace}
@@ -54,11 +50,11 @@ p{margin-bottom:14px;color:#c4c8d4}
 <body>
 <div class="wrap">
 <div class="band"></div>
-<div class="kick">The Standard · Dr. Deepanjan Saha · CAISO</div>
+<div class="kick">SAHA31 Standard · Author: Dr. Deepanjan Saha (Credential: CAISO)</div>
 <h1>SAHA31: The <em>Six-Layer</em> AI Security Architecture</h1>
 <p>The multiplicative defense-in-depth standard for enterprise LLM, RAG, MCP, and agentic AI systems. Defense is not additive — it compounds: each independently measured layer multiplies the attacker's residual probability downward, and the release gate enforces the math structurally.</p>
 <div class="law">Residual Risk = P(L1 miss) × P(L2 miss) × P(L3 miss) × P(L4 miss) × P(L5 miss) × P(L6 miss)</div>
-<p>Six layers at a 42% miss each: 0.42⁶ ≈ 0.55%. Six layers at a 10% miss each: one in a million. Single-layer guardrails — the industry norm — fail at exactly one point and leave every other path open; annual point-in-time pentests drift 40%+ after deployment. SAHA31 measures every layer on a versioned, integrity-checked attack corpus and re-attacks it continuously.</p>
+<p>Six layers at a 42% miss each: 0.42⁶ ≈ 0.55% (an independence-conditional lower bound paired with empirical joint-residual testing). Six layers at a 10% miss each: one in a million under independence. Single-layer guardrails — the industry norm — fail at exactly one point and leave every other path open; annual point-in-time pentests drift 40%+ after deployment. SAHA31 measures every layer on a versioned, integrity-checked attack corpus and re-attacks it continuously.</p>
 <h2><span class="n">01</span>The Six Layers</h2>
 <table class="lay">
 <tr><th>Layer</th><th>Plane</th><th>Kills</th></tr>
@@ -70,17 +66,16 @@ p{margin-bottom:14px;color:#c4c8d4}
 <tr><td>L6</td><td>Self-Attacking Adversarial Meta-Loop + 8-Check Release Gate (G1–G8)</td><td>Ops &amp; governance meta-game, eval-gaming, drift</td></tr>
 </table>
 <h2><span class="n">02</span>Verification Regime</h2>
-<p>A 100-attack endgame catalog where every attack has exactly one owner layer; monthly corpus mutation so measured catch rates are never static; and G8 — the structural check that fails the release if any layer maturity drops below threshold or residual risk exceeds one percent. No checkbox overrides the math. Empirical residual bypass on the reference corpus: &lt; 0.0001%, versus 18–34% for single-layer guardrails.</p>
+<p>A 100-attack endgame catalog where every attack has one accountable primary owner layer (with overlapping secondary controls); non-overridable release-gate math (G8) that fails any release if layer maturity drops below 3.0 or residual risk exceeds 1%; deploy-shape byte-diff/quant parity verification; continuous post-deploy M(t) re-attacking with monthly corpus mutation; and sovereign zero-meter in-VPC containment. Empirical residual bypass on the reference corpus: &lt; 0.0001%, versus 18–34% for single-layer guardrails.</p>
 <h2><span class="n">03</span>Standards Mapped</h2>
 <p>MITRE ATLAS · OWASP LLM01–LLM10 · NIST AI RMF / Generative AI Profile (AI 600-1) · ISO/IEC 42001 · EU AI Act Article 15.</p>
 <div class="cta">
 <h3>Need this architecture instrumented in your stack?</h3>
 <p style="margin-bottom:14px">Dr. Deepanjan Saha — Chief AI Security Red Team Principal &amp; Chief Cybersecurity Architect. 15+ years · 47+ CVEs · 200+ pentests · 12 patents. Engagements deliver the gate as code — never a report-only deliverable.</p>
 <div class="row">
-<span>📞 <a href="https://cal.com/deepanjan-saha-aisecurity" rel="noopener">deepanjan@deepanjansaha.com</a></span>
-<span>💬 <a href="https://cal.com/deepanjan-saha-aisecurity" rel="noopener noreferrer">WhatsApp</a></span>
-<span>✉️ <a href="mailto:deepanjan@deepanjansaha.com">deepanjan@deepanjansaha.com</a></span>
-<span>🌐 <a href="https://deepanjansaha.com/" rel="noopener noreferrer">deepanjansaha.com</a></span>
+<span>BRIEFINGS <a href="https://cal.com/deepanjan-saha-aisecurity" rel="noopener">cal.com/deepanjan-saha-aisecurity</a></span>
+<span>SECURITY <a href="mailto:deepanjan@deepanjansaha.com">deepanjan@deepanjansaha.com</a></span>
+<span>WEB <a href="https://deepanjansaha.com/" rel="noopener noreferrer">deepanjansaha.com</a></span>
 </div>
 </div>
 <div class="nav">

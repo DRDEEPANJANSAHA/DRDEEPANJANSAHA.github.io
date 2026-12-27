@@ -1,8 +1,7 @@
 # ============================================================
 # deepanjansaha.com — robots.txt (Champion, Phase 2)
 # Allows all traditional search engines AND all major AI
-# retrieval / search crawlers. Single-page site: everything
-# under / is served by index.html; llms.txt + llms-full.txt
+# retrieval / search crawlers. llms.txt + llms-full.txt
 # are the RAG entry points for LLM answer engines.
 # ============================================================
 
