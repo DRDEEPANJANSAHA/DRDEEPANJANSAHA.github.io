@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authorization &amp; Rules of Engagement — Dr. Deepanjan Saha</title>
+<meta name="description" content="Every engagement requires a signed Authorization to Test and Rules of Engagement. Written authorization is the boundary between security work and unauthorized access.">
+<link rel="canonical" href="https://deepanjansaha.com/authorization/">
+<link rel="stylesheet" href="/assets/css/elevation.css">
+<style>
+:root{--bg:#030308;--ink:#e8eef5;--dim:#9aa7b4;--cy:#00f0ff;--em:#00ff88;--line:rgba(0,240,255,.14);--panel:#0b0e17}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+header.site-head{border-bottom:1px solid var(--line);padding:18px 0}
+header.site-head a{color:var(--cy);text-decoration:none;font-weight:700;letter-spacing:.08em}
+main{padding:56px 0 72px}
+h1{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.15;margin:0 0 10px}
+h2{margin:44px 0 12px;font-size:1.25rem;color:#fff}
+p,li{color:var(--ink)}.dim{color:var(--dim)}
+.tag{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.18em;color:var(--cy);text-transform:uppercase}
+.disclaimer{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 16px;font-size:.9rem;color:var(--dim)}
+ul{padding-left:1.2em}li{margin:.35em 0}
+a{color:var(--cy)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top;color:var(--ink)}
+th{color:var(--cy);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.8rem;letter-spacing:.08em}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-size:.85rem}
+footer a{color:var(--dim);margin-right:18px;text-decoration:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a href="/">DEEPANJAN SAHA // SEC</a></div></header>
+<main class="wrap">
+<span class="tag">// POLICY — 02</span>
+<h1>Authorization &amp; Rules of Engagement</h1>
+<p class="disclaimer">Draft for counsel review — not legal advice.</p>
+
+<h2>1. Authorization to Test is mandatory</h2>
+<p>No assessment work of any kind begins without a signed Authorization to Test from an officer of the client organization who is authorized to grant it. This document is the legal boundary between authorized security work and unauthorized access. There are no exceptions, verbal authorizations, or &ldquo;implied&rdquo; scopes.</p>
+
+<h2>2. What the Authorization to Test records</h2>
+<table>
+<tr><th>Element</th><th>Requirement</th></tr>
+<tr><td>Signatory</td><td>Named officer of the client with authority to authorize testing</td></tr>
+<tr><td>Assets in scope</td><td>Explicit list of domains, ranges, applications, or environments</td></tr>
+<tr><td>Exclusions</td><td>Explicit out-of-scope systems and prohibited techniques</td></tr>
+<tr><td>Testing window</td><td>Start and end dates/times; active-hours constraints</td></tr>
+<tr><td>Emergency contact</td><td>Named contact for stop-work requests, reachable during the window</td></tr>
+<tr><td>Data handling</td><td>How findings and any client data are stored, transmitted, and destroyed</td></tr>
+</table>
+
+<h2>3. Rules of Engagement</h2>
+<ul>
+<li>Work is limited strictly to the in-scope assets for the duration of the window.</li>
+<li>Testing stops immediately on any stop-work request from the named emergency contact.</li>
+<li>No testing of third-party services, shared infrastructure, or any system not owned or controlled by the client.</li>
+<li>No social engineering, phishing, or physical intrusion unless separately authorized in writing as a distinct scope item.</li>
+<li>No production data exfiltration beyond what is required to demonstrate a finding; all evidence is handled under the agreed data-handling terms.</li>
+<li>Findings are reported to the client and to no one else.</li>
+</ul>
+
+<h2>4. Emergency stop</h2>
+<p>Any party may halt work immediately. Testing resumes only on written instruction from the authorizing signatory.</p>
+
+<h2>5. Related pages</h2>
+<p><a href="/acceptable-use/">Acceptable Use</a> &middot; <a href="/scope-boundaries/">Scope Boundaries</a> &middot; <a href="/ethics/">Ethics</a></p>
+</main>
+<footer><div class="wrap"><a href="/">HOME</a><a href="/procurement/">PROCUREMENT</a><a href="/about/">ABOUT</a></div></footer>
+</body>
+</html>

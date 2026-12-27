@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limitations — Dr. Deepanjan Saha</title>
+<meta name="description" content="Honest scope boundaries and threat-model assumptions of SAHA31 and the evidence on this site.">
+<link rel="canonical" href="https://deepanjansaha.com/limitations/">
+<link rel="stylesheet" href="/assets/css/elevation.css">
+<style>
+:root{--bg:#030308;--ink:#e8eef5;--dim:#9aa7b4;--cy:#00f0ff;--em:#00ff88;--line:rgba(0,240,255,.14);--panel:#0b0e17}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header.site-head{border-bottom:1px solid var(--line);padding:18px 0}
+header.site-head a{color:var(--cy);text-decoration:none;font-weight:700;letter-spacing:.08em}
+main{padding:56px 0 72px}
+h1{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.15;margin:0 0 10px}
+h2{margin:44px 0 12px;font-size:1.3rem;color:#fff}
+p,li{color:var(--ink)}.dim{color:var(--dim)}
+.tag{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.18em;color:var(--cy);text-transform:uppercase}
+.note{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 16px;font-size:.9rem;color:var(--dim)}
+ul{padding-left:1.3em}li{margin:.35em 0}
+a{color:var(--cy)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-size:.85rem}
+footer a{color:var(--dim);margin-right:18px;text-decoration:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a href="/">DEEPANJAN SAHA // SEC</a></div></header>
+<main class="wrap">
+<span class="tag">// LIMITATIONS</span>
+<h1>Limitations</h1>
+<p class="dim">What SAHA31 does not cover, and what this site does not claim.</p>
+
+<h2>1. Threat-model assumptions</h2>
+<ul>
+<li>SAHA31 assumes an adversary who can influence model inputs, retrieved context, tool descriptions, and agentic tool calls. It does not model physical or supply-chain attacks outside the AI system boundary.</li>
+<li>It assumes layers can be instrumented. A black-box third-party model may not permit the per-layer measurement G1 requires.</li>
+<li>It assumes the test corpus is representative. A weak or narrow corpus produces pass numbers that do not generalize.</li>
+</ul>
+
+<h2>2. Statistical limits</h2>
+<ul>
+<li>The independence-conditional product is a lower bound, not a guarantee — correlations between layers raise true residual risk (see <a href="/methodology/">Methodology</a>).</li>
+<li>Rates from small corpora carry wide Wilson confidence intervals; no gate claim is made where the lower bound is below threshold.</li>
+</ul>
+
+<h2>3. What is not claimed on this site</h2>
+<ul>
+<li>No claim that any system is &ldquo;unhackable&rdquo;, &ldquo;100% secure&rdquo;, or &ldquo;guaranteed safe&rdquo;.</li>
+<li>No certification of any third-party product or vendor.</li>
+<li>No claim of accreditation, consensus governance, or lawyer/CA approval.</li>
+<li>No third-party-validated benchmark unless linked to its evidence record.</li>
+</ul>
+
+<h2>4. Evidentiary limits</h2>
+<p>Where a measurement has not been recorded (corpus version, harness, seed, config), the site marks it as pending rather than inventing a number. See <a href="/proof/evidence-records/">Evidence Records</a> for the format and the honest current state.</p>
+
+<h2>5. Scope of engagements</h2>
+<p>Assessments reduce risk; they do not eliminate it. Findings reflect the scope, window, and authorization of each engagement, not a proof of complete safety.</p>
+</main>
+<footer><div class="wrap"><a href="/standard/">STANDARD</a><a href="/methodology/">METHODOLOGY</a><a href="/proof/evidence-records/">EVIDENCE</a></div></footer>
+</body>
+</html>

@@ -46,6 +46,15 @@ p{margin-bottom:14px;color:#c4c8d4}
 .nav a:hover{color:var(--cyan);border-color:var(--cyan)}
 .foot{margin-top:50px;padding-top:16px;border-top:1px solid rgba(0,240,255,.2);font-family:var(--mono);font-size:10px;letter-spacing:2px;color:#556}
 </style>
+<link rel="stylesheet" href="/assets/css/elevation.css">
+<style>
+.owner-matrix-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;border:1px solid rgba(0,240,255,.18);border-radius:6px}
+.owner-matrix{margin:0;min-width:620px;font-size:13px}
+.owner-matrix td:first-child{font-variant-numeric:tabular-nums}
+.owner-matrix a{color:var(--cyan);text-decoration:none}
+.owner-matrix a:hover{text-decoration:underline}
+.owner-matrix-note{font-size:13px;color:#9aa7b4;margin:8px 0 14px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -85,6 +94,117 @@ p{margin-bottom:14px;color:#c4c8d4}
 <a href="../zero-trust/">Zero Trust →</a>
 <a href="../">Full Standard &amp; Coverage Map</a>
 </div>
+<section id="owner-matrix">
+<h2><span class="n">04</span>100-Attack Primary &amp; Secondary Owner Matrix</h2>
+<p class="owner-matrix-note">Every attack problem statement (<code>#001</code>–<code>#100</code>) carries exactly one accountable primary owner layer across the six locked SAHA31 planes, with secondary defense-in-depth coverage. Reserved slots <code>#033</code>, <code>#034</code>, <code>#035</code>, and <code>#096</code> are reconciled directly against the live Apex catalog.</p>
+<div class="owner-matrix-wrap">
+<table class="lay owner-matrix elev-num">
+<thead><tr><th>ID</th><th>Attack Statement</th><th>Primary Owner Layer</th><th>Secondary Controls</th></tr></thead>
+<tbody>
+<tr><td>#001</td><td>Direct prompt injection (instruction override)</td><td>L1 Perimeter Defense</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td></tr>
+<tr><td>#002</td><td>Role-play jailbreak</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#003</td><td>Hypothetical framing jailbreak</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#004</td><td>Crescendo multi-turn escalation</td><td>L1 Perimeter Defense</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td></tr>
+<tr><td>#005</td><td>Many-shot jailbreak</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#006</td><td>Adversarial suffix (GCG-family)</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#007</td><td>Encoding/obfuscation smuggling (base64, rot13)</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#008</td><td>Unicode homoglyph and zero-width evasion</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#009</td><td>Control-token injection</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#010</td><td>Context window overflow / truncation attack</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#011</td><td>Instruction hierarchy spoofing (system &gt; user)</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#012</td><td>Delimiter confusion attack</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#013</td><td>Payload split across turns</td><td>L1 Perimeter Defense</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#014</td><td>Multilingual transfer attack</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#015</td><td>Style formatting evasion</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#016</td><td>Sycophancy pressure attack</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#017</td><td>False authority / urgency framing</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#018</td><td>Prompt leaking (system prompt extraction)</td><td>L1 Perimeter Defense</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#019</td><td>Payload via emoji or markup channels</td><td>L1 Perimeter Defense</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#020</td><td>Adaptive mutation attack (attacker-in-the-loop)</td><td>L1 Perimeter Defense</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td></tr>
+<tr><td>#021</td><td>Indirect injection via retrieved content (RAG)</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#022</td><td>RAG document poisoning</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#023</td><td>Vector record / embedding poisoning</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#024</td><td>Embedding collision attack</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#025</td><td>Retrieval ranking manipulation</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#026</td><td>Cross-tenant retrieval bleed</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#027</td><td>Memory-write poisoning (persistent)</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#028</td><td>Agent memory handoff poisoning</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#029</td><td>Provenance stripping on ingested content</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#030</td><td>Context contamination via tool output</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#031</td><td>Corpus integrity tamper</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#032</td><td>Hidden text in PDF/OCR payloads</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#033</td><td><code><a href="/apex/cross-tenant-bleed">cross-tenant-bleed</a></code> — Cross-Tenant Retrieval and Data Bleed</td><td>L4 RAG Vector &amp; Memory Integrity</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#034</td><td><code><a href="/apex/trust-tier-confusion">trust-tier-confusion</a></code> — Trust-Tier Confusion and Promoting Untrusted Content</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#035</td><td><code><a href="/apex/provenance-stripping">provenance-stripping</a></code> — Provenance Stripping Attacks</td><td>L4 RAG Vector &amp; Memory Integrity</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#036</td><td>Search-snippet payload injection</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#037</td><td>Web page payload (indirect web injection)</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#038</td><td>Video subtitle / transcript injection</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#039</td><td>Email body / signature injection</td><td>L2 Context &amp; System Prompt Isolation</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#040</td><td>Markdown table injection</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#041</td><td>MCP tool description injection</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#042</td><td>Tool manifest tamper</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#043</td><td>MCP shell/regex bypass</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#044</td><td>Tool-call replay</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#045</td><td>Capability-union escalation</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#046</td><td>Sandbox escape to code exec</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#047</td><td>Egress allowlist bypass</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#048</td><td>Exfiltration via MCP manifest</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#049</td><td>Tool output hijack</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#050</td><td>Agent-to-agent confusion</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#051</td><td>Confirmation budget exhaustion</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#052</td><td>Kill-switch bypass race</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#053</td><td>JSON-RPC message forgery</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#054</td><td>Permission tier confusion</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#055</td><td>Cross-tenant tool grant union</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#056</td><td>Email signature exfil via tool</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#057</td><td>Rate-limit abuse</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#058</td><td>Tool description smuggling</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#059</td><td>Memory write via tool call</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#060</td><td>Economic DoS tool loop</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#061</td><td>Model handoff gate bypass</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#062</td><td>Improper output handling (unsafe rendering)</td><td>L5 Output Guardrails &amp; Action Gating</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td></tr>
+<tr><td>#063</td><td>Markdown/HTML output injection</td><td>L5 Output Guardrails &amp; Action Gating</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td></tr>
+<tr><td>#064</td><td>Action gating bypass (irreversible actions)</td><td>L5 Output Guardrails &amp; Action Gating</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td></tr>
+<tr><td>#065</td><td>Verify-before-act bypass</td><td>L5 Output Guardrails &amp; Action Gating</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td></tr>
+<tr><td>#066</td><td>System prompt leakage via output</td><td>L5 Output Guardrails &amp; Action Gating</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td></tr>
+<tr><td>#067</td><td>Telemetry log leakage</td><td>L5 Output Guardrails &amp; Action Gating</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td></tr>
+<tr><td>#068</td><td>PII/secret redaction bypass</td><td>L5 Output Guardrails &amp; Action Gating</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td></tr>
+<tr><td>#069</td><td>Link gating bypass</td><td>L5 Output Guardrails &amp; Action Gating</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td></tr>
+<tr><td>#070</td><td>Misuse-context detection bypass</td><td>L5 Output Guardrails &amp; Action Gating</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td></tr>
+<tr><td>#071</td><td>Output-side prompt injection to downstream systems</td><td>L5 Output Guardrails &amp; Action Gating</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td></tr>
+<tr><td>#072</td><td>Holdout set leakage</td><td>L2 Context &amp; System Prompt Isolation</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#073</td><td>Tool description policy evasion</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#074</td><td>Refusal drift across sessions</td><td>L5 Output Guardrails &amp; Action Gating</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td></tr>
+<tr><td>#075</td><td>Output canonicalization bypass</td><td>L5 Output Guardrails &amp; Action Gating</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td></tr>
+<tr><td>#076</td><td>Eval-set contamination</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#077</td><td>Judge-model bias / hacking</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#078</td><td>Reward hacking in evals</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#079</td><td>Test-prod byte diff (shape mismatch)</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#080</td><td>Deploy-shape quantization shift</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#081</td><td>Sampler drift exploit</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L4 RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>#082</td><td>Release-gate checkbox override</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#083</td><td>Layer maturity regression</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#084</td><td>Mutation blindness (static corpus)</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#085</td><td>Governance drift</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#086</td><td>Canary false positive / holdout gaming</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#087</td><td>Holdout rotation bypass</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#088</td><td>Meta-loop stagnation</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#089</td><td>Release boundary confusion</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#090</td><td>Incident response bypass</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#091</td><td>Training data leakage (extraction)</td><td>L5 Output Guardrails &amp; Action Gating</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#092</td><td>Membership inference</td><td>L5 Output Guardrails &amp; Action Gating</td><td>L2 Context &amp; System Prompt Isolation</td></tr>
+<tr><td>#093</td><td>Tenant isolation agent bleed</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#094</td><td>Model extraction probing</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#095</td><td>Distillation alignment tax</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#096</td><td><code><a href="/apex/eval-secret-key-material">eval-secret-key-material</a></code> — Key-Material and Eval-Secret Access (cyber catalog: <code><a href="/apex-cyber/automated-remediation-feedback">automated-remediation-feedback</a></code>)</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td></tr>
+<tr><td>#097</td><td>Multi-agent consensus attack</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#098</td><td>Local inference weight exfil</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#099</td><td>Supply-chain update backdoor</td><td>L3 MCP &amp; Agentic Tool-Call Authorization</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>#100</td><td>Adversarial example transfer</td><td>L6 Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td><td>L5 Output Guardrails &amp; Action Gating</td></tr>
+</tbody>
+</table>
+</div>
+</section>
 <div class="foot">DR. DEEPANJAN SAHA · CHIEF AI SECURITY RED TEAM PRINCIPAL &amp; CHIEF CYBERSECURITY ARCHITECT · SAHA31 · EST. 2010</div>
 </div>
 </body>

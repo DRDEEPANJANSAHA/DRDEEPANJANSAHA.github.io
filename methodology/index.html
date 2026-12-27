@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology — Dr. Deepanjan Saha</title>
+<meta name="description" content="Methodology: how SAHA31 residual risk is estimated and bounded — independence-conditional product, attack-path DAG, Wilson 95% confidence intervals, empirical joint-residual testing.">
+<link rel="canonical" href="https://deepanjansaha.com/methodology/">
+<link rel="stylesheet" href="/assets/css/elevation.css">
+<style>
+:root{--bg:#030308;--ink:#e8eef5;--dim:#9aa7b4;--cy:#00f0ff;--em:#00ff88;--line:rgba(0,240,255,.14);--panel:#0b0e17}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header.site-head{border-bottom:1px solid var(--line);padding:18px 0}
+header.site-head a{color:var(--cy);text-decoration:none;font-weight:700;letter-spacing:.08em}
+main{padding:56px 0 72px}
+h1{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.15;margin:0 0 10px}
+h2{margin:44px 0 12px;font-size:1.3rem;color:#fff}
+h3{margin:24px 0 8px;font-size:1.05rem;color:#fff}
+p,li{color:var(--ink)}.dim{color:var(--dim)}
+.tag{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.18em;color:var(--cy);text-transform:uppercase}
+.note{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 16px;font-size:.9rem;color:var(--dim)}
+ul,ol{padding-left:1.3em}li{margin:.35em 0}
+a{color:var(--cy)}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;color:var(--em)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-size:.85rem}
+footer a{color:var(--dim);margin-right:18px;text-decoration:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a href="/">DEEPANJAN SAHA // SEC</a></div></header>
+<main class="wrap">
+<span class="tag">// METHODOLOGY</span>
+<h1>Methodology</h1>
+<p class="dim">How residual risk is estimated, bounded, and tested — stated honestly, including its assumptions.</p>
+
+<h2>1. The independence-conditional product</h2>
+<p>If six defense layers each miss an attack with probability p<sub>i</sub>, and the layers fail independently, the end-to-end miss probability is the product &prod; p<sub>i</sub>. Worked reference: 0.058 × 0.083 × 0.116 × 0.069 × 0.044 × 0.200 = 3.39×10⁻⁷ ≈ 0.0000339%.</p>
+<p class="note">This is a conditional lower bound. Real layers share failure modes (same model, same prompt, same corpus), so correlations make the true miss rate higher than the product. The formula is a design instrument, not a guarantee.</p>
+
+<h2>2. From the product to a Conditional Attack-Path DAG</h2>
+<p>When layers are not independent, the product overstates protection. The next step up is a conditional attack-path DAG: each attack class is a path through the layers, and each edge carries a conditional miss probability estimated from evidence rather than assumed. The residual is the weighted sum over attack paths that survive every edge.</p>
+
+<h2>3. Wilson 95% confidence intervals</h2>
+<p>Per-layer catch rates come from finite test corpora. A point estimate (e.g. &ldquo;94% catch&rdquo;) without an interval invites overconfidence. Each measured rate is reported with a Wilson score 95% confidence interval (a binomial proportion interval that behaves reliably for small n and rates near 0 or 1). A gate threshold is only claimed met when the interval's lower bound clears it.</p>
+
+<h2>4. Empirical joint-residual testing</h2>
+<p>Independence is an assumption until measured. Joint-residual testing evaluates the whole chain end-to-end on multi-turn, cross-layer attack paths and compares the observed joint miss rate to the product prediction. When the observed rate exceeds the product, the independence assumption is falsified for that path and the estimate is corrected. This is the point of the M(t) meta-loop: keep testing the assumption.</p>
+
+<h2>5. What is not claimed</h2>
+<ul>
+<li>No measurement is claimed where no corpus, harness, seed, and config were recorded (see <a href="/limitations/">Limitations</a>).</li>
+<li>No benchmark number on this site should be read as a third-party-validated result unless linked to its evidence record.</li>
+</ul>
+
+<h2>6. Related pages</h2>
+<p><a href="/standard/spec-v1/">Specification v1.0</a> &middot; <a href="/limitations/">Limitations</a> &middot; <a href="/proof/evidence-records/">Evidence Records</a></p>
+</main>
+<footer><div class="wrap"><a href="/standard/">STANDARD</a><a href="/standard/spec-v1/">SPEC v1.0</a><a href="/limitations/">LIMITATIONS</a></div></footer>
+</body>
+</html>

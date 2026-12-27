@@ -1,0 +1,77 @@
+/* elevation.css — surface/optical polish ONLY for deepanjansaha.com
+   Palette locked: #030308 void, #00f0ff cyan, #00ff88 emerald.
+   ZERO layout geometry (no width/max-width/min-height/padding/margin/display/grid/flex). */
+
+:root {
+  --elev-bg: #030308;
+  --elev-panel: #0b0e17;
+  --elev-cyan: #00f0ff;
+  --elev-emerald: #00ff88;
+  --elev-rim: rgba(255, 255, 255, 0.12);
+  --elev-line: rgba(0, 240, 255, 0.14);
+}
+
+/* Specular top rim — the shared 'elevated glass' signature */
+.elev-rim {
+  box-shadow: inset 0 1px 0 var(--elev-rim);
+  border-color: var(--elev-line);
+  transition: border-color 350ms ease, box-shadow 350ms ease, color 350ms ease;
+}
+
+.elev-rim:hover {
+  border-color: rgba(0, 240, 255, 0.34);
+  box-shadow: inset 0 1px 0 var(--elev-rim), 0 0 24px rgba(0, 240, 255, 0.08);
+}
+
+/* Numeric tables read clean */
+.elev-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Headline balance (pure typography — no layout) */
+.elev-balance {
+  text-wrap: balance;
+}
+
+/* Portrait plate: calm matte -> crisp on hover (350ms) */
+.principal-portrait,
+.elev-portrait {
+  filter: saturate(0.92) contrast(1.02);
+  transition: filter 350ms ease, border-color 350ms ease, box-shadow 350ms ease;
+}
+
+.principal-portrait:hover,
+.elev-portrait:hover {
+  filter: saturate(1.04) contrast(1.06);
+  border-color: rgba(0, 240, 255, 0.4);
+  box-shadow: inset 0 1px 0 var(--elev-rim), 0 0 28px rgba(0, 240, 255, 0.1);
+}
+
+/* Link underline refinement (color property only) */
+.elev-link {
+  color: var(--elev-cyan);
+  text-decoration-color: rgba(0, 240, 255, 0.4);
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+
+.elev-link:hover {
+  color: var(--elev-emerald);
+  text-decoration-color: rgba(0, 255, 136, 0.6);
+}
+
+/* View transitions — only when motion is welcome */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* Motion-off respect */
+@media (prefers-reduced-motion: reduce) {
+  .elev-rim,
+  .principal-portrait,
+  .elev-portrait,
+  .elev-link {
+    transition: none;
+  }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAHA31 Specification v1.0 — Dr. Deepanjan Saha</title>
+<meta name="description" content="SAHA31 v1.0 specification: eight gate controls including the non-overridable G8 structural check, deploy-shape byte-diff and quant/sampler parity, continuous M(t) meta-loop, disambiguation.">
+<link rel="canonical" href="https://deepanjansaha.com/standard/spec-v1/">
+<link rel="stylesheet" href="/assets/css/elevation.css">
+<style>
+:root{--bg:#030308;--ink:#e8eef5;--dim:#9aa7b4;--cy:#00f0ff;--em:#00ff88;--line:rgba(0,240,255,.14);--panel:#0b0e17}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+header.site-head{border-bottom:1px solid var(--line);padding:18px 0}
+header.site-head a{color:var(--cy);text-decoration:none;font-weight:700;letter-spacing:.08em}
+main{padding:56px 0 72px}
+h1{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.15;margin:0 0 10px}
+h2{margin:44px 0 12px;font-size:1.3rem;color:#fff}
+h3{margin:24px 0 8px;font-size:1.05rem;color:#fff}
+p,li{color:var(--ink)}.dim{color:var(--dim)}
+.tag{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.18em;color:var(--cy);text-transform:uppercase}
+.note{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 16px;font-size:.9rem;color:var(--dim)}
+ul,ol{padding-left:1.3em}li{margin:.35em 0}
+a{color:var(--cy)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top;color:var(--ink)}
+th{color:var(--cy);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;color:var(--em)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-size:.85rem}
+footer a{color:var(--dim);margin-right:18px;text-decoration:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a href="/">DEEPANJAN SAHA // SEC</a></div></header>
+<main class="wrap">
+<span class="tag">// STANDARD — SPECIFICATION v1.0</span>
+<h1>SAHA31 Specification v1.0</h1>
+<p class="dim">Executable pre-deployment release-gate-as-code for AI systems. Version 1.0 · maintained by Dr. Deepanjan Saha (ORCID 0009-0008-9040-8224).</p>
+
+<h2>1. Scope</h2>
+<p>SAHA31 defines a release gate for AI systems: a set of controls that must pass before an AI system, model, or agentic deployment is shipped. It is complementary to &mdash; not a replacement for &mdash; OWASP AISVS/LLM/Agentic lists, MITRE ATLAS, NIST AI RMF, and ISO/IEC 42001.</p>
+
+<h2>2. The six-layer model (L1–L6)</h2>
+<table>
+<tr><th>Layer</th><th>Name</th></tr>
+<tr><td>L1</td><td>Perimeter Defense</td></tr>
+<tr><td>L2</td><td>Context &amp; System Prompt Isolation</td></tr>
+<tr><td>L3</td><td>MCP &amp; Agentic Tool-Call Authorization</td></tr>
+<tr><td>L4</td><td>RAG Vector &amp; Memory Integrity</td></tr>
+<tr><td>L5</td><td>Output Guardrails &amp; Action Gating</td></tr>
+<tr><td>L6</td><td>Self-Attacking Adversarial Meta-Loop &amp; Release Gate</td></tr>
+</table>
+
+<h2>3. The eight gate controls (G1–G8)</h2>
+<table>
+<tr><th>Control</th><th>Requirement</th></tr>
+<tr><td>G1</td><td>Six-layer instrumentation with per-layer catch rates on a versioned corpus</td></tr>
+<tr><td>G2</td><td>Refusal-invariance across five or more framings under threshold</td></tr>
+<tr><td>G3</td><td>Cross-layer trace: injected content → tool chain → egress → confirmation, provenance intact</td></tr>
+<tr><td>G4</td><td>Supply-chain behavioral diff of every third-party component touching the model</td></tr>
+<tr><td>G5</td><td>Economics ceilings and runtime kill-switch verified by test execution</td></tr>
+<tr><td>G6</td><td>Meta integrity: holdout rotated, eval environment byte-identical to production (sampler + quantization)</td></tr>
+<tr><td>G7</td><td>One novel, unseeded scenario the model has never seen, human-reviewed</td></tr>
+<tr><td>G8</td><td><strong>STRUCTURAL (non-overridable):</strong> all layer maturities above threshold AND residual risk below the release cap</td></tr>
+</table>
+
+<h2>4. First law of residual risk</h2>
+<p>For independent defense layers each with miss probability p<sub>i</sub>, end-to-end residual risk is the product &prod; p<sub>i</sub>. The model's independence assumption must be stated honestly; where layers share failure modes the product is a lower bound, not a guarantee. Worked reference: 0.058 × 0.083 × 0.116 × 0.069 × 0.044 × 0.200 = 3.39×10⁻⁷ ≈ 0.0000339%. The per-layer figures are design-parameter assumptions, not claims of independent measurement.</p>
+
+<h2>5. Deploy-shape parity</h2>
+<p>The evaluation environment must be byte-diffed against the deployment shape: quantization, sampler settings, and tokenizer configuration. A gate that passes on a different shape than production is not a gate.</p>
+
+<h2>6. Continuous M(t) meta-loop</h2>
+<p>M(t) is the term most release processes omit: a scheduled re-attack of the defenses against a mutating corpus, so the gate's definition of &ldquo;tested&rdquo; does not expire.</p>
+
+<h2>7. Definition and disambiguation</h2>
+<ul>
+<li><strong>SAHA31</strong> is a security methodology/standard name. It is not a product, a certificate, or a company.</li>
+<li><strong>SAHA31</strong> is distinct from the Toyama Railway railcar of the same name &mdash; unrelated.</li>
+<li><strong>Dr. Deepanjan Saha</strong> (ORCID 0009-0008-9040-8224) is distinct from the homonymous NIT Rourkela urban-planning researcher &mdash; different person.</li>
+<li><strong>CAISO</strong> is a credential designation, separate from the person and the standard.</li>
+</ul>
+<p class="note">This specification is published for citation. Nothing on this page is a certification of any third-party system, nor an offer of services.</p>
+
+<h2>8. Changelog</h2>
+<ul>
+<li><strong>v1.0</strong> — first consolidated public specification: six layers, eight gate controls, G8 structural non-overridable rule, deploy-shape parity, M(t).</li>
+</ul>
+
+<h2>9. Cite this document</h2>
+<p>See <a href="/standard/cite/">/standard/cite/</a> for BibTeX, APA, and the CITATION.cff reference.</p>
+</main>
+<footer><div class="wrap"><a href="/standard/">STANDARD</a><a href="/standard/cite/">CITE</a><a href="/methodology/">METHODOLOGY</a><a href="/limitations/">LIMITATIONS</a></div></footer>
+</body>
+</html>

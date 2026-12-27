@@ -38,3 +38,13 @@ The governing first law of the standard: **Residual Risk = ∏ P(layer i misses)
 - **Briefings:** https://cal.com/deepanjan-saha-aisecurity
 - **Direct Email:** deepanjan@deepanjansaha.com
 - Engagements limited per quarter; agentic systems with live tool grants prioritized; no report-only scopes accepted.
+
+## Policies, Spec v1.0 & Verification Endpoints
+- **SAHA31 Specification v1.0:** https://deepanjansaha.com/standard/spec-v1/
+- **Methodology:** https://deepanjansaha.com/methodology/
+- **Limitations & Non-Claims:** https://deepanjansaha.com/limitations/
+- **Evidence Records:** https://deepanjansaha.com/proof/evidence-records/
+- **Objections & Hard Questions:** https://deepanjansaha.com/objections/
+- **Acceptable Use Policy:** https://deepanjansaha.com/acceptable-use/
+- **Authorization & Rules of Engagement:** https://deepanjansaha.com/authorization/
+- **Provenance Manifest (SHA-256):** https://deepanjansaha.com/.well-known/provenance.json

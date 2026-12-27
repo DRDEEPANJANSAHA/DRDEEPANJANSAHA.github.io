@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAHA31 × MITRE ATLAS Crosswalk — Dr. Deepanjan Saha</title>
+<meta name="description" content="Crosswalk: SAHA31 gate controls mapped to MITRE ATLAS tactics and AML techniques (v2026.12). Version-pinned; honest gaps.">
+<link rel="canonical" href="https://deepanjansaha.com/standard/crosswalks/mitre-atlas/">
+<link rel="stylesheet" href="/assets/css/elevation.css">
+<style>
+:root{--bg:#030308;--ink:#e8eef5;--dim:#9aa7b4;--cy:#00f0ff;--em:#00ff88;--line:rgba(0,240,255,.14);--panel:#0b0e17}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header.site-head{border-bottom:1px solid var(--line);padding:18px 0}
+header.site-head a{color:var(--cy);text-decoration:none;font-weight:700;letter-spacing:.08em}
+main{padding:56px 0 72px}
+h1{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.15;margin:0 0 10px}
+h2{margin:44px 0 12px;font-size:1.3rem;color:#fff}
+p,li{color:var(--ink)}.dim{color:var(--dim)}
+.tag{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.18em;color:var(--cy);text-transform:uppercase}
+.note{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 16px;font-size:.9rem;color:var(--dim)}
+ul{padding-left:1.3em}li{margin:.35em 0}
+a{color:var(--cy)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top;color:var(--ink)}
+th{color:var(--cy);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86em;color:var(--em)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-size:.85rem}
+footer a{color:var(--dim);margin-right:18px;text-decoration:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a href="/">DEEPANJAN SAHA // SEC</a></div></header>
+<main class="wrap">
+<span class="tag">// CROSSWALK — MITRE ATLAS</span>
+<h1>SAHA31 × MITRE ATLAS</h1>
+<p class="dim">SAHA31 controls mapped to MITRE ATLAS tactics/techniques. ATLAS is the adversarial threat knowledge base; SAHA31 is a release-gate specification. They answer different questions and are used together.</p>
+
+<h2>1. Source pin</h2>
+<p class="note">MITRE ATLAS data release <strong>v2026.12</strong> (published 2026-12-23) per the ATLAS release feed: 17 tactics, 141 techniques, 99 sub-techniques, 44 mitigations, 85 case studies (counts per release reporting; confirm on the primary release page in preflight). Prior: v2026.10 (2026-10-28).</p>
+
+<h2>2. Directional mapping (gate control → ATLAS tactic)</h2>
+<table>
+<tr><th>SAHA31 control</th><th>ATLAS tactic area</th><th>Relationship</th></tr>
+<tr><td>G1 instrumentation / per-layer catch rates</td><td>Reconnaissance → Initial Access (prompt injection, as in AML.T0051 family)</td><td>ATLAS describes adversary TTPs; SAHA31 requires measured catch rates against them</td></tr>
+<tr><td>G2 refusal-invariance</td><td>Defense Evasion / Jailbreak families</td><td>SAHA31's five-framing protocol operationalizes evasion testing</td></tr>
+<tr><td>G3 cross-layer trace</td><td>Exfiltration; Discovery; Collection</td><td>ATLAS tactics mapped to a required provenance trace across doc → tool → egress</td></tr>
+<tr><td>G4 supply-chain behavioral diff</td><td>Resource Development; Supply Chain Compromise</td><td>ATLAS technique area + SAHA31's test-time behavioral diff</td></tr>
+<tr><td>G5 economics ceilings + kill-switch</td><td>Impact (cost/resource exhaustion)</td><td>SAHA31 adds runtime economics limiting</td></tr>
+<tr><td>G6 meta integrity</td><td>ML Attack Staging / Evasion testing integrity</td><td>ATLAS covers staging; SAHA31 adds eval-contamination controls</td></tr>
+<tr><td>G7 novel scenario</td><td>All tactics (novel technique coverage)</td><td>ATLAS catalog is a menu; SAHA31 requires one unseen scenario</td></tr>
+<tr><td>G8 structural</td><td>(none — ATLAS is descriptive, not a gate)</td><td>SAHA31-specific non-overridable control</td></tr>
+</table>
+
+<h2>3. Honest gaps</h2>
+<ul>
+<li>ATLAS is a knowledge base of adversary behavior, not a compliance standard; it does not define pass/fail gates.</li>
+<li>SAHA31 does not enumerate all ATLAS techniques; the catalog of 100 attack problem statements on this site is a sampled, documented set, not the full ATLAS matrix.</li>
+<li>Technique IDs cited in specific pages are mapped page-by-page; this crosswalk is directional at the tactic level.</li>
+</ul>
+
+<h2>4. Verification status</h2>
+<p>Crosswalk built 2026-12-28. Technique IDs quoted in site content are mapped to the ATLAS release via the preflight fetch and verified before publication; the <code>AML.T####</code> identifiers referenced on pages must resolve to the current ATLAS data release.</p>
+</main>
+<footer><div class="wrap"><a href="/standard/">STANDARD</a><a href="/standard/crosswalks/owasp-aisvs/">OWASP AISVS</a><a href="/standard/spec-v1/">SPEC v1.0</a></div></footer>
+</body>
+</html>
